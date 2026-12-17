@@ -2,16 +2,20 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * Tự động reload trình duyệt ngay khi lưu (Ctrl + S) file cấu hình trung tâm
- * `weddingConfig.ts` hoặc khi thêm/sửa ảnh & nhạc trong thư mục `public/`.
+ * Tự động xóa cache module và reload trình duyệt ngay khi lưu (Ctrl + S)
+ * file `weddingConfig.ts` hoặc thêm/sửa ảnh & nhạc trong thư mục `public/`.
  * Các file React (.tsx) và CSS vẫn dùng HMR / Fast Refresh tức thì.
  */
 function autoReloadOnConfigAndPublic(): Plugin {
   return {
     name: 'auto-reload-config-and-public',
-    handleHotUpdate({ file, server }) {
+    handleHotUpdate({ file, modules, server }) {
       const normalized = file.replace(/\\/g, '/');
       if (normalized.endsWith('/src/config/weddingConfig.ts')) {
+        // Bắt buộc invalidate moduleGraph trước khi full-reload để Vite không trả về bản cache cũ
+        for (const mod of modules) {
+          server.moduleGraph.invalidateModule(mod);
+        }
         server.ws.send({ type: 'full-reload', path: '*' });
         return [];
       }
@@ -30,9 +34,9 @@ function autoReloadOnConfigAndPublic(): Plugin {
   };
 }
 
-export default defineConfig({
-  // Dùng đường dẫn tương đối './' để chạy mượt cả trên Docker (/) lẫn GitHub Pages (/ten-repo/)
-  base: './',
+export default defineConfig(({ command }) => ({
+  // Dev dùng '/' để HMR WebSocket ổn định tuyệt đối; Build dùng './' cho cả Docker lẫn GitHub Pages
+  base: command === 'build' ? './' : '/',
   plugins: [react(), autoReloadOnConfigAndPublic()],
   server: {
     host: true,
@@ -45,6 +49,10 @@ export default defineConfig({
       // Đảm bảo bắt sự kiện Ctrl + S ổn định trên ổ đĩa ngoài Windows (H:\) và Docker volume
       usePolling: true,
       interval: 100,
+      awaitWriteFinish: {
+        stabilityThreshold: 80,
+        pollInterval: 50,
+      },
       ignored: ['**/node_modules/**', '**/dist/**', '**/.git/**'],
     },
   },
@@ -60,4 +68,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

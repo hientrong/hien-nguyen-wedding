@@ -41,7 +41,7 @@ export interface WeddingEvent {
   mapsUrl: string;
   startIso: string;
   endIso: string;
-  description: string;
+  description?: string;
   isHighlight?: boolean;
 }
 
@@ -49,7 +49,7 @@ export interface GalleryPhoto {
   id: string;
   src: string;
   alt: string;
-  caption: string;
+  caption?: string;
   aspectRatio: '3/4' | '4/3' | '1/1' | '4/5';
   sizeHint: string;
 }

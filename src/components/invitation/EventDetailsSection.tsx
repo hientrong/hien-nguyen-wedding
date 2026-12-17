@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { CalendarPlus, Clock, MapPin, Navigation, Sparkles } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
-import { downloadEventIcs } from '../../services/calendarService';
+import { buildGoogleCalendarUrl } from '../../services/calendarService';
 import type { WeddingEvent } from '../../types/wedding';
 import { SectionHeader } from '../ui/SectionHeader';
 import { SectionStage } from '../ui/SectionStage';
@@ -12,10 +12,10 @@ interface EventDetailsSectionProps {
 
 export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
   const { eventsSection } = weddingConfig;
+  const events: readonly WeddingEvent[] = eventsSection.events;
 
-  const handleAddToCalendar = (event: WeddingEvent) => {
-    downloadEventIcs(event);
-    onShowToast(`Đã tải file lịch (.ics) cho ${event.title}`, 'success');
+  const handleCalendarClick = (event: WeddingEvent) => {
+    onShowToast(`Đang mở Google Calendar cho ${event.title}`, 'info');
   };
 
   return (
@@ -31,7 +31,7 @@ export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
         />
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 lg:grid-cols-3 lg:gap-6">
-          {eventsSection.events.map((event, index) => (
+          {events.map((event, index) => (
             <motion.article
               key={event.id}
               initial={{ opacity: 0, y: 24 }}
@@ -104,9 +104,11 @@ export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
                       </p>
                     </div>
                   </div>
-                  <p className="pt-2 text-xs font-light italic leading-relaxed text-mocha/90">
-                    {event.description}
-                  </p>
+                  {event.description && (
+                    <p className="pt-2 text-xs font-light italic leading-relaxed text-mocha/90">
+                      {event.description}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -116,20 +118,22 @@ export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
                   href={event.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-charcoal px-3 py-2 text-xs font-medium text-ivory transition-colors hover:bg-charcoal-soft active:scale-[0.98]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-charcoal px-2.5 py-2 text-xs font-medium text-ivory transition-colors hover:bg-charcoal-soft active:scale-[0.98]"
                 >
-                  <Navigation className="h-3.5 w-3.5 text-champagne-light" />
+                  <Navigation className="h-3.5 w-3.5 shrink-0 text-champagne-light" />
                   <span>Xem bản đồ</span>
                 </a>
 
-                <button
-                  type="button"
-                  onClick={() => handleAddToCalendar(event)}
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-champagne/60 bg-white/90 px-3 py-2 text-xs font-medium text-charcoal transition-colors hover:border-champagne hover:bg-champagne/10 active:scale-[0.98]"
+                <a
+                  href={buildGoogleCalendarUrl(event)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleCalendarClick(event)}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-champagne/60 bg-white/90 px-2.5 py-2 text-xs font-medium text-charcoal transition-colors hover:border-champagne hover:bg-champagne/10 active:scale-[0.98]"
                 >
-                  <CalendarPlus className="h-3.5 w-3.5 text-champagne-dark" />
+                  <CalendarPlus className="h-3.5 w-3.5 shrink-0 text-champagne-dark" />
                   <span>Thêm vào lịch</span>
-                </button>
+                </a>
               </div>
             </motion.article>
           ))}

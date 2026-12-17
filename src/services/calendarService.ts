@@ -1,7 +1,7 @@
 import { weddingConfig } from '../config/weddingConfig';
 import type { WeddingEvent } from '../types/wedding';
 
-function formatIcsUtcDate(isoString: string): string {
+function formatCalendarUtcDate(isoString: string): string {
   const date = new Date(isoString);
   const pad = (n: number) => String(n).padStart(2, '0');
   return (
@@ -22,18 +22,57 @@ function escapeIcsText(value: string): string {
     .replace(/;/g, '\\;');
 }
 
+function buildEventSummary(event: WeddingEvent): string {
+  return `${event.title} (${event.tag}) — ${weddingConfig.couple.groom.shortName} & ${weddingConfig.couple.bride.shortName}`;
+}
+
+function buildEventLocation(event: WeddingEvent): string {
+  return `${event.venueName}, ${event.address}`;
+}
+
+function buildEventDetails(event: WeddingEvent): string {
+  const location = buildEventLocation(event);
+  return [
+    event.description,
+    `Thời gian: ${event.timeDisplay} — ${event.dateSolar} (Âm lịch: ${event.dateLunar})`,
+    `Địa điểm: ${location}`,
+    `Bản đồ chỉ đường: ${event.mapsUrl}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 /**
- * Tạo và tự động tải xuống file lịch chuẩn RFC 5545 (.ics)
- * tương thích Apple Calendar, Google Calendar và Outlook.
+ * Tạo đường dẫn Google Calendar chuẩn cho từng sự kiện (tự điền sẵn tiêu đề,
+ * ngày giờ chính xác theo múi giờ Việt Nam, địa điểm và link Google Maps).
+ */
+export function buildGoogleCalendarUrl(event: WeddingEvent): string {
+  const startUtc = formatCalendarUtcDate(event.startIso);
+  const endUtc = formatCalendarUtcDate(event.endIso);
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: buildEventSummary(event),
+    dates: `${startUtc}/${endUtc}`,
+    ctz: 'Asia/Ho_Chi_Minh',
+    location: buildEventLocation(event),
+    details: buildEventDetails(event),
+  });
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+/**
+ * Dự phòng: Tạo và tự động tải xuống file lịch chuẩn RFC 5545 (.ics).
  */
 export function downloadEventIcs(event: WeddingEvent): void {
-  const nowUtc = formatIcsUtcDate(new Date().toISOString());
-  const startUtc = formatIcsUtcDate(event.startIso);
-  const endUtc = formatIcsUtcDate(event.endIso);
+  const nowUtc = formatCalendarUtcDate(new Date().toISOString());
+  const startUtc = formatCalendarUtcDate(event.startIso);
+  const endUtc = formatCalendarUtcDate(event.endIso);
 
-  const summary = `${event.title} — ${weddingConfig.couple.groom.shortName} & ${weddingConfig.couple.bride.shortName}`;
-  const location = `${event.venueName}, ${event.address}`;
-  const description = `${event.description}\nĐịa điểm: ${location}\nBản đồ: ${event.mapsUrl}`;
+  const summary = buildEventSummary(event);
+  const location = buildEventLocation(event);
+  const description = buildEventDetails(event);
 
   const icsLines = [
     'BEGIN:VCALENDAR',

@@ -138,8 +138,8 @@ export function RsvpGuestbookSection({
                     type="button"
                     onClick={() => setAttendance('attending')}
                     className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all sm:text-sm ${attendance === 'attending'
-                        ? 'border-champagne bg-champagne/15 text-charcoal shadow-sm'
-                        : 'border-mocha-border bg-white text-mocha hover:border-champagne/50'
+                      ? 'border-champagne bg-champagne/15 text-charcoal shadow-sm'
+                      : 'border-mocha-border bg-white text-mocha hover:border-champagne/50'
                       }`}
                   >
                     <CheckCircle2
@@ -153,8 +153,8 @@ export function RsvpGuestbookSection({
                     type="button"
                     onClick={() => setAttendance('declined')}
                     className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all sm:text-sm ${attendance === 'declined'
-                        ? 'border-charcoal/50 bg-charcoal/10 text-charcoal shadow-sm'
-                        : 'border-mocha-border bg-white text-mocha hover:border-mocha/50'
+                      ? 'border-charcoal/50 bg-charcoal/10 text-charcoal shadow-sm'
+                      : 'border-mocha-border bg-white text-mocha hover:border-mocha/50'
                       }`}
                   >
                     <XCircle
@@ -190,8 +190,8 @@ export function RsvpGuestbookSection({
                           type="button"
                           onClick={() => setGuestCount(count)}
                           className={`flex h-11 items-center justify-center rounded-xl border text-sm font-medium transition-all ${guestCount === count
-                              ? 'border-champagne bg-charcoal text-ivory shadow-sm'
-                              : 'border-mocha-border bg-white text-charcoal hover:border-champagne/60'
+                            ? 'border-champagne bg-charcoal text-ivory shadow-sm'
+                            : 'border-mocha-border bg-white text-charcoal hover:border-champagne/60'
                             }`}
                         >
                           {count === 5 ? '5+' : count}
@@ -272,7 +272,7 @@ export function RsvpGuestbookSection({
 
             <div
               data-lenis-prevent
-              className="mt-4 max-h-[410px] space-y-3 overflow-y-auto pr-1"
+              className="mt-4 max-h-[500px] space-y-3 overflow-y-auto pr-1"
             >
               <AnimatePresence initial={false}>
                 {entries.map((entry) => (
@@ -297,8 +297,8 @@ export function RsvpGuestbookSection({
 
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-medium ${entry.attendance === 'attending'
-                            ? 'bg-champagne/15 text-champagne-dark'
-                            : 'bg-paper text-mocha'
+                          ? 'bg-champagne/15 text-champagne-dark'
+                          : 'bg-paper text-mocha'
                           }`}
                       >
                         {entry.attendance === 'attending'

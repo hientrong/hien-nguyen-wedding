@@ -25,7 +25,7 @@ function PersonCard({ person, delay = 0 }: { person: PersonInfo; delay?: number 
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         </div>
-        <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full border border-champagne/40 bg-ivory/92 px-3.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.22em] text-champagne-dark backdrop-blur-sm">
+        <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full border border-champagne/40 bg-ivory/90 px-3.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.22em] text-champagne-dark backdrop-blur-sm">
           {person.roleLabel}
         </span>
       </div>
@@ -41,7 +41,13 @@ function PersonCard({ person, delay = 0 }: { person: PersonInfo; delay?: number 
             {person.familyLabel}
           </p>
           <p className="mt-0.5 text-charcoal/90">
-            {person.fatherName} &amp; {person.motherName}
+            {person.fatherName}
+          </p>
+          <p className="mt-0.5 text-charcoal/90">
+            &amp;
+          </p>
+          <p className="mt-0.5 text-charcoal/90">
+            {person.motherName}
           </p>
           <p className="text-[11px] text-mocha/85">{person.familyAddress}</p>
         </div>

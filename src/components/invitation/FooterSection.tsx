@@ -56,9 +56,9 @@ export function FooterSection({ onReplayIntro }: FooterSectionProps) {
         </button>
 
         <div className="mt-10 flex items-center gap-1.5 text-[11px] font-light text-ivory/45">
-          <span>Made with</span>
+          <span>Thiệp cưới được thực hiện</span>
           <Heart className="h-3 w-3 fill-champagne-light text-champagne-light" />
-          <span>{weddingConfig.hero.dateDisplaySolar}</span>
+          <span>bởi Chú rể</span>
         </div>
       </motion.div>
     </footer>

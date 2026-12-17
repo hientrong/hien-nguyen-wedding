@@ -60,6 +60,124 @@ const mobilePageVariants = {
   }),
 };
 
+/**
+ * Bố cục Tailwind CSS Bento free-style (grid-cols-12 grid-rows-12) cho 2 ảnh trên mỗi nửa trang sách:
+ * Tự động gán row-span / col-span tương ứng đúng hình dáng gốc (3:4, 4:5, 4:3, 1:1)
+ * giúp mỗi ảnh giữ nguyên tỷ lệ tự nhiên, không bị kéo dẹt hay zoom sát mặt.
+ */
+function getDesktopHalfBentoClasses(
+  items: SpreadItem[],
+  side: 'left' | 'right'
+): string[] {
+  if (items.length === 1) {
+    const r = items[0].photo.aspectRatio;
+    if (r === '4/3') return ['col-span-10 col-start-2 row-span-8 row-start-3'];
+    if (r === '1/1') return ['col-span-8 col-start-3 row-span-9 row-start-2'];
+    return ['col-span-7 col-start-3 row-span-10 row-start-2'];
+  }
+
+  const [first, second] = items;
+  const r0 = first.photo.aspectRatio;
+  const r1 = second.photo.aspectRatio;
+
+  // Cả 2 ảnh đều là ảnh ngang (4:3) -> xếp tầng le nhau toàn chiều rộng
+  if (r0 === '4/3' && r1 === '4/3') {
+    return [
+      'col-span-10 col-start-1 row-span-6 row-start-1',
+      'col-span-10 col-start-3 row-span-6 row-start-7',
+    ];
+  }
+
+  // Tính row-span chuẩn theo tỷ lệ ảnh cho bố cục 2 cột so le nghệ thuật
+  const spanFor = (ratio: GalleryPhoto['aspectRatio']): number => {
+    if (ratio === '3/4') return 10;
+    if (ratio === '4/5') return 9;
+    if (ratio === '1/1') return 7;
+    return 6; // 4/3 landscape
+  };
+
+  const s0 = spanFor(r0);
+  const s1 = spanFor(r1);
+
+  const rowStartClass = (start: number): string => {
+    const map: Record<number, string> = {
+      1: 'row-start-1',
+      2: 'row-start-2',
+      3: 'row-start-3',
+      4: 'row-start-4',
+      5: 'row-start-5',
+      6: 'row-start-6',
+      7: 'row-start-7',
+    };
+    return map[start] ?? 'row-start-1';
+  };
+
+  const rowSpanClass = (span: number): string => {
+    const map: Record<number, string> = {
+      6: 'row-span-6',
+      7: 'row-span-7',
+      9: 'row-span-9',
+      10: 'row-span-10',
+    };
+    return map[span] ?? 'row-span-8';
+  };
+
+  if (side === 'left') {
+    // Trang trái: ảnh 1 tựa trên trái, ảnh 2 tựa dưới phải tạo nhịp điệu mở vào gáy sách
+    const start0 = s0 >= 10 ? 1 : 2;
+    const start1 = Math.max(1, 13 - s1 - (s1 <= 6 ? 1 : 0));
+    return [
+      `col-span-6 col-start-1 ${rowSpanClass(s0)} ${rowStartClass(start0)}`,
+      `col-span-6 col-start-7 ${rowSpanClass(s1)} ${rowStartClass(start1)}`,
+    ];
+  }
+
+  // Trang phải: ảnh 1 tựa dưới trái gần gáy sách, ảnh 2 tựa trên phải tạo thế cân đối đối xứng
+  const start0 = Math.max(1, 13 - s0 - (s0 <= 9 ? 1 : 0));
+  const start1 = s1 >= 9 ? 1 : 2;
+  return [
+    `col-span-6 col-start-1 ${rowSpanClass(s0)} ${rowStartClass(start0)}`,
+    `col-span-6 col-start-7 ${rowSpanClass(s1)} ${rowStartClass(start1)}`,
+  ];
+}
+
+/**
+ * Bố cục Tailwind Bento free-style (grid-cols-2 grid-rows-10) cho 4 ảnh trên Mobile:
+ * Tự động chia tỷ lệ 60/40 (row-span-6 + row-span-4) khi ghép ảnh dọc với ảnh ngang/vuông,
+ * hoặc 50/50 (row-span-5 + row-span-5) nếu cùng kiểu — đảm bảo không bao giờ chồng lấn.
+ */
+function getMobileBentoClasses(items: SpreadItem[]): string[] {
+  const isTall = (ratio?: GalleryPhoto['aspectRatio']) =>
+    ratio === '3/4' || ratio === '4/5';
+
+  const layoutColumn = (
+    colClass: 'col-start-1' | 'col-start-2',
+    a?: SpreadItem,
+    b?: SpreadItem,
+    preferBottomTall = false
+  ): [string, string] => {
+    if (a && !b) {
+      return [`${colClass} row-start-1 row-span-10`, ''];
+    }
+    const aTall = isTall(a?.photo.aspectRatio);
+    const bTall = isTall(b?.photo.aspectRatio);
+
+    if (aTall && !bTall) {
+      return preferBottomTall
+        ? [`${colClass} row-start-5 row-span-6`, `${colClass} row-start-1 row-span-4`]
+        : [`${colClass} row-start-1 row-span-6`, `${colClass} row-start-7 row-span-4`];
+    }
+    if (!aTall && bTall) {
+      return [`${colClass} row-start-1 row-span-4`, `${colClass} row-start-5 row-span-6`];
+    }
+    return [`${colClass} row-start-1 row-span-5`, `${colClass} row-start-6 row-span-5`];
+  };
+
+  const [l0, l1] = layoutColumn('col-start-1', items[0], items[1], false);
+  const [r0, r1] = layoutColumn('col-start-2', items[2], items[3], true);
+  return [l0, l1, r0, r1];
+}
+
 interface BookPageHalfProps {
   items: SpreadItem[];
   pageNumber: number;
@@ -71,8 +189,8 @@ interface BookPageHalfProps {
 }
 
 /**
- * Nửa trang sách cỡ lớn (Trái hoặc Phải) hiển thị 2 ảnh chiếm gần trọn chiều cao trang sách,
- * kết hợp lại tạo thành trang mở đôi 4 ảnh sắc nét, to rõ gần hết màn hình.
+ * Nửa trang sách cỡ lớn (Trái hoặc Phải) sử dụng Tailwind CSS Bento Grid free-style
+ * khớp tỷ lệ thật từng ảnh, lược bỏ hoàn toàn dòng chú thích để ảnh tỏa sáng trọn vẹn.
  */
 function BookPageHalf({
   items,
@@ -84,6 +202,7 @@ function BookPageHalf({
   canCornerFlip = false,
 }: BookPageHalfProps) {
   const isLeft = side === 'left';
+  const cellClasses = getDesktopHalfBentoClasses(items, side);
 
   return (
     <div
@@ -109,29 +228,32 @@ function BookPageHalf({
         className="pointer-events-none absolute inset-2.5 rounded-lg border border-champagne/20"
       />
 
-      {/* Compact Page Header */}
-      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.26em] text-mocha/75">
+      {/* Compact Crisp Page Header */}
+      <div className="relative z-10 flex items-center justify-between px-1 text-[11px] font-medium uppercase tracking-[0.24em] text-mocha">
         <span>{isLeft ? weddingConfig.meta.monogram : 'Pre-Wedding Album'}</span>
         <span className="font-serif text-xs tracking-widest text-champagne-dark">
           {String(pageNumber).padStart(2, '0')}
         </span>
       </div>
 
-      {/* 2 Large Full-Height Fine-Art Photo Plates */}
-      <div className="relative z-10 my-2.5 grid min-h-0 flex-1 grid-cols-2 gap-3 lg:my-3 lg:gap-4">
-        {items.map(({ photo, globalIndex }) => (
+      {/* Free-Style Tailwind Bento Grid (12 cols × 12 rows) — No per-photo descriptions */}
+      <div className="relative z-10 my-2.5 grid min-h-0 flex-1 grid-cols-12 grid-rows-12 gap-3 lg:my-3 lg:gap-4">
+        {items.map(({ photo, globalIndex }, idx) => (
           <button
             key={photo.id}
             type="button"
             disabled={!interactive}
             onClick={() => interactive && onSelectPhoto?.(globalIndex)}
-            className={`group relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-mocha-border/85 bg-white p-1.5 text-left shadow-sm transition-all duration-300 ${
+            aria-label={`Phóng to ${photo.alt}`}
+            className={`group relative overflow-hidden rounded-xl border border-mocha-border/85 bg-white p-1.5 shadow-card transition-all duration-300 ${
+              cellClasses[idx] ?? 'col-span-6 row-span-8'
+            } ${
               interactive
-                ? 'cursor-pointer hover:border-champagne/80 hover:shadow-card focus:outline-none focus:ring-2 focus:ring-champagne'
+                ? 'cursor-pointer hover:-translate-y-0.5 hover:border-champagne/80 hover:shadow-luxury focus:outline-none focus:ring-2 focus:ring-champagne'
                 : 'pointer-events-none'
             }`}
           >
-            <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg bg-paper">
+            <div className="relative h-full w-full overflow-hidden rounded-lg bg-paper">
               <WeddingImage
                 src={photo.src}
                 alt={photo.alt}
@@ -141,44 +263,37 @@ function BookPageHalf({
 
               {interactive && (
                 <>
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-ivory/45 bg-charcoal/65 text-ivory opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-ivory/50 bg-charcoal/70 text-ivory opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
                     <Expand className="h-3.5 w-3.5" />
                   </span>
                 </>
               )}
             </div>
-
-            <p className="mt-1.5 line-clamp-1 shrink-0 px-1 text-center font-serif text-[11px] text-mocha lg:text-xs">
-              {photo.caption}
-            </p>
           </button>
         ))}
 
-        {/* Graceful ornament if last spread has < 2 photos on this half */}
-        {items.length < 2 && (
-          <div className="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-champagne/40 bg-ivory/60 px-6 text-center">
+        {/* Graceful ornament if last spread has 0 photos on this half */}
+        {items.length === 0 && (
+          <div className="col-span-12 row-span-12 flex flex-col items-center justify-center rounded-xl border border-dashed border-champagne/40 bg-ivory/60 px-6 text-center">
             <Heart className="h-6 w-6 text-champagne/70" />
             <p className="mt-3 font-script text-3xl text-champagne-dark">
               {weddingConfig.couple.groom.shortName} &amp;{' '}
               {weddingConfig.couple.bride.shortName}
-            </p>
-            <p className="mt-1 text-xs font-light text-mocha">
-              {weddingConfig.hero.dateDisplaySolar}
             </p>
           </div>
         )}
       </div>
 
       {/* Compact Footer & Tactile Flip Trigger */}
-      <div className="relative z-10 flex items-center justify-between px-1 text-[10px] tracking-[0.2em] text-mocha/65">
+      <div className="relative z-10 flex items-center justify-between px-1 text-[11px] tracking-[0.18em] text-mocha/85">
         <span>{weddingConfig.hero.dateDisplaySolar}</span>
         {interactive && canCornerFlip && onCornerFlip && (
           <button
             type="button"
             onClick={onCornerFlip}
             aria-label={isLeft ? 'Lật về trang trước' : 'Lật sang trang sau'}
-            className="inline-flex items-center gap-1 rounded-full border border-champagne/45 bg-ivory/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-champagne-dark transition-colors hover:border-champagne hover:bg-champagne hover:text-ivory"
+            className="inline-flex items-center gap-1 rounded-full border border-champagne/50 bg-ivory/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-champagne-dark transition-colors hover:border-champagne hover:bg-champagne hover:text-ivory"
           >
             {isLeft ? (
               <>
@@ -219,8 +334,8 @@ interface TurningLeafOverlayProps {
 }
 
 /**
- * Tờ giấy 3D lật thật điều khiển bởi 1 MotionValue duy nhất (0 -> 1 trên GPU):
- * - Góc xoay rotateY mượt (0 -> ±180°) kèm nâng nhẹ độ nổi ở đỉnh cung (scale 1 -> 1.018 -> 1)
+ * Tờ giấy 3D lật thật điều khiển đồng bộ bằng 1 MotionValue trên GPU (0 -> 1):
+ * - Xoay rotateY mượt (0 -> ±180°) kèm nâng nhẹ độ nổi ở đỉnh cung (scale 1 -> 1.018 -> 1)
  * - Ánh sáng lướt theo độ cong giấy + đổ bóng động lên trang bên dưới khi nhấc & hạ trang
  */
 function TurningLeafOverlay({
@@ -234,13 +349,11 @@ function TurningLeafOverlay({
   const rotateY = useTransform(progress, [0, 1], [0, isNext ? -180 : 180]);
   const liftScale = useTransform(progress, [0, 0.5, 1], [1, 1.018, 1]);
 
-  // Dynamic paper shading on front face (0 -> 0.5) & back face (0.5 -> 1)
   const frontShadeOpacity = useTransform(progress, [0, 0.25, 0.5], [0, 0.12, 0.34]);
   const frontGlossOpacity = useTransform(progress, [0, 0.22, 0.48], [0, 0.28, 0]);
   const backShadeOpacity = useTransform(progress, [0.5, 0.78, 1], [0.34, 0.1, 0]);
   const backGlossOpacity = useTransform(progress, [0.52, 0.76, 1], [0, 0.24, 0]);
 
-  // Dynamic cast shadows on the static pages underneath (lifting + landing)
   const revealedUnderShadow = useTransform(progress, [0, 0.2, 0.58], [0.42, 0.24, 0]);
   const landingUnderShadow = useTransform(progress, [0.44, 0.8, 1], [0, 0.3, 0]);
 
@@ -273,8 +386,8 @@ function TurningLeafOverlay({
         style={{ opacity: landingUnderShadow }}
         className={`pointer-events-none absolute top-0 bottom-0 z-20 w-1/2 ${
           isNext
-            ? 'left-0 rounded-l-xl bg-gradient-to-l from-charcoal/50 via-charcoal/18 to-transparent'
-            : 'right-0 rounded-r-xl bg-gradient-to-r from-charcoal/50 via-charcoal/18 to-transparent'
+            ? 'left-0 rounded-l-xl bg-gradient-to-l from-charcoal/50 via-charcoal/20 to-transparent'
+            : 'right-0 rounded-r-xl bg-gradient-to-r from-charcoal/50 via-charcoal/20 to-transparent'
         }`}
       />
 
@@ -308,7 +421,6 @@ function TurningLeafOverlay({
             />
           )}
 
-          {/* Curved paper specular highlight + folding shade */}
           <motion.div
             aria-hidden="true"
             style={{ opacity: frontGlossOpacity }}
@@ -368,9 +480,8 @@ function TurningLeafOverlay({
 
 export function PhotoGallerySection() {
   const { gallery } = weddingConfig;
-  const photos = gallery.photos;
+  const photos: readonly GalleryPhoto[] = gallery.photos;
 
-  // Chia album thành từng trang mở gồm đúng 4 ảnh / lần xem
   const spreads = useMemo<SpreadItem[][]>(() => {
     const groups: SpreadItem[][] = [];
     for (let i = 0; i < photos.length; i += PHOTOS_PER_SPREAD) {
@@ -455,7 +566,6 @@ export function PhotoGallerySection() {
     });
   }, []);
 
-  // Unified pointer/touch swipe-to-flip on both Desktop mouse drag and Mobile touch
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     dragStartRef.current = { x: event.clientX, y: event.clientY };
@@ -531,6 +641,7 @@ export function PhotoGallerySection() {
   const leftItems = (spreads[staticLeftSpread] ?? []).slice(0, 2);
   const rightItems = (spreads[staticRightSpread] ?? []).slice(2, 4);
   const mobileItems = spreads[currentSpread] ?? [];
+  const mobileBentoClasses = getMobileBentoClasses(mobileItems);
 
   return (
     <SectionStage
@@ -538,11 +649,11 @@ export function PhotoGallerySection() {
       className="bg-ivory !py-6 sm:!py-7 lg:!py-5"
     >
       <div className="mx-auto flex w-full max-w-[1540px] flex-col px-3 sm:px-6 lg:px-10 xl:px-14">
-        {/* Compact Luxury Header to maximize photobook viewport area */}
+        {/* Compact Luxury Header */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-champagne/45" />
-            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-champagne-dark sm:text-[11px]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-dark">
               {gallery.eyebrow}
             </p>
             <span className="h-px w-8 bg-champagne/45" />
@@ -553,7 +664,7 @@ export function PhotoGallerySection() {
         </div>
 
         {/* ================================================================ */}
-        {/* DESKTOP & TABLET (md+): NEAR FULL-SCREEN 3D HARDCOVER PHOTOBOOK  */}
+        {/* DESKTOP & TABLET (md+): NEAR FULL-SCREEN 3D BENTO PHOTOBOOK      */}
         {/* ================================================================ */}
         <div
           onPointerDown={handlePointerDown}
@@ -563,9 +674,8 @@ export function PhotoGallerySection() {
           }}
           className="mt-4 hidden select-none md:block"
         >
-          {/* Hardcover outer casing with deep tactile paper-stack edges */}
           <div className="relative mx-auto w-full rounded-[22px] bg-gradient-to-b from-[#453A33] to-[#2F2722] p-2.5 shadow-[0_32px_70px_-24px_rgba(44,38,35,0.45)] ring-1 ring-champagne/40 lg:p-3">
-            {/* Multi-layered paper thickness stack on both outer edges */}
+            {/* Multi-layered paper thickness stack on outer edges */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-4 left-1.5 w-2.5 rounded-l bg-gradient-to-r from-[#D7CBB8] via-[#F4ECE0] to-[#E4DACB]"
@@ -575,9 +685,7 @@ export function PhotoGallerySection() {
               className="pointer-events-none absolute inset-y-4 right-1.5 w-2.5 rounded-r bg-gradient-to-l from-[#D7CBB8] via-[#F4ECE0] to-[#E4DACB]"
             />
 
-            {/* Full-Viewport Proportioned 3D Book Canvas */}
             <div className="book-perspective relative h-[calc(100dvh-175px)] min-h-[470px] max-h-[820px] w-full">
-              {/* Static Base Spread (Left 2 photos + Right 2 photos = 4 photos) */}
               <div className="grid h-full w-full grid-cols-2">
                 <BookPageHalf
                   items={leftItems}
@@ -609,7 +717,6 @@ export function PhotoGallerySection() {
                 className="pointer-events-none absolute top-0 left-1/2 z-30 h-9 w-3 -translate-x-1/2 rounded-b-sm bg-gradient-to-b from-champagne-light via-champagne to-champagne-dark shadow-md"
               />
 
-              {/* Physics-driven 3D Turning Page Leaf with Cast Shadows & Gloss */}
               {flipState && (
                 <TurningLeafOverlay
                   flipState={flipState}
@@ -622,7 +729,7 @@ export function PhotoGallerySection() {
         </div>
 
         {/* ================================================================ */}
-        {/* MOBILE (< md): LARGE NEAR FULL-SCREEN 2x2 FLIPPING ALBUM SHEET   */}
+        {/* MOBILE (< md): FREE-STYLE BENTO FLIPPING SHEET (4 ảnh/trang)     */}
         {/* ================================================================ */}
         <div
           onPointerDown={handlePointerDown}
@@ -652,10 +759,10 @@ export function PhotoGallerySection() {
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-charcoal/14 to-transparent"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-charcoal/15 to-transparent"
                 />
 
-                <div className="relative z-10 mb-2 flex shrink-0 items-center justify-between text-[10px] uppercase tracking-[0.22em] text-mocha/80">
+                <div className="relative z-10 mb-2 flex shrink-0 items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-mocha">
                   <span className="inline-flex items-center gap-1.5">
                     <BookOpen className="h-3.5 w-3.5 text-champagne-dark" />
                     <span>
@@ -667,29 +774,29 @@ export function PhotoGallerySection() {
                   </span>
                 </div>
 
-                {/* Full-height 2x2 Grid showing 4 large crisp photos */}
-                <div className="relative z-10 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2.5">
-                  {mobileItems.map(({ photo, globalIndex }) => (
+                {/* Free-Style Tailwind Bento Grid (row-span-6 & row-span-4) — No captions */}
+                <div className="relative z-10 grid min-h-0 flex-1 grid-cols-2 grid-rows-10 gap-2.5">
+                  {mobileItems.map(({ photo, globalIndex }, idx) => (
                     <button
                       key={photo.id}
                       type="button"
                       onClick={() => handleSelectPhoto(globalIndex)}
-                      className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-mocha-border/80 bg-white p-1 text-left shadow-sm active:scale-[0.98]"
+                      aria-label={`Phóng to ${photo.alt}`}
+                      className={`group relative overflow-hidden rounded-xl border border-mocha-border/80 bg-white p-1 shadow-sm active:scale-[0.98] ${
+                        mobileBentoClasses[idx] ?? 'row-span-5'
+                      }`}
                     >
-                      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg bg-paper">
+                      <div className="relative h-full w-full overflow-hidden rounded-lg bg-paper">
                         <WeddingImage
                           src={photo.src}
                           alt={photo.alt}
                           hint={photo.sizeHint}
                           className="pointer-events-none h-full w-full object-cover object-center"
                         />
-                        <span className="absolute right-1.5 bottom-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-charcoal/55 text-ivory backdrop-blur-sm">
+                        <span className="absolute right-1.5 bottom-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-charcoal/65 text-ivory backdrop-blur-sm">
                           <Expand className="h-3 w-3" />
                         </span>
                       </div>
-                      <p className="mt-1 line-clamp-1 shrink-0 px-1 text-center font-serif text-[10px] text-mocha">
-                        {photo.caption}
-                      </p>
                     </button>
                   ))}
                 </div>
@@ -751,7 +858,7 @@ export function PhotoGallerySection() {
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Modal */}
+      {/* Fullscreen Lightbox Modal (Clean Dark Backdrop — No Caption Clutter) */}
       <AnimatePresence>
         {activePhoto && activeLightboxIndex !== null && (
           <motion.div
@@ -764,20 +871,20 @@ export function PhotoGallerySection() {
             role="dialog"
             aria-modal="true"
             aria-label="Xem ảnh cưới phóng to"
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-charcoal/92 p-4 backdrop-blur-md sm:p-8"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-charcoal/90 p-4 backdrop-blur-md sm:p-8"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mb-4 flex w-full max-w-4xl items-center justify-between text-ivory"
+              className="mb-4 flex w-full max-w-5xl items-center justify-between text-ivory"
             >
-              <span className="rounded-full border border-champagne-light/35 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-widest text-champagne-light">
+              <span className="rounded-full border border-champagne-light/45 bg-charcoal/60 px-4 py-1.5 text-xs font-medium tracking-widest text-champagne-light">
                 {activeLightboxIndex + 1} / {photos.length}
               </span>
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Đóng cửa sổ xem ảnh"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-white/10 text-ivory transition-colors hover:bg-white/20"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/30 bg-charcoal/60 text-ivory transition-colors hover:border-champagne-light hover:bg-charcoal"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -785,48 +892,43 @@ export function PhotoGallerySection() {
 
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative flex w-full max-w-4xl flex-1 items-center justify-center"
+              className="relative flex w-full max-w-5xl flex-1 items-center justify-center"
             >
               <button
                 type="button"
                 onClick={showPrevPhoto}
                 aria-label="Ảnh trước"
-                className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 bg-charcoal/70 text-ivory backdrop-blur-sm transition-colors hover:border-champagne-light hover:bg-charcoal sm:-left-4"
+                className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 bg-charcoal/75 text-ivory backdrop-blur-sm transition-colors hover:border-champagne-light hover:bg-charcoal sm:-left-2"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
               <AnimatePresence mode="wait">
-                <motion.figure
+                <motion.div
                   key={activePhoto.id}
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex max-h-[80dvh] flex-col items-center px-12 sm:px-14"
+                  className="flex max-h-[82dvh] items-center justify-center px-12 sm:px-16"
                 >
-                  <div className="overflow-hidden rounded-2xl border border-champagne-light/30 bg-ivory shadow-luxury">
+                  <div className="overflow-hidden rounded-2xl border border-champagne-light/35 bg-ivory shadow-luxury">
                     <WeddingImage
                       src={activePhoto.src}
                       alt={activePhoto.alt}
                       hint={activePhoto.sizeHint}
                       loading="eager"
-                      className="max-h-[70dvh] w-auto max-w-full object-contain"
+                      className="max-h-[78dvh] w-auto max-w-full object-contain"
                     />
                   </div>
-                  <figcaption className="mt-4 text-center">
-                    <p className="font-serif text-sm text-ivory sm:text-base">
-                      {activePhoto.caption}
-                    </p>
-                  </figcaption>
-                </motion.figure>
+                </motion.div>
               </AnimatePresence>
 
               <button
                 type="button"
                 onClick={showNextPhoto}
                 aria-label="Ảnh tiếp theo"
-                className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 bg-charcoal/70 text-ivory backdrop-blur-sm transition-colors hover:border-champagne-light hover:bg-charcoal sm:-right-4"
+                className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/30 bg-charcoal/75 text-ivory backdrop-blur-sm transition-colors hover:border-champagne-light hover:bg-charcoal sm:-right-2"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

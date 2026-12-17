@@ -79,7 +79,7 @@ export function HeroSection({ guestName }: HeroSectionProps) {
           className="h-full w-full object-cover"
         />
         {/* Luxury layered gradient overlay for effortless text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/38 to-charcoal/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/85" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.12)_0%,transparent_65%)]" />
       </motion.div>
 
