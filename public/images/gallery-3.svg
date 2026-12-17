@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE9DF"/>
+      <stop offset="100%" stop-color="#E1D6C5"/>
+    </linearGradient>
+    <radialGradient id="rg" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#g)"/>
+  <rect width="960" height="1200" fill="url(#rg)"/>
+  <rect x="28" y="28" width="904" height="1144" fill="none" stroke="#A98440" stroke-opacity="0.34" stroke-width="1.4"/>
+  <rect x="42" y="42" width="876" height="1116" fill="none" stroke="#8C7A6B" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Corner diamonds -->
+  <g fill="#A98440" fill-opacity="0.55">
+    <polygon points="28,22 34,28 28,34 22,28"/>
+    <polygon points="932,22 938,28 932,34 926,28"/>
+    <polygon points="28,1166 34,1172 28,1178 22,1172"/>
+    <polygon points="932,1166 938,1172 932,1178 926,1172"/>
+  </g>
+  <!-- Editorial wedding emblem -->
+  <g transform="translate(480, 532)" fill="none" stroke="#A98440" stroke-width="1.6" stroke-opacity="0.65">
+    <circle cx="-52.224000000000004" cy="0" r="95.232"/>
+    <circle cx="52.224000000000004" cy="0" r="95.232"/>
+    <path d="M -176.64 138.24 Q 0 69.12 176.64 138.24" stroke-opacity="0.4"/>
+  </g>
+  <text x="480" y="658" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="5" fill="#8C7A6B">ALBUM 03</text>
+  <text x="480" y="708" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#2C2623">Góc Studio Cổ Điển</text>
+  <text x="480" y="754" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#8C7A6B">Portrait 4:5 • 1200×1500</text>
+</svg>

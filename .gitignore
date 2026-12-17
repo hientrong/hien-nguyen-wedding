@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.env
+.env.*
+
+# Không đẩy ảnh gốc dung lượng lớn và file LUT bản quyền lên GitHub công khai
+public/raw_images/
+scripts/lut.cube
+scripts/__pycache__/
+*.pyc
+

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9F5EF"/>
+      <stop offset="100%" stop-color="#ECE2D5"/>
+    </linearGradient>
+    <radialGradient id="pglow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#DFC58C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#DFC58C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#pbg)"/>
+  <rect width="900" height="1200" fill="url(#pglow)"/>
+  <rect x="34" y="34" width="832" height="1132" fill="none" stroke="#C5A059" stroke-opacity="0.34" stroke-width="1.2"/>
+  <path d="M120 1120 L120 420 A330 330 0 0 1 780 420 L780 1120" fill="none" stroke="#C5A059" stroke-opacity="0.4" stroke-width="1.4"/>
+  <!-- Minimal silhouette motif -->
+  <g transform="translate(450, 480)" fill="none" stroke="#8C7A6B" stroke-opacity="0.45" stroke-width="1.6">
+    <circle cx="0" cy="-70" r="64"/>
+    <path d="M-135 165 C-125 60, -65 18, 0 18 C65 18, 125 60, 135 165"/>
+    <path d="M-50 -168 Q0 -210 50 -168" stroke="#C5A059" stroke-opacity="0.6"/>
+  </g>
+  <line x1="310" y1="775" x2="590" y2="775" stroke="#C5A059" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="450" y="828" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="6" fill="#8C7A6B">THE BRIDE</text>
+  <text x="450" y="886" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#2C2623">Thảo Nguyên</text>
+  <text x="450" y="950" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#8C7A6B">Portrait 3:4 • Khuyến nghị 900×1200</text>
+</svg>

@@ -1,0 +1,9 @@
+services:
+  wedding-invitation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: thiep-cuoi-online
+    ports:
+      - "8080:80"
+    restart: unless-stopped

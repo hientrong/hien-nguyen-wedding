@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8F4EE"/>
+      <stop offset="100%" stop-color="#ECE4D8"/>
+    </linearGradient>
+    <radialGradient id="rg" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <rect width="1200" height="900" fill="url(#rg)"/>
+  <rect x="28" y="28" width="1144" height="844" fill="none" stroke="#C5A059" stroke-opacity="0.34" stroke-width="1.4"/>
+  <rect x="42" y="42" width="1116" height="816" fill="none" stroke="#8C7A6B" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Corner diamonds -->
+  <g fill="#C5A059" fill-opacity="0.55">
+    <polygon points="28,22 34,28 28,34 22,28"/>
+    <polygon points="1172,22 1178,28 1172,34 1166,28"/>
+    <polygon points="28,866 34,872 28,878 22,872"/>
+    <polygon points="1172,866 1178,872 1172,878 1166,872"/>
+  </g>
+  <!-- Editorial wedding emblem -->
+  <g transform="translate(600, 382)" fill="none" stroke="#C5A059" stroke-width="1.6" stroke-opacity="0.65">
+    <circle cx="-48.96" cy="0" r="89.28"/>
+    <circle cx="48.96" cy="0" r="89.28"/>
+    <path d="M -165.6 129.6 Q 0 64.8 165.6 129.6" stroke-opacity="0.4"/>
+  </g>
+  <text x="600" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="5" fill="#8C7A6B">MILESTONE 03</text>
+  <text x="600" y="558" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#2C2623">Lời Cầu Hôn</text>
+  <text x="600" y="604" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#8C7A6B">Landscape 4:3 • 1200×900</text>
+</svg>
