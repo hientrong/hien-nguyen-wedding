@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     background-color: #faf8f5;
     color: #2c2623;
     font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
@@ -43,14 +43,15 @@
 }
 
 @layer utilities {
+  /* Dùng svh (Small Viewport Height) cố định để thanh địa chỉ mobile thu/mở KHÔNG làm giật chiều cao section */
   .min-h-dvh {
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
   }
 
   .h-dvh {
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
   }
 
   .pb-safe {

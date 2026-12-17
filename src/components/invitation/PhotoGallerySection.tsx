@@ -648,7 +648,7 @@ export function PhotoGallerySection() {
                 exit="exit"
                 transition={{ duration: 0.56, ease: FLIP_EASE }}
                 style={{ transformOrigin: 'left center', willChange: 'transform' }}
-                className="relative flex h-[calc(100dvh-185px)] min-h-[470px] max-h-[680px] flex-col overflow-hidden rounded-xl border border-mocha-border bg-gradient-to-b from-[#FFFDF9] to-[#F4EFE6] p-3 pl-4"
+                className="relative flex h-[calc(100svh-185px)] min-h-[470px] max-h-[680px] flex-col overflow-hidden rounded-xl border border-mocha-border bg-gradient-to-b from-[#FFFDF9] to-[#F4EFE6] p-3 pl-4"
               >
                 <div
                   aria-hidden="true"

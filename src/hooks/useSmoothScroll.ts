@@ -9,7 +9,8 @@ export const MODAL_LOCK_EVENT = 'wedding:modal-lock';
  */
 const SNAP_THRESHOLD = 0.24;
 const SNAP_DURATION_SEC = 0.78;
-const POST_SNAP_COOLDOWN_MS = 280;
+const POST_SNAP_COOLDOWN_MS = 300;
+const MOBILE_IDLE_DEBOUNCE_MS = 140;
 
 export function emitModalLock(locked: boolean): void {
   if (typeof window === 'undefined') return;
@@ -38,21 +39,22 @@ export function smoothScrollToSection(sectionId: string): void {
   if (activeLenis) {
     activeLenis.scrollTo(target, {
       offset: 0,
-      duration: 1.05,
+      duration: 1.0,
       easing: easeOutExpo,
       lock: true,
       force: true,
       onComplete: () => {
         programmaticResetTimer = window.setTimeout(() => {
           isProgrammaticJump = false;
-        }, 180);
+        }, 200);
       },
     });
   } else {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: 'smooth' });
     programmaticResetTimer = window.setTimeout(() => {
       isProgrammaticJump = false;
-    }, 900);
+    }, 850);
   }
 }
 
@@ -72,13 +74,76 @@ function getDocumentTop(el: HTMLElement): number {
 }
 
 /**
- * Kết hợp Lenis Smooth Scroll + Smart Section Auto-Snap (ngưỡng 20–30%):
- * - Khi người dùng lướt làm lộ >= 24% section kế tiếp (hoặc section trước đó),
- *   tự động cuộn mượt và khóa chính xác vào toàn màn hình section đó.
- * - Chống lướt lố (overshoot) bằng cơ chế lock quán tính wheel/trackpad trong lúc snap
- *   + cooldown ngắn sau khi đáp xuống section.
- * - Tương thích section dài trên điện thoại: chỉ snap khi lướt qua ranh giới section mới,
- *   và không giật tay khi ngón tay vẫn đang giữ màn hình cảm ứng.
+ * Tìm tọa độ Y mục tiêu của section cần auto-snap theo hướng cuộn (1: xuống, -1: lên)
+ * khi section lân cận đã lộ vào khung nhìn >= SNAP_THRESHOLD (24%).
+ */
+function findSnapTargetY(direction: 1 | -1): number | null {
+  const sections = getSnapSections();
+  if (sections.length < 2) return null;
+
+  const vh = window.innerHeight;
+  if (vh <= 0) return null;
+
+  const maxScroll = Math.max(
+    0,
+    document.documentElement.scrollHeight - vh
+  );
+
+  if (direction === 1) {
+    // Cuộn XUỐNG: tìm section kế tiếp vừa đi vào từ mép dưới viewport
+    for (let i = 0; i < sections.length; i++) {
+      const el = sections[i];
+      const rect = el.getBoundingClientRect();
+
+      if (rect.top > 12 && rect.top < vh) {
+        const visibleHeight = vh - rect.top;
+        const basis = Math.min(vh, Math.max(rect.height, 1));
+        const ratio = visibleHeight / basis;
+
+        if (ratio >= SNAP_THRESHOLD) {
+          const targetY = Math.max(0, Math.min(getDocumentTop(el), maxScroll));
+          return Math.abs(targetY - window.scrollY) > 12 ? targetY : null;
+        }
+      }
+    }
+  } else {
+    // Cuộn LÊN: tìm section phía trên vừa lộ xuống từ mép trên viewport
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const el = sections[i];
+      const rect = el.getBoundingClientRect();
+
+      if (rect.bottom > 12 && rect.bottom < vh - 12 && rect.top < -12) {
+        const visibleHeight = rect.bottom;
+        const basis = Math.min(vh, Math.max(rect.height, 1));
+        const ratio = visibleHeight / basis;
+
+        if (ratio >= SNAP_THRESHOLD) {
+          const elTop = getDocumentTop(el);
+          // Nếu section cao hơn màn hình (VD trên điện thoại) -> căn mượt vào phần đáy section để đọc ngược tự nhiên
+          const rawTarget =
+            rect.height > vh + 48 ? elTop + rect.height - vh : elTop;
+          const targetY = Math.max(0, Math.min(rawTarget, maxScroll));
+          return Math.abs(targetY - window.scrollY) > 12 ? targetY : null;
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Kiến trúc cuộn tách biệt chuẩn cho Desktop vs Mobile (chống giật / khựng 100%):
+ *
+ * - **Mobile / Touch (iOS Safari, Android Chrome, Zalo WebView):**
+ *   Không dùng JS RAF (Lenis) tranh giành với quán tính native của hệ điều hành.
+ *   Đợi quán tính vuốt native dừng hẳn (`scrollend` hoặc idle 140ms) rồi thực hiện
+ *   DUY NHẤT 1 lần `window.scrollTo({ top, behavior: 'smooth' })` cho mỗi lượt chạm
+ *   (`hasSnappedForGesture = true`), triệt tiêu hoàn toàn hiện tượng giật lên xuống.
+ *
+ * - **Desktop / Trackpad (pointer: fine):**
+ *   Dùng Lenis smooth wheel + capture-phase wheel lock để snap ngay tại ngưỡng 24%
+ *   và chống lướt lố sang section thứ 2.
  */
 export function useSmoothScroll(enabled: boolean): void {
   const rafRef = useRef<number>(0);
@@ -91,6 +156,148 @@ export function useSmoothScroll(enabled: boolean): void {
     ).matches;
     if (prefersReducedMotion) return;
 
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const isTouchPrimary =
+      window.matchMedia('(pointer: coarse)').matches && !hasFinePointer;
+
+    let isModalLocked = false;
+
+    // =========================================================================
+    // NHÁNH 1: ĐIỆN THOẠI / TABLET CẢM ỨNG (100% Native Compositor + Single-Shot Snap)
+    // =========================================================================
+    if (isTouchPrimary) {
+      let isTouching = false;
+      let gestureStartScrollY = window.scrollY;
+      let hasSnappedForGesture = true;
+      let isNativeSnapping = false;
+      let idleTimer: number | null = null;
+      let snapUnlockTimer: number | null = null;
+
+      const clearTimers = () => {
+        if (idleTimer !== null) {
+          window.clearTimeout(idleTimer);
+          idleTimer = null;
+        }
+        if (snapUnlockTimer !== null) {
+          window.clearTimeout(snapUnlockTimer);
+          snapUnlockTimer = null;
+        }
+      };
+
+      const runMobileSettledSnap = () => {
+        if (
+          isTouching ||
+          isModalLocked ||
+          isProgrammaticJump ||
+          isNativeSnapping ||
+          hasSnappedForGesture
+        ) {
+          return;
+        }
+
+        const netDelta = window.scrollY - gestureStartScrollY;
+        // Chỉ snap nếu người dùng thực sự đã vuốt > 24px
+        if (Math.abs(netDelta) < 24) {
+          hasSnappedForGesture = true;
+          return;
+        }
+
+        const direction: 1 | -1 = netDelta > 0 ? 1 : -1;
+        const targetY = findSnapTargetY(direction);
+
+        // Khóa cứng: mỗi lượt vuốt chỉ đánh giá/snap TỐI ĐA 1 LẦN duy nhất -> không bao giờ giật lên xuống!
+        hasSnappedForGesture = true;
+
+        if (targetY !== null) {
+          isNativeSnapping = true;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          snapUnlockTimer = window.setTimeout(() => {
+            isNativeSnapping = false;
+          }, 600);
+        }
+      };
+
+      const scheduleIdleCheck = () => {
+        if (idleTimer !== null) {
+          window.clearTimeout(idleTimer);
+        }
+        idleTimer = window.setTimeout(runMobileSettledSnap, MOBILE_IDLE_DEBOUNCE_MS);
+      };
+
+      const handleTouchStart = (event: TouchEvent) => {
+        if (isModalLocked || isInsidePreventedScrollArea(event.target)) return;
+        clearTimers();
+        isTouching = true;
+        isNativeSnapping = false;
+        hasSnappedForGesture = false;
+        gestureStartScrollY = window.scrollY;
+      };
+
+      const handleTouchEnd = () => {
+        if (!isTouching) return;
+        isTouching = false;
+        scheduleIdleCheck();
+      };
+
+      const handleScroll = () => {
+        if (isTouching || isModalLocked || isProgrammaticJump || isNativeSnapping) {
+          return;
+        }
+        if (!hasSnappedForGesture) {
+          // Tiếp tục lùi timer khi quán tính cuộn native vẫn đang trôi
+          scheduleIdleCheck();
+        }
+      };
+
+      const handleScrollEnd = () => {
+        if (isNativeSnapping) {
+          isNativeSnapping = false;
+          if (snapUnlockTimer !== null) {
+            window.clearTimeout(snapUnlockTimer);
+            snapUnlockTimer = null;
+          }
+          return;
+        }
+        if (!isTouching && !hasSnappedForGesture) {
+          if (idleTimer !== null) {
+            window.clearTimeout(idleTimer);
+            idleTimer = null;
+          }
+          runMobileSettledSnap();
+        }
+      };
+
+      const handleModalLock = (event: Event) => {
+        const custom = event as CustomEvent<boolean>;
+        isModalLocked = Boolean(custom.detail);
+        if (isModalLocked) {
+          clearTimers();
+          isNativeSnapping = false;
+          hasSnappedForGesture = true;
+        }
+      };
+
+      window.addEventListener('touchstart', handleTouchStart, { passive: true });
+      window.addEventListener('touchend', handleTouchEnd, { passive: true });
+      window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('scrollend', handleScrollEnd, { passive: true });
+      window.addEventListener(MODAL_LOCK_EVENT, handleModalLock);
+
+      return () => {
+        clearTimers();
+        window.removeEventListener('touchstart', handleTouchStart);
+        window.removeEventListener('touchend', handleTouchEnd);
+        window.removeEventListener('touchcancel', handleTouchEnd);
+        window.removeEventListener('scroll', handleScroll);
+        window.removeEventListener('scrollend', handleScrollEnd);
+        window.removeEventListener(MODAL_LOCK_EVENT, handleModalLock);
+      };
+    }
+
+    // =========================================================================
+    // NHÁNH 2: DESKTOP / TRACKPAD (Lenis Smooth Wheel + Capture Overshoot Lock)
+    // =========================================================================
     const lenis = new Lenis({
       duration: 1.05,
       easing: easeOutExpo,
@@ -99,22 +306,19 @@ export function useSmoothScroll(enabled: boolean): void {
       smoothWheel: true,
       wheelMultiplier: 0.9,
       syncTouch: false,
-      touchMultiplier: 1.35,
     });
 
     activeLenis = lenis;
 
-    let isModalLocked = false;
     let isSnapping = false;
     let isTouching = false;
-    let touchStartY = 0;
-    let lastTouchDirection: 1 | -1 | 0 = 0;
-    let touchMomentumUntil = 0;
     let cooldownUntil = 0;
     let lastScrollY = window.scrollY;
     let lastDirection: 1 | -1 | 0 = 0;
     let snapSafetyTimer: number | null = null;
-    let settleTouchTimer: number | null = null;
+    let hybridIdleTimer: number | null = null;
+    let hybridStartScrollY = window.scrollY;
+    let hybridSnapped = true;
 
     const clearSnapSafety = () => {
       if (snapSafetyTimer !== null) {
@@ -130,26 +334,16 @@ export function useSmoothScroll(enabled: boolean): void {
       lastScrollY = window.scrollY;
     };
 
-    const snapToY = (targetY: number) => {
-      const maxScroll = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const clampedY = Math.max(0, Math.min(targetY, maxScroll));
-
-      // Tránh snap thừa nếu đã gần như khớp vị trí
-      if (Math.abs(clampedY - window.scrollY) < 6) return;
-
+    const snapDesktopToY = (targetY: number) => {
       isSnapping = true;
       clearSnapSafety();
 
-      // Safety fallback phòng trường hợp onComplete không được gọi khi resize
       snapSafetyTimer = window.setTimeout(
         finishSnap,
         SNAP_DURATION_SEC * 1000 + 220
       );
 
-      lenis.scrollTo(clampedY, {
+      lenis.scrollTo(targetY, {
         duration: SNAP_DURATION_SEC,
         easing: easeOutExpo,
         lock: true,
@@ -158,74 +352,6 @@ export function useSmoothScroll(enabled: boolean): void {
       });
     };
 
-    /**
-     * Đánh giá vị trí các section hiện tại để tự động khớp đúng section mục tiêu
-     * khi người dùng đã cuộn vào >= 24% (khoảng 20–30%) của section tiếp theo / trước đó.
-     */
-    const evaluateSectionSnap = (direction: 1 | -1) => {
-      if (
-        isModalLocked ||
-        isSnapping ||
-        isProgrammaticJump ||
-        isTouching ||
-        performance.now() < cooldownUntil
-      ) {
-        return;
-      }
-
-      const sections = getSnapSections();
-      if (sections.length < 2) return;
-
-      const vh = window.innerHeight;
-      if (vh <= 0) return;
-
-      if (direction === 1) {
-        // Đang cuộn XUỐNG: tìm section kế tiếp vừa đi vào từ mép dưới khung nhìn
-        for (let i = 0; i < sections.length; i++) {
-          const el = sections[i];
-          const rect = el.getBoundingClientRect();
-
-          // Mép trên section đang nằm trong viewport (chưa chạm đỉnh)
-          if (rect.top > 8 && rect.top < vh) {
-            const visibleHeight = vh - rect.top;
-            const basis = Math.min(vh, Math.max(rect.height, 1));
-            const ratio = visibleHeight / basis;
-
-            if (ratio >= SNAP_THRESHOLD) {
-              snapToY(getDocumentTop(el));
-              return;
-            }
-          }
-        }
-      } else {
-        // Đang cuộn LÊN: tìm section phía trên vừa lộ xuống từ mép trên khung nhìn
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const el = sections[i];
-          const rect = el.getBoundingClientRect();
-
-          // Mép dưới section phía trên đang nằm trong viewport (chưa hiện hết đỉnh)
-          if (rect.bottom > 8 && rect.bottom < vh - 8 && rect.top < -8) {
-            const visibleHeight = rect.bottom;
-            const basis = Math.min(vh, Math.max(rect.height, 1));
-            const ratio = visibleHeight / basis;
-
-            if (ratio >= SNAP_THRESHOLD) {
-              const elTop = getDocumentTop(el);
-              // Nếu section vừa 1 màn hình -> căn đúng mép trên section.
-              // Nếu section cao hơn màn hình (VD trên mobile) -> căn đẹp xuống phần đáy section để đọc ngược tự nhiên.
-              const targetY =
-                rect.height > vh + 40
-                  ? elTop + rect.height - vh
-                  : elTop;
-              snapToY(targetY);
-              return;
-            }
-          }
-        }
-      }
-    };
-
-    // Chặn quán tính wheel/trackpad dư thừa trong lúc đang snap & cooldown để tuyệt đối không lướt lố sang section thứ 2
     const handleWheel = (event: WheelEvent) => {
       if (isModalLocked || isInsidePreventedScrollArea(event.target)) return;
 
@@ -240,43 +366,33 @@ export function useSmoothScroll(enabled: boolean): void {
       }
     };
 
-    // Theo dõi chạm màn hình trên Mobile / Tablet để chỉ auto-snap sau khi nhấc tay (không giật khi đang kéo)
+    // Hỗ trợ máy tính bảng / laptop cảm ứng lai (hybrid)
     const handleTouchStart = (event: TouchEvent) => {
       if (isModalLocked || isInsidePreventedScrollArea(event.target)) return;
       isTouching = true;
-      touchStartY = event.touches[0]?.clientY ?? 0;
-      lastTouchDirection = 0;
-      if (settleTouchTimer !== null) {
-        window.clearTimeout(settleTouchTimer);
-        settleTouchTimer = null;
-      }
-    };
-
-    const handleTouchMove = (event: TouchEvent) => {
-      if (!isTouching) return;
-      const currentY = event.touches[0]?.clientY ?? touchStartY;
-      const dy = touchStartY - currentY;
-      if (Math.abs(dy) > 8) {
-        lastTouchDirection = dy > 0 ? 1 : -1;
-        lastDirection = lastTouchDirection;
+      hybridSnapped = false;
+      hybridStartScrollY = window.scrollY;
+      if (hybridIdleTimer !== null) {
+        window.clearTimeout(hybridIdleTimer);
+        hybridIdleTimer = null;
       }
     };
 
     const handleTouchEnd = () => {
       if (!isTouching) return;
       isTouching = false;
-      touchMomentumUntil = performance.now() + 550;
-
-      const dir = lastTouchDirection || lastDirection;
-      if (dir !== 0) {
-        // Kiểm tra ngay sau khi nhấc tay (phục vụ cú vuốt dừng tại 20–30%)
-        settleTouchTimer = window.setTimeout(() => {
-          evaluateSectionSnap(dir);
-        }, 55);
-      }
+      hybridIdleTimer = window.setTimeout(() => {
+        if (isTouching || hybridSnapped || isSnapping || isModalLocked) return;
+        const delta = window.scrollY - hybridStartScrollY;
+        hybridSnapped = true;
+        if (Math.abs(delta) < 24) return;
+        const targetY = findSnapTargetY(delta > 0 ? 1 : -1);
+        if (targetY !== null) {
+          snapDesktopToY(targetY);
+        }
+      }, MOBILE_IDLE_DEBOUNCE_MS);
     };
 
-    // Lắng nghe sự kiện cuộn từ Lenis (Desktop) và native scroll (Mobile momentum)
     lenis.on('scroll', ({ scroll, velocity }: { scroll: number; velocity: number }) => {
       const delta = scroll - lastScrollY;
       if (Math.abs(delta) > 0.5) {
@@ -284,7 +400,13 @@ export function useSmoothScroll(enabled: boolean): void {
       }
       lastScrollY = scroll;
 
-      if (isTouching || isSnapping || isProgrammaticJump || isModalLocked) {
+      if (
+        isTouching ||
+        isSnapping ||
+        isProgrammaticJump ||
+        isModalLocked ||
+        performance.now() < cooldownUntil
+      ) {
         return;
       }
 
@@ -292,32 +414,12 @@ export function useSmoothScroll(enabled: boolean): void {
         velocity > 0.05 ? 1 : velocity < -0.05 ? -1 : lastDirection;
 
       if (dir !== 0) {
-        evaluateSectionSnap(dir);
+        const targetY = findSnapTargetY(dir);
+        if (targetY !== null) {
+          snapDesktopToY(targetY);
+        }
       }
     });
-
-    const handleNativeTouchScroll = () => {
-      if (
-        isTouching ||
-        isSnapping ||
-        isProgrammaticJump ||
-        isModalLocked ||
-        performance.now() > touchMomentumUntil
-      ) {
-        return;
-      }
-
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY;
-      if (Math.abs(delta) > 0.5) {
-        lastDirection = delta > 0 ? 1 : -1;
-      }
-      lastScrollY = currentY;
-
-      if (lastDirection !== 0) {
-        evaluateSectionSnap(lastDirection);
-      }
-    };
 
     const handleModalLock = (event: Event) => {
       const custom = event as CustomEvent<boolean>;
@@ -331,12 +433,13 @@ export function useSmoothScroll(enabled: boolean): void {
       }
     };
 
-    window.addEventListener('wheel', handleWheel, { passive: false, capture: true });
+    window.addEventListener('wheel', handleWheel, {
+      passive: false,
+      capture: true,
+    });
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('touchend', handleTouchEnd, { passive: true });
     window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
-    window.addEventListener('scroll', handleNativeTouchScroll, { passive: true });
     window.addEventListener(MODAL_LOCK_EVENT, handleModalLock);
 
     const raf = (time: number) => {
@@ -347,15 +450,13 @@ export function useSmoothScroll(enabled: boolean): void {
 
     return () => {
       clearSnapSafety();
-      if (settleTouchTimer !== null) {
-        window.clearTimeout(settleTouchTimer);
+      if (hybridIdleTimer !== null) {
+        window.clearTimeout(hybridIdleTimer);
       }
       window.removeEventListener('wheel', handleWheel, { capture: true });
       window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('touchend', handleTouchEnd);
       window.removeEventListener('touchcancel', handleTouchEnd);
-      window.removeEventListener('scroll', handleNativeTouchScroll);
       window.removeEventListener(MODAL_LOCK_EVENT, handleModalLock);
       window.cancelAnimationFrame(rafRef.current);
       lenis.destroy();
