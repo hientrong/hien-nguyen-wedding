@@ -103,9 +103,9 @@ export const weddingConfig = {
       title: 'Thước Phim Hành Trình 2023 – 2026',
       subtitle:
         'Những thước phim lưu giữ nụ cười, những chuyến đi xa và hành trình trưởng thành bên nhau của Trọng Hiền & Thảo Nguyên.',
-      durationLabel: '03:20',
-      posterImage: '/images/hero.jpg',
-      localVideoSrc: '/video/love-story.mp4',
+      durationLabel: '02:28',
+      posterImage: 'images/hero.jpg',
+      localVideoSrc: 'video/love-story.mp4',
       youtubeUrl: '',
       fallbackNotice: 'Thước phim kỷ niệm đang được hoàn thiện — mời bạn xem trước album ảnh hành trình 2023–2026 bên dưới.',
       fallbackButtonLabel: 'Xem ngay Chương 1 • Khởi đầu',
