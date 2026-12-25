@@ -1,23 +1,43 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Gift, X } from 'lucide-react';
+import { Check, Copy, Gift, Sparkles, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { emitModalLock } from '../../hooks/useSmoothScroll';
 import { copyToClipboard } from '../../services/imagePreloadService';
-import type { BankAccountInfo } from '../../types/wedding';
+import type { BankAccountInfo, GuestSide } from '../../types/wedding';
 import { SectionHeader } from '../ui/SectionHeader';
 import { SectionStage } from '../ui/SectionStage';
 import { WeddingImage } from '../ui/WeddingImage';
 
 interface WeddingGiftSectionProps {
+  guestSide?: GuestSide;
   onShowToast: (text: string, variant?: 'default' | 'success' | 'info') => void;
 }
 
-export function WeddingGiftSection({ onShowToast }: WeddingGiftSectionProps) {
+function getPreferredAccountId(guestSide?: GuestSide): string | null {
+  if (guestSide === 'NhaTrai') return 'groom-bank';
+  if (guestSide === 'NhaGai') return 'bride-bank';
+  return null;
+}
+
+export function WeddingGiftSection({
+  guestSide,
+  onShowToast,
+}: WeddingGiftSectionProps) {
   const { gift } = weddingConfig;
+  const preferredAccountId = getPreferredAccountId(guestSide);
+
   const [isOpen, setIsOpen] = useState(false);
-  const [mobileTabId, setMobileTabId] = useState<string>(gift.accounts[0].id);
+  const [mobileTabId, setMobileTabId] = useState<string>(
+    preferredAccountId ?? gift.accounts[0].id
+  );
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (preferredAccountId) {
+      setMobileTabId(preferredAccountId);
+    }
+  }, [preferredAccountId]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -53,14 +73,26 @@ export function WeddingGiftSection({ onShowToast }: WeddingGiftSectionProps) {
 
   const renderBankCard = (account: BankAccountInfo) => {
     const isCopied = copiedId === account.id;
+    const isHighlighted = preferredAccountId === account.id;
 
     return (
       <div
         key={account.id}
-        className="flex flex-col items-center rounded-2xl border border-mocha-border bg-ivory p-5 text-center shadow-sm"
+        className={`relative flex flex-col items-center rounded-2xl border p-5 text-center transition-all ${
+          isHighlighted
+            ? 'border-champagne bg-gradient-to-b from-[#FFFDF9] to-[#F6EFE0] shadow-gold ring-2 ring-champagne/25'
+            : 'border-mocha-border bg-ivory shadow-sm'
+        }`}
       >
-        <span className="rounded-full border border-champagne/45 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-dark">
-          {account.sideLabel}
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
+            isHighlighted
+              ? 'bg-champagne text-ivory'
+              : 'border border-champagne/45 bg-white text-champagne-dark'
+          }`}
+        >
+          {isHighlighted && <Sparkles className="h-3 w-3" />}
+          <span>{account.sideLabel}</span>
         </span>
 
         <h4 className="mt-3 font-serif text-lg font-medium text-charcoal">
@@ -68,7 +100,11 @@ export function WeddingGiftSection({ onShowToast }: WeddingGiftSectionProps) {
         </h4>
 
         {/* QR Code Placeholder / Image */}
-        <div className="mt-4 w-48 overflow-hidden rounded-xl border border-champagne/35 bg-white p-2 shadow-sm sm:w-52">
+        <div
+          className={`mt-4 w-48 overflow-hidden rounded-xl border bg-white p-2 shadow-sm sm:w-52 ${
+            isHighlighted ? 'border-champagne/65' : 'border-champagne/35'
+          }`}
+        >
           <div className="aspect-square w-full overflow-hidden rounded-lg bg-paper">
             <WeddingImage
               src={account.qrImage}
@@ -201,7 +237,7 @@ export function WeddingGiftSection({ onShowToast }: WeddingGiftSectionProps) {
                 </button>
               </div>
 
-              {/* Mobile Segmented Switcher (so QR fits cleanly without scrolling on small phones) */}
+              {/* Mobile Segmented Switcher (mặc định chọn sẵn đúng tab Nhà Trai / Nhà Gái) */}
               <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-paper p-1 sm:hidden">
                 {gift.accounts.map((account) => {
                   const active = mobileTabId === account.id;
@@ -229,7 +265,7 @@ export function WeddingGiftSection({ onShowToast }: WeddingGiftSectionProps) {
                   .map((account) => renderBankCard(account))}
               </div>
 
-              {/* Tablet / Desktop Side-by-side Cards */}
+              {/* Tablet / Desktop Side-by-side Cards (tự highlight thẻ của Nhà Trai / Nhà Gái) */}
               <div className="mt-5 hidden gap-5 sm:grid sm:grid-cols-2">
                 {gift.accounts.map((account) => renderBankCard(account))}
               </div>

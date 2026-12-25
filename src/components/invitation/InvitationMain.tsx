@@ -1,5 +1,6 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
+import type { VerifiedGuest } from '../../types/wedding';
 import { CoupleSection } from './CoupleSection';
 import { EventDetailsSection } from './EventDetailsSection';
 import { FooterSection } from './FooterSection';
@@ -12,15 +13,15 @@ import { SectionNavDots } from './SectionNavDots';
 import { WeddingGiftSection } from './WeddingGiftSection';
 
 interface InvitationMainProps {
-  guestName: string;
-  initialRsvpName: string;
+  guest: VerifiedGuest;
+  onGuestUpdated: (updated: VerifiedGuest) => void;
   onReplayIntro: () => void;
   onShowToast: (text: string, variant?: 'default' | 'success' | 'info') => void;
 }
 
 export function InvitationMain({
-  guestName,
-  initialRsvpName,
+  guest,
+  onGuestUpdated,
   onReplayIntro,
   onShowToast,
 }: InvitationMainProps) {
@@ -53,16 +54,20 @@ export function InvitationMain({
       <SectionNavDots />
 
       <main>
-        <HeroSection guestName={guestName} />
+        <HeroSection guestName={guest.name} />
         <CoupleSection />
         <LoveStorySection />
         <EventDetailsSection onShowToast={onShowToast} />
         <PhotoGallerySection />
         <RsvpGuestbookSection
-          initialGuestName={initialRsvpName}
+          guest={guest}
+          onGuestUpdated={onGuestUpdated}
           onShowToast={onShowToast}
         />
-        <WeddingGiftSection onShowToast={onShowToast} />
+        <WeddingGiftSection
+          guestSide={guest.side}
+          onShowToast={onShowToast}
+        />
       </main>
 
       <FooterSection onReplayIntro={onReplayIntro} />

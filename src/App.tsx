@@ -6,21 +6,27 @@ import { ToastContainer } from './components/ui/ToastContainer';
 import { weddingConfig } from './config/weddingConfig';
 import { audioService } from './services/audioService';
 import {
-  getGuestNameFromUrl,
   getPriorityPreloadUrls,
   preloadImages,
 } from './services/imagePreloadService';
-import type { IntroStage, ToastMessage } from './types/wedding';
+import { getGuestCodeFromUrl, verifyGuest } from './services/weddingApi';
+import type {
+  AccessGateStatus,
+  IntroStage,
+  ToastMessage,
+  VerifiedGuest,
+} from './types/wedding';
 
 const VERIFYING_DURATION_MS = 600;
 const RIPPLE_DURATION_MS = 1200;
 const GREETING_DURATION_MS = 2200;
 
 export function App() {
+  const [accessStatus, setAccessStatus] = useState<AccessGateStatus>('LOADING');
+  const [verifiedGuest, setVerifiedGuest] = useState<VerifiedGuest | null>(null);
+  const [canRetryVerify, setCanRetryVerify] = useState(false);
+
   const [stage, setStage] = useState<IntroStage>('INPUT');
-  const [guestNameInput, setGuestNameInput] = useState<string>(() =>
-    getGuestNameFromUrl()
-  );
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const timersRef = useRef<number[]>([]);
 
@@ -29,10 +35,40 @@ export function App() {
     timersRef.current = [];
   }, []);
 
+  const runVerification = useCallback(async () => {
+    const code = getGuestCodeFromUrl();
+    if (!code) {
+      setVerifiedGuest(null);
+      setCanRetryVerify(false);
+      setAccessStatus('INVALID');
+      return;
+    }
+
+    setAccessStatus('LOADING');
+    setCanRetryVerify(false);
+
+    const result = await verifyGuest(code);
+    if (result.ok && result.guest) {
+      setVerifiedGuest(result.guest);
+      setAccessStatus('VALID');
+      void preloadImages(getPriorityPreloadUrls());
+    } else {
+      setVerifiedGuest(null);
+      // Cho phép thử lại nếu lỗi mạng tạm thời, không cho vào thiệp
+      const isNetworkIssue =
+        result.error !== undefined &&
+        result.error !== 'Invalid guest code' &&
+        result.error !== 'Unauthorized';
+      setCanRetryVerify(isNetworkIssue);
+      setAccessStatus('INVALID');
+    }
+  }, []);
+
   useEffect(() => {
     document.title = weddingConfig.meta.pageTitle;
+    void runVerification();
     return () => clearStageTimers();
-  }, [clearStageTimers]);
+  }, [runVerification, clearStageTimers]);
 
   const showToast = useCallback(
     (text: string, variant: ToastMessage['variant'] = 'default') => {
@@ -40,20 +76,17 @@ export function App() {
       setToasts((prev) => [...prev.slice(-2), { id, text, variant }]);
       window.setTimeout(() => {
         setToasts((prev) => prev.filter((item) => item.id !== id));
-      }, 2800);
+      }, 3200);
     },
     []
   );
 
-  const resolvedGuestName =
-    guestNameInput.trim() || weddingConfig.intro.defaultGuestName;
-
   /**
-   * State Machine Choreography:
+   * State Machine Choreography (chỉ chạy khi đã xác thực hợp lệ):
    * INPUT -> VERIFYING (0.6s) -> RIPPLE (1.2s) -> GREETING (2.2s) -> INVITATION
    */
   const handleOpenInvitation = useCallback(() => {
-    if (stage !== 'INPUT') return;
+    if (accessStatus !== 'VALID' || !verifiedGuest || stage !== 'INPUT') return;
 
     clearStageTimers();
 
@@ -80,7 +113,7 @@ export function App() {
     }, VERIFYING_DURATION_MS + RIPPLE_DURATION_MS + GREETING_DURATION_MS);
 
     timersRef.current = [t1, t2, t3];
-  }, [stage, clearStageTimers]);
+  }, [accessStatus, verifiedGuest, stage, clearStageTimers]);
 
   const handleReplayIntro = useCallback(() => {
     clearStageTimers();
@@ -88,24 +121,28 @@ export function App() {
     setStage('INPUT');
   }, [clearStageTimers]);
 
+  const isInvitationUnlocked =
+    accessStatus === 'VALID' && verifiedGuest !== null && stage === 'INVITATION';
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-dvh bg-ivory text-charcoal">
         <AnimatePresence mode="wait">
-          {stage !== 'INVITATION' ? (
+          {!isInvitationUnlocked ? (
             <IntroExperience
               key="intro-experience"
-              stage={stage}
-              guestNameInput={guestNameInput}
-              resolvedGuestName={resolvedGuestName}
-              onGuestNameChange={setGuestNameInput}
+              accessStatus={accessStatus}
+              guest={verifiedGuest}
+              stage={stage === 'INVITATION' ? 'INPUT' : stage}
+              canRetry={canRetryVerify}
+              onRetryVerify={runVerification}
               onOpenInvitation={handleOpenInvitation}
             />
           ) : (
             <InvitationMain
               key="invitation-main"
-              guestName={resolvedGuestName}
-              initialRsvpName={guestNameInput.trim()}
+              guest={verifiedGuest}
+              onGuestUpdated={setVerifiedGuest}
               onReplayIntro={handleReplayIntro}
               onShowToast={showToast}
             />

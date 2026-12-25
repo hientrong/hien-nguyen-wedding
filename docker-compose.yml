@@ -3,6 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_GAS_API_URL: ${VITE_GAS_API_URL:-}
+        VITE_GAS_API_SECRET: ${VITE_GAS_API_SECRET:-}
     container_name: thiep-cuoi-online
     ports:
       - "8080:80"

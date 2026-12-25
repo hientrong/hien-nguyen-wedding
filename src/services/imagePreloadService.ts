@@ -16,20 +16,6 @@ export function resolveAssetUrl(path: string): string {
 }
 
 /**
- * Đọc tên khách mời từ URL query param `?name=...` (VD: `/?name=Anh+Minh`)
- */
-export function getGuestNameFromUrl(): string {
-  if (typeof window === 'undefined') return '';
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const raw = params.get('name');
-    return raw ? raw.trim() : '';
-  } catch {
-    return '';
-  }
-}
-
-/**
  * Danh sách ảnh ưu tiên preload trong giai đoạn VERIFYING -> RIPPLE
  * để màn hình thiệp chính hiển thị tức thì không giật khựng.
  */

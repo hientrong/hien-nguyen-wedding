@@ -5,6 +5,7 @@ dist-ssr
 .DS_Store
 .env
 .env.*
+!.env.example
 
 # Không đẩy ảnh gốc dung lượng lớn và file LUT bản quyền lên GitHub công khai
 public/raw_images/

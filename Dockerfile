@@ -9,8 +9,15 @@ COPY package*.json ./
 # Install dependencies (resolves Alpine musl native optional packages cleanly)
 RUN npm install --no-audit --no-fund
 
-# Copy project source and build production static bundle
+# Copy project source
 COPY . .
+
+# Receive Google Apps Script API config at build time (Vite embeds VITE_* into static bundle)
+ARG VITE_GAS_API_URL=""
+ARG VITE_GAS_API_SECRET=""
+ENV VITE_GAS_API_URL=${VITE_GAS_API_URL}
+ENV VITE_GAS_API_SECRET=${VITE_GAS_API_SECRET}
+
 RUN npm run build
 
 # Stage 2: Serve static files via lightweight Nginx

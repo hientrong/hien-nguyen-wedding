@@ -1,103 +1,113 @@
 # Thiệp Cưới Online (Interactive Wedding Invitation)
 
-Dự án web **Thiệp Cưới Online** tối ưu hiệu năng **60fps** cho màn hình di động (đặc biệt trình duyệt tích hợp Zalo / Messenger), xây dựng bằng **React + TypeScript + Vite + Tailwind CSS + Framer Motion + HTML5 Canvas**, đóng gói sẵn bằng **Docker + Nginx**.
+Dự án web **Thiệp Cưới Online** tối ưu hiệu năng **60fps** cho màn hình di động (đặc biệt trình duyệt tích hợp Zalo / Messenger), xây dựng bằng **React + TypeScript + Vite + Tailwind CSS + Framer Motion + HTML5 Canvas**, tích hợp backend **Google Sheets + Google Apps Script (GAS)** và đóng gói sẵn bằng **Docker + Nginx**.
 
 ---
 
-## 1. Chạy nhanh bằng Docker
+## 1. Cấu hình Backend Google Sheets + Google Apps Script
 
-Đảm bảo máy đã bật Docker Desktop, sau đó chạy lệnh tại thư mục gốc dự án:
+### Bước 1: Tạo Google Sheet & tab `KhachMoi`
+1. Tạo 1 file Google Sheets mới và đổi tên tab thành chính xác **`KhachMoi`**.
+2. Tạo dòng tiêu đề (Hàng 1) gồm đúng **9 cột** từ `A1` đến `I1`:
+   | Cột | Tên cột | Ví dụ giá trị |
+   | :-: | :--- | :--- |
+   | A | `MaKhach` | *(tự sinh 8 ký tự khi nhập cột B)* |
+   | B | `XungHo_Ten` | `Anh Minh & Gia đình` |
+   | C | `Nha` | Dropdown: `NhaTrai` hoặc `NhaGai` |
+   | D | `LinkThiep` | *(tự điền `${BASE_URL}/?c=${MaKhach}`)* |
+   | E | `TrangThaiRSVP` | *(để trống, tự cập nhật khi khách gửi)* |
+   | F | `SoNguoi` | *(để trống, tự cập nhật khi khách gửi)* |
+   | G | `LoiChuc` | *(để trống, tự cập nhật khi khách gửi)* |
+   | H | `ThoiGianCapNhat` | *(để trống, tự ghi theo GMT+7)* |
+   | I | `HienThiLoiChuc` | *(tickbox `TRUE`/`FALSE`, mặc định tự đặt `TRUE`)* |
 
-```bash
-docker compose up --build
-```
+### Bước 2: Dán mã nguồn `scripts/Code.gs`
+1. Từ Google Sheets, mở **Extensions (Tiện ích mở rộng) → Apps Script**.
+2. Xóa toàn bộ nội dung mặc định trong `Code.gs`, sau đó copy toàn bộ nội dung file [`scripts/Code.gs`](scripts/Code.gs) dán vào và bấm **Save (Ctrl + S)**.
 
-Sau khi build hoàn tất, mở trình duyệt tại:
+### Bước 3: Thêm `API_SECRET` & `BASE_URL` trong Script Properties và cài giao diện Sheet
+1. Trong Google Apps Script, vào **Project Settings (Cài đặt dự án — biểu tượng bánh răng bên trái)** → kéo xuống mục **Script Properties (Thuộc tính tập lệnh)** → thêm 2 thuộc tính rồi bấm **Save script properties**:
+   - `API_SECRET`: chuỗi bí mật mạnh tùy chọn (VD: `HienNguyen2027_Secret_9xK2p`).
+   - `BASE_URL`: đường dẫn web thiệp cưới của bạn (VD: `https://hientrong.github.io/hien-nguyen-wedding`, không cần `/` ở cuối).
+2. Quay lại Google Sheets, tải lại trang (`F5`) sẽ thấy menu mới **"Thiệp Cưới"** trên thanh công cụ → bấm **"Thiệp Cưới" → "Cài đặt Dropdown & Checkbox"** để tạo sẵn Dropdown cho cột `C` (`NhaTrai`/`NhaGai`) và Checkbox cho cột `I` *(từ đó mỗi khi gõ hoặc dán danh sách tên vào cột `B`, mã 8 ký tự và link thiệp sẽ tự sinh)*.
 
-- **URL mặc định:** `http://localhost:8080`
-- Dừng container: `docker compose down`
+### Bước 4: Deploy Web App
+1. Bấm **Deploy (Triển khai) → New deployment (Tạo bản triển khai mới)**.
+2. Chọn loại **Web app (Ứng dụng web)**:
+   - **Execute as (Thực thi dưới dạng):** `Me` (Chính bạn)
+   - **Who has access (Ai có quyền truy cập):** `Anyone` (Bất kỳ ai)
+3. Bấm **Deploy**, cấp quyền cho Google Sheet và copy **Web app URL** (dạng `https://script.google.com/macros/s/.../exec`).
 
-> **Chế độ phát triển có Hot Reload (tự động cập nhật ngay khi bấm `Ctrl + S`):**
-> - **Chạy trực tiếp trên máy (nhanh nhất):**
->   ```bash
->   npm install
->   npm run dev
->   ```
->   Mở trình duyệt tại `http://localhost:5173/?name=Anh+Minh` — sửa code/config và bấm `Ctrl + S` sẽ tự reload tức thì.
-> - **Chạy Hot Reload bằng Docker:**
->   ```bash
->   docker compose -f docker-compose.dev.yml up
->   ```
->   Mở trình duyệt tại `http://localhost:5173/?name=Anh+Minh`.
-> - **Lưu ý:** Bản `docker compose up --build` (cổng `8080`) là bản **Production Nginx** phục vụ file build tĩnh, nên chỉ cập nhật khi chạy lại `docker compose up --build`.
-
----
-
-## 2. Test link cá nhân hóa khách mời
-
-Thiệp tự động đọc query parameter `?name=...` trên URL để điền sẵn tên khách mời ở màn hình mở đầu, màn hình chào *"Trân trọng kính mời"*, phần Hero và form xác nhận tham dự (RSVP):
-
-- **Khách mời có tên sẵn:**  
-  `http://localhost:8080/?name=Anh+Minh`  
-  `http://localhost:8080/?name=Ch%E1%BB%8B+Lan+%26+Gia+%C4%90%C3%ACnh`
-- **Không truyền `?name`:**  
-  `http://localhost:8080/` — Ô nhập tên để trống cho khách tự nhập (nếu bấm **Mở thiệp** luôn sẽ tự hiển thị **"Quý khách"**).
-- Để test lại luồng mở thiệp 5 giai đoạn bất kỳ lúc nào, kéo xuống cuối trang và bấm **"Xem lại hiệu ứng mở thiệp"**.
-
----
-
-## 3. Hướng dẫn tùy biến nội dung, ảnh thật & nhạc nền
-
-### a. Sửa toàn bộ nội dung thiệp
-Mở file cấu hình trung tâm duy nhất:
-
-- [`src/config/weddingConfig.ts`](src/config/weddingConfig.ts)
-
-Tại đây bạn có thể chỉnh sửa:
-- Tên cô dâu / chú rể, tên phụ huynh hai bên, monogram, hashtag.
-- Ngày giờ cưới (`weddingDateIso` cho đồng hồ đếm ngược, ngày Dương lịch & Âm lịch).
-- Cột mốc câu chuyện tình yêu (`loveStory.milestones`).
-- Danh sách sự kiện (`eventsSection.events`) — kèm link Google Maps và tự động xuất file lịch `.ics`.
-- Thông tin ngân hàng & mã QR (`gift.accounts`).
-- Danh sách lời chúc mẫu (`rsvp.initialGuestbookEntries`).
-
-### b. Thay ảnh cưới thật
-1. Chép ảnh của bạn vào thư mục `public/images/` (định dạng `.jpg`, `.webp`, hoặc `.png`).
-   - Ảnh bìa Hero (`16:9`, khuyến nghị `1920×1080`): `public/images/hero.jpg`
-   - Ảnh chân dung Chú rể / Cô dâu (`3:4`, khuyến nghị `900×1200`): `public/images/groom.jpg`, `public/images/bride.jpg`
-   - Ảnh câu chuyện tình yêu (`4:3`, `1200×900`): `public/images/story-1.jpg` ... `story-4.jpg`
-   - Ảnh album cưới (`gallery-1.jpg` ... `gallery-8.jpg`, theo tỷ lệ gợi ý hiển thị ngay trên từng khung mẫu)
-   - Ảnh mã QR ngân hàng (`1:1`, `600×600`): `public/images/qr-groom.png`, `public/images/qr-bride.png`
-2. Cập nhật lại đường dẫn tương ứng trong `src/config/weddingConfig.ts` (ví dụ đổi `/images/hero.svg` thành `/images/hero.jpg`).
-
-### c. Thêm nhạc nền
-1. Đặt file nhạc MP3 (khuyến nghị `< 5MB`, `128kbps` để tải mượt trên 4G/Zalo) vào:
-   ```text
-   public/audio/bgm.mp3
+### Bước 5: Cấu hình `.env` & chạy Docker
+1. Copy file mẫu `.env.example` thành `.env`:
+   ```powershell
+   Copy-Item .env.example .env
    ```
-2. Khi khách chạm nút **"Mở thiệp"**, nhạc sẽ tự động phát hợp lệ theo chính sách autoplay của trình duyệt di động, và có thể Bật/Tắt bất kỳ lúc nào qua nút đĩa nhạc xoay ở góc dưới màn hình.
+2. Mở file `.env` và điền **Web app URL** cùng **`API_SECRET`** vừa tạo:
+   ```env
+   VITE_GAS_API_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+   VITE_GAS_API_SECRET=HienNguyen2027_Secret_9xK2p
+   ```
+3. Build và chạy bằng Docker:
+   ```bash
+   docker compose up --build
+   ```
 
-### d. Kết nối API lưu RSVP thật (tùy chọn)
-Dữ liệu RSVP & Sổ lưu bút hiện đang lưu tạm tại `localStorage` thông qua file [`src/services/guestbookService.ts`](src/services/guestbookService.ts). Sau này khi muốn đồng bộ về backend (Supabase, Google Sheets, REST API...), bạn chỉ cần cập nhật 2 hàm `getGuestbookEntries()` và `submitRsvpEntry()` trong file này.
+> **Lưu ý khi deploy lên GitHub Pages:** Vào GitHub Repo → **Settings → Secrets and variables → Actions → New repository secret**, thêm 2 secret `VITE_GAS_API_URL` và `VITE_GAS_API_SECRET` trước khi `git push`.
+
+---
+
+## 2. Chạy chế độ phát triển & Test link mời riêng tư
+
+- **Bản Production Docker (cổng `8080`):**
+  ```bash
+  docker compose up --build
+  ```
+- **Chế độ Dev có Hot Reload khi bấm `Ctrl + S` (cổng `5173`):**
+  ```bash
+  npm install
+  npm run dev
+  ```
+  *(Hoặc dùng Docker Hot Reload: `docker compose -f docker-compose.dev.yml up`)*
+
+### Cách test đường link cá nhân hóa (`?c=<MaKhach>`)
+- **Link hợp lệ (đã có trong cột `MaKhach` của tab `KhachMoi`):**  
+  `http://localhost:8080/?c=NT001`  
+  → Tự xác thực tên khách (read-only, không cho chỉnh sửa), mở thiệp, điền sẵn RSVP cũ nếu có, đồng bộ Sổ lưu bút trực tiếp với Google Sheets và tự động highlight mã QR của **Nhà Trai / Nhà Gái** tương ứng.
+- **Link thiếu mã hoặc mã không tồn tại:**  
+  `http://localhost:8080/` hoặc `http://localhost:8080/?c=SAI_MA`  
+  → Hiển thị màn hình thông báo trang trọng và khóa không cho vào nội dung thiệp chính.
+
+---
+
+## 3. Tùy biến nội dung, ảnh cưới & nhạc nền
+
+- **Sửa thông tin cặp đôi, sự kiện, tài khoản ngân hàng:** [`src/config/weddingConfig.ts`](src/config/weddingConfig.ts).
+- **Ảnh cưới & QR:** Đặt trong `public/images/` (hỗ trợ xử lý ảnh hàng loạt bằng `scripts/process_wedding_photos.py`).
+- **Nhạc nền:** Đặt file MP3 (`< 5MB`) tại `public/audio/bgm.mp3`.
 
 ---
 
 ## Cấu trúc thư mục chính
 
 ```text
+├── scripts/
+│   ├── Code.gs               # Backend Google Apps Script (doGet/doPost + Lock + Cache + Sanitize)
+│   └── process_wedding_photos.py
 ├── public/
-│   ├── audio/                # Đặt file nhạc nền bgm.mp3 tại đây
-│   └── images/               # Ảnh cưới & mã QR (hiện có sẵn SVG placeholder chuẩn tỷ lệ)
+│   ├── audio/                # Nhạc nền bgm.mp3
+│   └── images/               # Ảnh cưới & mã QR
 ├── src/
 │   ├── components/
-│   │   ├── intro/            # Luồng mở thiệp 5 giai đoạn + HTML5 Canvas Dot-Matrix Ripple
-│   │   ├── invitation/       # 8 phân khu chính của thiệp cưới + Lightbox + Gift Modal
-│   │   └── ui/               # SectionHeader, WeddingImage, ToastContainer
+│   │   ├── intro/            # Xác thực ?c= + 5 giai đoạn mở thiệp + HTML5 Canvas Ripple
+│   │   ├── invitation/       # Các phân khu thiệp cưới + Photobook 3D + RSVP/Guestbook + Gift Modal
+│   │   └── ui/               # SectionHeader, SectionStage, WeddingImage, ToastContainer
 │   ├── config/
 │   │   └── weddingConfig.ts  # File cấu hình nội dung trung tâm
-│   ├── services/             # audioService, calendarService (.ics), guestbookService, preload
+│   ├── services/             # weddingApi (GAS), audioService, calendarService, preload
 │   └── types/                # TypeScript interfaces
-├── Dockerfile                # Multi-stage build: node:20-alpine -> nginx:alpine
+├── .env.example              # Biến môi trường mẫu cho Google Apps Script
+├── Dockerfile                # Multi-stage build hỗ trợ ARG VITE_GAS_API_URL / VITE_GAS_API_SECRET
 ├── nginx.conf                # SPA fallback, gzip, cache static assets
-└── docker-compose.yml        # Map port 8080:80
+└── docker-compose.yml        # Map port 8080:80 + truyền build args từ .env
 ```

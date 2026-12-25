@@ -5,7 +5,26 @@ export type IntroStage =
   | 'GREETING'
   | 'INVITATION';
 
+export type AccessGateStatus = 'LOADING' | 'VALID' | 'INVALID';
+
 export type AttendanceStatus = 'attending' | 'declined';
+
+export type GuestSide = 'NhaTrai' | 'NhaGai' | '';
+
+export interface VerifiedGuest {
+  code: string;
+  name: string;
+  side: GuestSide;
+  status: AttendanceStatus | '';
+  guests: number;
+  wish: string;
+}
+
+export interface WishItem {
+  name: string;
+  wish: string;
+  updatedAt: string;
+}
 
 export interface PersonInfo {
   roleLabel: string;
