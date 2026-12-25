@@ -10,10 +10,12 @@ import { StoryLightbox } from './StoryLightbox';
 import { StoryVideoCard } from './StoryVideoCard';
 
 interface LoveStorySectionProps {
-  /** Callback tạm dừng nhạc nền BGM khi khách bấm phát phim kỷ niệm (trả về true nếu BGM đang phát) */
-  onPauseBgm: () => boolean;
-  /** Callback khôi phục nhạc nền BGM khi video dừng / kết thúc */
-  onRestoreBgm: () => void;
+  /** Callback tạm dừng / fade-out nhạc nền BGM khi video câu chuyện bắt đầu phát */
+  onVideoPlay: () => void;
+  /** Callback khôi phục nhạc nền BGM khi video dừng, kết thúc, lướt qua hoặc unmount */
+  onVideoPauseOrEnd: () => void;
+  /** Đăng ký hàm pause video để nút Floating Music Player tạm dừng video khi khách bấm Bật nhạc */
+  onRegisterVideoPause: (pauseFn: (() => void) | null) => void;
 }
 
 const storyGallery = storyGalleryRaw as StoryGalleryData;
@@ -27,8 +29,9 @@ type FilterId = 'all' | string;
  * 3. Story Lightbox toàn màn hình kiểu Instagram Story (StoryLightbox)
  */
 export function LoveStorySection({
-  onPauseBgm,
-  onRestoreBgm,
+  onVideoPlay,
+  onVideoPauseOrEnd,
+  onRegisterVideoPause,
 }: LoveStorySectionProps) {
   const { loveStory } = weddingConfig;
   const { chapters, milestones, totalPhotos } = storyGallery;
@@ -78,12 +81,13 @@ export function LoveStorySection({
           subtitle={loveStory.subtitle}
         />
 
-        {/* 1. Khung Phim Kỷ Niệm (16:9) — Đồng bộ âm thanh thông minh với BGM */}
+        {/* 1. Khung Phim Kỷ Niệm (16:9) — Tự phát khi lướt đến & đồng bộ âm thanh 2 chiều với BGM */}
         <div className="mt-8 sm:mt-10">
           <StoryVideoCard
             config={loveStory.video}
-            onPauseBgm={onPauseBgm}
-            onRestoreBgm={onRestoreBgm}
+            onVideoPlay={onVideoPlay}
+            onVideoPauseOrEnd={onVideoPauseOrEnd}
+            onRegisterVideoPause={onRegisterVideoPause}
             onOpenFirstChapter={handleOpenFirstChapter}
           />
         </div>
