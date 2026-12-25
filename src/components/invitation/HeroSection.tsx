@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CalendarHeart, ChevronDown, MapPin } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { smoothScrollToSection } from '../../hooks/useSmoothScroll';
+import { resolveAssetUrl } from '../../services/imagePreloadService';
 import { WeddingImage } from '../ui/WeddingImage';
 
 interface HeroSectionProps {
@@ -42,6 +43,12 @@ export function HeroSection({ guestName }: HeroSectionProps) {
   const [countdown, setCountdown] = useState<CountdownState>(() =>
     computeCountdown(weddingConfig.hero.weddingDateIso)
   );
+  const [isCoverLoaded, setIsCoverLoaded] = useState(false);
+  const [hasCoverError, setHasCoverError] = useState(false);
+
+  const coverSrc = resolveAssetUrl(weddingConfig.hero.coverImage);
+  const fallbackSrc = weddingConfig.hero.coverFallbackImage;
+  const isGifCover = /\.gif(?:$|\?)/i.test(weddingConfig.hero.coverImage);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -64,24 +71,43 @@ export function HeroSection({ guestName }: HeroSectionProps) {
       data-snap-section
       className="relative flex min-h-dvh w-full flex-col justify-between overflow-hidden bg-charcoal text-ivory"
     >
-      {/* Full-bleed cover image with gentle editorial zoom-in */}
-      <motion.div
-        initial={{ scale: 1.06, opacity: 0.7 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0"
-      >
-        <WeddingImage
-          src={weddingConfig.hero.coverImage}
-          alt={`Ảnh bìa cưới ${weddingConfig.couple.groom.shortName} và ${weddingConfig.couple.bride.shortName}`}
-          hint={weddingConfig.hero.coverHint}
-          loading="eager"
-          className="h-full w-full object-cover"
-        />
-        {/* Luxury layered gradient overlay for effortless text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/85" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.12)_0%,transparent_65%)]" />
-      </motion.div>
+      {/* Full-bleed background: hiển thị tức thì ảnh tĩnh nền (hero.jpg) rồi fade mượt sang ảnh động GIF khi tải xong */}
+      <div className="absolute inset-0 overflow-hidden">
+        {fallbackSrc && (
+          <WeddingImage
+            src={fallbackSrc}
+            alt={`Ảnh bìa cưới ${weddingConfig.couple.groom.shortName} và ${weddingConfig.couple.bride.shortName}`}
+            hint={weddingConfig.hero.coverHint}
+            loading="eager"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
+
+        {!hasCoverError && (
+          <motion.img
+            src={coverSrc}
+            alt={`Ảnh nền động cưới ${weddingConfig.couple.groom.shortName} và ${weddingConfig.couple.bride.shortName}`}
+            loading="eager"
+            decoding="async"
+            onLoad={() => setIsCoverLoaded(true)}
+            onError={() => setHasCoverError(true)}
+            initial={isGifCover ? { opacity: 0 } : { scale: 1.06, opacity: 0 }}
+            animate={
+              isCoverLoaded
+                ? isGifCover
+                  ? { opacity: 1 }
+                  : { scale: 1, opacity: 1 }
+                : { opacity: 0 }
+            }
+            transition={{ duration: isGifCover ? 0.8 : 1.3, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        )}
+
+        {/* Luxury layered gradient overlay for effortless text legibility over animated GIF */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/85" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.12)_0%,transparent_65%)]" />
+      </div>
 
       {/* Subtle architectural inset border */}
       <div

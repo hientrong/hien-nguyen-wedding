@@ -4,6 +4,7 @@ import type {
   GuestbookEntry,
   LoveStoryItem,
   PersonInfo,
+  StoryVideoConfig,
   WeddingEvent,
 } from '../types/wedding';
 
@@ -44,8 +45,9 @@ export const weddingConfig = {
   hero: {
     eyebrow: 'We Are Getting Married',
     tagline: 'Hai trái tim, một hành trình, trọn đời bên nhau.',
-    coverImage: '/images/hero.jpg',
-    coverHint: 'Hero 16:9 (Khuyến nghị 1920×1080 hoặc 1200×1600 cho mobile)',
+    coverImage: '/images/hero-gif.gif',
+    coverFallbackImage: '/images/hero.jpg',
+    coverHint: 'Hero 16:9 (Khuyến nghị 1920×1080 hoặc GIF/MP4 nền động)',
     /**
      * Mốc thời gian đếm ngược chuẩn ISO-8601 (múi giờ Việt Nam +07:00)
      */
@@ -93,9 +95,21 @@ export const weddingConfig = {
   },
 
   loveStory: {
-    eyebrow: 'Our Love Story',
+    eyebrow: 'Our Love Story • 2023 – 2026',
     title: 'Chuyện Tình Của Chúng Mình',
-    subtitle: 'Mỗi cột mốc đi qua đều là một mảnh ghép dịu dàng dẫn lối đến ngày chung đôi.',
+    subtitle: 'Bốn năm đồng hành qua những chuyến đi, những mùa Tết và biết bao kỷ niệm ngọt ngào dẫn lối về chung một nhà.',
+    video: {
+      eyebrow: 'Our Wedding Film',
+      title: 'Thước Phim Hành Trình 2023 – 2026',
+      subtitle:
+        'Những thước phim lưu giữ nụ cười, những chuyến đi xa và hành trình trưởng thành bên nhau của Trọng Hiền & Thảo Nguyên.',
+      durationLabel: '03:20',
+      posterImage: '/images/hero.jpg',
+      localVideoSrc: '/video/love-story.mp4',
+      youtubeUrl: '',
+      fallbackNotice: 'Thước phim kỷ niệm đang được hoàn thiện — mời bạn xem trước album ảnh hành trình 2023–2026 bên dưới.',
+      fallbackButtonLabel: 'Xem ngay Chương 1 • Khởi đầu',
+    } satisfies StoryVideoConfig,
     milestones: [
       {
         id: 'story-1',

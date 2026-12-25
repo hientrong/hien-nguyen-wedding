@@ -1,0 +1,936 @@
+{
+  "generatedAt": "2026-12-25T04:19:08Z",
+  "totalPhotos": 79,
+  "chapters": [
+    {
+      "id": "chapter-2023",
+      "year": "2023",
+      "tabLabel": "2023 • Khởi đầu",
+      "title": "Khởi đầu & Những mùa Tết đầu tiên",
+      "subtitle": "Từ khoảnh khắc tình cờ gặp nhau đến cái Tết ấm áp đầu tiên bên cạnh người thương.",
+      "photoCount": 4,
+      "milestoneCount": 2
+    },
+    {
+      "id": "chapter-2024",
+      "year": "2024",
+      "tabLabel": "2024 • Đà Nẵng",
+      "title": "Chạm mốc 2 năm & Ký ức Đà Nẵng",
+      "subtitle": "Những đêm pháo hoa rực rỡ, cắm trại Sơn Trà và mùa Giáng sinh ngọt ngào.",
+      "photoCount": 13,
+      "milestoneCount": 3
+    },
+    {
+      "id": "chapter-2025",
+      "year": "2025",
+      "tabLabel": "2025 • Những chuyến đi",
+      "title": "Năm của những chuyến đi",
+      "subtitle": "Cùng nhau đi qua Đà Lạt, Lý Sơn, Hội An, Huế và Quy Nhơn — gom đầy ký ức thanh xuân.",
+      "photoCount": 45,
+      "milestoneCount": 7
+    },
+    {
+      "id": "chapter-2026",
+      "year": "2026",
+      "tabLabel": "2026 • Trưởng thành",
+      "title": "Trưởng thành & Về chung một nhà",
+      "subtitle": "Măng Đen bình yên, ngày lễ tốt nghiệp tự hào và lời hẹn ước trăm năm.",
+      "photoCount": 17,
+      "milestoneCount": 4
+    }
+  ],
+  "milestones": [
+    {
+      "id": "2023-khoi-dau",
+      "chapterId": "chapter-2023",
+      "title": "Khởi Đầu",
+      "subtitle": "Trước khi gặp nhau & lần đầu chạm mặt",
+      "year": "2023",
+      "location": "Quảng Ngãi",
+      "photoCount": 2,
+      "coverThumbs": [
+        "images/story/thumbs/000-truoc-khi-gap-nhau.webp",
+        "images/story/thumbs/001-truoc-khi-gap-nhau.webp",
+        "images/story/thumbs/002-lan-dau-gap-nhau.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-000",
+          "src": "images/story/full/000-truoc-khi-gap-nhau.webp",
+          "thumb": "images/story/thumbs/000-truoc-khi-gap-nhau.webp",
+          "width": 893,
+          "height": 1400,
+          "caption": "Trước khi gặp nhau"
+        },
+        {
+          "id": "story-001",
+          "src": "images/story/full/001-truoc-khi-gap-nhau.webp",
+          "thumb": "images/story/thumbs/001-truoc-khi-gap-nhau.webp",
+          "width": 893,
+          "height": 1400,
+          "caption": "Trước khi gặp nhau"
+        },
+        {
+          "id": "story-002",
+          "src": "images/story/full/002-lan-dau-gap-nhau.webp",
+          "thumb": "images/story/thumbs/002-lan-dau-gap-nhau.webp",
+          "width": 1120,
+          "height": 1400,
+          "caption": "Lần đầu gặp nhau"
+        }
+      ]
+    },
+    {
+      "id": "2023-tet-le",
+      "chapterId": "chapter-2023",
+      "title": "Tết & Lễ 2023",
+      "subtitle": "Những mùa xuân lễ hội đầu tiên bên nhau",
+      "year": "2023",
+      "location": "Quảng Ngãi",
+      "photoCount": 2,
+      "coverThumbs": [
+        "images/story/thumbs/003-tet-2023.webp",
+        "images/story/thumbs/004-le-2023.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-003",
+          "src": "images/story/full/003-tet-2023.webp",
+          "thumb": "images/story/thumbs/003-tet-2023.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Tết 2023"
+        },
+        {
+          "id": "story-004",
+          "src": "images/story/full/004-le-2023.webp",
+          "thumb": "images/story/thumbs/004-le-2023.webp",
+          "width": 1400,
+          "height": 1400,
+          "caption": "Lễ 2023"
+        }
+      ]
+    },
+    {
+      "id": "2024-tet",
+      "chapterId": "chapter-2024",
+      "title": "Tết 2024",
+      "subtitle": "Du xuân rộn ràng đầu năm mới",
+      "year": "2024",
+      "location": "Quảng Ngãi",
+      "photoCount": 3,
+      "coverThumbs": [
+        "images/story/thumbs/005-tet-2024.webp",
+        "images/story/thumbs/006-tet-2024.webp",
+        "images/story/thumbs/007-tet-2024.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-005",
+          "src": "images/story/full/005-tet-2024.webp",
+          "thumb": "images/story/thumbs/005-tet-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Tết 2024"
+        },
+        {
+          "id": "story-006",
+          "src": "images/story/full/006-tet-2024.webp",
+          "thumb": "images/story/thumbs/006-tet-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Tết 2024"
+        },
+        {
+          "id": "story-007",
+          "src": "images/story/full/007-tet-2024.webp",
+          "thumb": "images/story/thumbs/007-tet-2024.webp",
+          "width": 767,
+          "height": 1400,
+          "caption": "Tết 2024"
+        }
+      ]
+    },
+    {
+      "id": "2024-da-nang",
+      "chapterId": "chapter-2024",
+      "title": "Kỷ niệm & Đà Nẵng 2024",
+      "subtitle": "Mốc 2 năm, Pháo hoa, Sơn Trà & Sông Hàn",
+      "year": "2024",
+      "location": "Đà Nẵng",
+      "photoCount": 8,
+      "coverThumbs": [
+        "images/story/thumbs/008-da-nang-2024.webp",
+        "images/story/thumbs/012-da-nang-phao-hoa-2024.webp",
+        "images/story/thumbs/015-da-nang-song-han-2024.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-008",
+          "src": "images/story/full/008-da-nang-2024.webp",
+          "thumb": "images/story/thumbs/008-da-nang-2024.webp",
+          "width": 1400,
+          "height": 1400,
+          "caption": "Đà Nẵng 2024"
+        },
+        {
+          "id": "story-009",
+          "src": "images/story/full/009-ky-niem-2-nam-yeu-nhau.webp",
+          "thumb": "images/story/thumbs/009-ky-niem-2-nam-yeu-nhau.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Kỷ niệm 2 năm yêu nhau"
+        },
+        {
+          "id": "story-010",
+          "src": "images/story/full/010-da-nang-phao-hoa-2024.webp",
+          "thumb": "images/story/thumbs/010-da-nang-phao-hoa-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Đà Nẵng Pháo hoa 2024"
+        },
+        {
+          "id": "story-011",
+          "src": "images/story/full/011-da-nang-phao-hoa-2024.webp",
+          "thumb": "images/story/thumbs/011-da-nang-phao-hoa-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Đà Nẵng Pháo hoa 2024"
+        },
+        {
+          "id": "story-012",
+          "src": "images/story/full/012-da-nang-phao-hoa-2024.webp",
+          "thumb": "images/story/thumbs/012-da-nang-phao-hoa-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Đà Nẵng Pháo hoa 2024"
+        },
+        {
+          "id": "story-013",
+          "src": "images/story/full/013-da-nang-son-tra-camping-2024.webp",
+          "thumb": "images/story/thumbs/013-da-nang-son-tra-camping-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Đà Nẵng Sơn Trà Camping 2024"
+        },
+        {
+          "id": "story-014",
+          "src": "images/story/full/014-da-nang-son-tra-camping-2024.webp",
+          "thumb": "images/story/thumbs/014-da-nang-son-tra-camping-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Đà Nẵng Sơn Trà Camping 2024"
+        },
+        {
+          "id": "story-015",
+          "src": "images/story/full/015-da-nang-song-han-2024.webp",
+          "thumb": "images/story/thumbs/015-da-nang-song-han-2024.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Đà Nẵng Sông Hàn 2024"
+        }
+      ]
+    },
+    {
+      "id": "2024-giang-sinh-yep",
+      "chapterId": "chapter-2024",
+      "title": "Giáng sinh & YEP 2024",
+      "subtitle": "Đêm Noel ấm áp và tiệc cuối năm",
+      "year": "2024",
+      "location": "Đà Nẵng",
+      "photoCount": 2,
+      "coverThumbs": [
+        "images/story/thumbs/016-merry-christmas-2024.webp",
+        "images/story/thumbs/017-year-end-party-2024.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-016",
+          "src": "images/story/full/016-merry-christmas-2024.webp",
+          "thumb": "images/story/thumbs/016-merry-christmas-2024.webp",
+          "width": 1068,
+          "height": 1400,
+          "caption": "Merry Christmas 2024"
+        },
+        {
+          "id": "story-017",
+          "src": "images/story/full/017-year-end-party-2024.webp",
+          "thumb": "images/story/thumbs/017-year-end-party-2024.webp",
+          "width": 934,
+          "height": 1400,
+          "caption": "Year End Party 2024"
+        }
+      ]
+    },
+    {
+      "id": "2025-tet",
+      "chapterId": "chapter-2025",
+      "title": "Tết 2025",
+      "subtitle": "Sắc xuân tươi thắm bên gia đình",
+      "year": "2025",
+      "location": "Quảng Ngãi",
+      "photoCount": 3,
+      "coverThumbs": [
+        "images/story/thumbs/018-tet-2025.webp",
+        "images/story/thumbs/019-tet-2025.webp",
+        "images/story/thumbs/020-tet-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-018",
+          "src": "images/story/full/018-tet-2025.webp",
+          "thumb": "images/story/thumbs/018-tet-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Tết 2025"
+        },
+        {
+          "id": "story-019",
+          "src": "images/story/full/019-tet-2025.webp",
+          "thumb": "images/story/thumbs/019-tet-2025.webp",
+          "width": 1400,
+          "height": 1400,
+          "caption": "Tết 2025"
+        },
+        {
+          "id": "story-020",
+          "src": "images/story/full/020-tet-2025.webp",
+          "thumb": "images/story/thumbs/020-tet-2025.webp",
+          "width": 1016,
+          "height": 1400,
+          "caption": "Tết 2025"
+        }
+      ]
+    },
+    {
+      "id": "2025-da-lat",
+      "chapterId": "chapter-2025",
+      "title": "Đà Lạt 2025",
+      "subtitle": "Thành phố sương mù & những cung đường thông reo",
+      "year": "2025",
+      "location": "Đà Lạt",
+      "photoCount": 16,
+      "coverThumbs": [
+        "images/story/thumbs/021-da-lat-2025.webp",
+        "images/story/thumbs/029-da-lat-2025.webp",
+        "images/story/thumbs/036-da-lat-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-021",
+          "src": "images/story/full/021-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/021-da-lat-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-022",
+          "src": "images/story/full/022-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/022-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-023",
+          "src": "images/story/full/023-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/023-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-024",
+          "src": "images/story/full/024-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/024-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-025",
+          "src": "images/story/full/025-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/025-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-026",
+          "src": "images/story/full/026-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/026-da-lat-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-027",
+          "src": "images/story/full/027-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/027-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-028",
+          "src": "images/story/full/028-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/028-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-029",
+          "src": "images/story/full/029-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/029-da-lat-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-030",
+          "src": "images/story/full/030-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/030-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-031",
+          "src": "images/story/full/031-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/031-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-032",
+          "src": "images/story/full/032-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/032-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-033",
+          "src": "images/story/full/033-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/033-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-034",
+          "src": "images/story/full/034-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/034-da-lat-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-035",
+          "src": "images/story/full/035-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/035-da-lat-2025.webp",
+          "width": 1120,
+          "height": 1400,
+          "caption": "Đà Lạt 2025"
+        },
+        {
+          "id": "story-036",
+          "src": "images/story/full/036-da-lat-2025.webp",
+          "thumb": "images/story/thumbs/036-da-lat-2025.webp",
+          "width": 1400,
+          "height": 930,
+          "caption": "Đà Lạt 2025"
+        }
+      ]
+    },
+    {
+      "id": "2025-ly-son",
+      "chapterId": "chapter-2025",
+      "title": "Lý Sơn 2025",
+      "subtitle": "Biển xanh nắng gió giữa đảo ngọc",
+      "year": "2025",
+      "location": "Đảo Lý Sơn",
+      "photoCount": 9,
+      "coverThumbs": [
+        "images/story/thumbs/037-ly-son-2025.webp",
+        "images/story/thumbs/041-ly-son-2025.webp",
+        "images/story/thumbs/045-ly-son-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-037",
+          "src": "images/story/full/037-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/037-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-038",
+          "src": "images/story/full/038-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/038-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-039",
+          "src": "images/story/full/039-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/039-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-040",
+          "src": "images/story/full/040-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/040-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-041",
+          "src": "images/story/full/041-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/041-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-042",
+          "src": "images/story/full/042-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/042-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-043",
+          "src": "images/story/full/043-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/043-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-044",
+          "src": "images/story/full/044-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/044-ly-son-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        },
+        {
+          "id": "story-045",
+          "src": "images/story/full/045-ly-son-2025.webp",
+          "thumb": "images/story/thumbs/045-ly-son-2025.webp",
+          "width": 1120,
+          "height": 1400,
+          "caption": "Lý Sơn 2025"
+        }
+      ]
+    },
+    {
+      "id": "2025-hoi-an",
+      "chapterId": "chapter-2025",
+      "title": "Hội An 2025",
+      "subtitle": "Chiều phố cổ & ánh đèn lồng dịu êm",
+      "year": "2025",
+      "location": "Hội An",
+      "photoCount": 5,
+      "coverThumbs": [
+        "images/story/thumbs/046-hoi-an-2025.webp",
+        "images/story/thumbs/048-hoi-an-2025.webp",
+        "images/story/thumbs/050-hoi-an-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-046",
+          "src": "images/story/full/046-hoi-an-2025.webp",
+          "thumb": "images/story/thumbs/046-hoi-an-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Hội An 2025"
+        },
+        {
+          "id": "story-047",
+          "src": "images/story/full/047-hoi-an-2025.webp",
+          "thumb": "images/story/thumbs/047-hoi-an-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Hội An 2025"
+        },
+        {
+          "id": "story-048",
+          "src": "images/story/full/048-hoi-an-2025.webp",
+          "thumb": "images/story/thumbs/048-hoi-an-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Hội An 2025"
+        },
+        {
+          "id": "story-049",
+          "src": "images/story/full/049-hoi-an-2025.webp",
+          "thumb": "images/story/thumbs/049-hoi-an-2025.webp",
+          "width": 1373,
+          "height": 1400,
+          "caption": "Hội An 2025"
+        },
+        {
+          "id": "story-050",
+          "src": "images/story/full/050-hoi-an-2025.webp",
+          "thumb": "images/story/thumbs/050-hoi-an-2025.webp",
+          "width": 925,
+          "height": 1400,
+          "caption": "Hội An 2025"
+        }
+      ]
+    },
+    {
+      "id": "2025-hue",
+      "chapterId": "chapter-2025",
+      "title": "Huế 2025",
+      "subtitle": "Ghé thăm nét mộng mơ đất Cố đô",
+      "year": "2025",
+      "location": "Huế",
+      "photoCount": 2,
+      "coverThumbs": [
+        "images/story/thumbs/051-hue-2025.webp",
+        "images/story/thumbs/052-hue-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-051",
+          "src": "images/story/full/051-hue-2025.webp",
+          "thumb": "images/story/thumbs/051-hue-2025.webp",
+          "width": 920,
+          "height": 1400,
+          "caption": "Huế 2025"
+        },
+        {
+          "id": "story-052",
+          "src": "images/story/full/052-hue-2025.webp",
+          "thumb": "images/story/thumbs/052-hue-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Huế 2025"
+        }
+      ]
+    },
+    {
+      "id": "2025-quy-nhon",
+      "chapterId": "chapter-2025",
+      "title": "Quy Nhơn 2025",
+      "subtitle": "Biển chiều trong trẻo & hoàng hôn miền Trung",
+      "year": "2025",
+      "location": "Quy Nhơn",
+      "photoCount": 6,
+      "coverThumbs": [
+        "images/story/thumbs/053-quy-nhon-2025.webp",
+        "images/story/thumbs/056-quy-nhon-2025.webp",
+        "images/story/thumbs/058-quy-nhon-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-053",
+          "src": "images/story/full/053-quy-nhon-2025.webp",
+          "thumb": "images/story/thumbs/053-quy-nhon-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Quy Nhơn 2025"
+        },
+        {
+          "id": "story-054",
+          "src": "images/story/full/054-quy-nhon-2025.webp",
+          "thumb": "images/story/thumbs/054-quy-nhon-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Quy Nhơn 2025"
+        },
+        {
+          "id": "story-055",
+          "src": "images/story/full/055-quy-nhon-2025.webp",
+          "thumb": "images/story/thumbs/055-quy-nhon-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Quy Nhơn 2025"
+        },
+        {
+          "id": "story-056",
+          "src": "images/story/full/056-quy-nhon-2025.webp",
+          "thumb": "images/story/thumbs/056-quy-nhon-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Quy Nhơn 2025"
+        },
+        {
+          "id": "story-057",
+          "src": "images/story/full/057-quy-nhon-2025.webp",
+          "thumb": "images/story/thumbs/057-quy-nhon-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Quy Nhơn 2025"
+        },
+        {
+          "id": "story-058",
+          "src": "images/story/full/058-quy-nhon-2025.webp",
+          "thumb": "images/story/thumbs/058-quy-nhon-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Quy Nhơn 2025"
+        }
+      ]
+    },
+    {
+      "id": "2025-giang-sinh",
+      "chapterId": "chapter-2025",
+      "title": "Giáng sinh 2025",
+      "subtitle": "Mùa Noel an lành cuối năm",
+      "year": "2025",
+      "location": "Giáng sinh",
+      "photoCount": 4,
+      "coverThumbs": [
+        "images/story/thumbs/059-merry-christmas-2025.webp",
+        "images/story/thumbs/061-merry-christmas-2025.webp",
+        "images/story/thumbs/062-merry-christmas-2025.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-059",
+          "src": "images/story/full/059-merry-christmas-2025.webp",
+          "thumb": "images/story/thumbs/059-merry-christmas-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Merry Christmas 2025"
+        },
+        {
+          "id": "story-060",
+          "src": "images/story/full/060-merry-christmas-2025.webp",
+          "thumb": "images/story/thumbs/060-merry-christmas-2025.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Merry Christmas 2025"
+        },
+        {
+          "id": "story-061",
+          "src": "images/story/full/061-merry-christmas-2025.webp",
+          "thumb": "images/story/thumbs/061-merry-christmas-2025.webp",
+          "width": 930,
+          "height": 1400,
+          "caption": "Merry Christmas 2025"
+        },
+        {
+          "id": "story-062",
+          "src": "images/story/full/062-merry-christmas-2025.webp",
+          "thumb": "images/story/thumbs/062-merry-christmas-2025.webp",
+          "width": 729,
+          "height": 1400,
+          "caption": "Merry Christmas 2025"
+        }
+      ]
+    },
+    {
+      "id": "2026-sinh-nhat",
+      "chapterId": "chapter-2026",
+      "title": "Sinh nhật 2026",
+      "subtitle": "Thêm tuổi mới với thật nhiều tiếng cười",
+      "year": "2026",
+      "location": "Sinh nhật",
+      "photoCount": 6,
+      "coverThumbs": [
+        "images/story/thumbs/063-sinh-nhat-2026.webp",
+        "images/story/thumbs/066-sinh-nhat-2026.webp",
+        "images/story/thumbs/068-sinh-nhat-2026.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-063",
+          "src": "images/story/full/063-sinh-nhat-2026.webp",
+          "thumb": "images/story/thumbs/063-sinh-nhat-2026.webp",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Sinh nhật 2026"
+        },
+        {
+          "id": "story-064",
+          "src": "images/story/full/064-sinh-nhat-2026.webp",
+          "thumb": "images/story/thumbs/064-sinh-nhat-2026.webp",
+          "width": 948,
+          "height": 1400,
+          "caption": "Sinh nhật 2026"
+        },
+        {
+          "id": "story-065",
+          "src": "images/story/full/065-sinh-nhat-2026.webp",
+          "thumb": "images/story/thumbs/065-sinh-nhat-2026.webp",
+          "width": 1059,
+          "height": 1400,
+          "caption": "Sinh nhật 2026"
+        },
+        {
+          "id": "story-066",
+          "src": "images/story/full/066-sinh-nhat-2026.webp",
+          "thumb": "images/story/thumbs/066-sinh-nhat-2026.webp",
+          "width": 1400,
+          "height": 1046,
+          "caption": "Sinh nhật 2026"
+        },
+        {
+          "id": "story-067",
+          "src": "images/story/full/067-sinh-nhat-2026.webp",
+          "thumb": "images/story/thumbs/067-sinh-nhat-2026.webp",
+          "width": 949,
+          "height": 1400,
+          "caption": "Sinh nhật 2026"
+        },
+        {
+          "id": "story-068",
+          "src": "images/story/full/068-sinh-nhat-2026.webp",
+          "thumb": "images/story/thumbs/068-sinh-nhat-2026.webp",
+          "width": 949,
+          "height": 1400,
+          "caption": "Sinh nhật 2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-mang-den",
+      "chapterId": "chapter-2026",
+      "title": "Măng Đen 2026",
+      "subtitle": "Bình yên giữa rừng thông đại ngàn",
+      "year": "2026",
+      "location": "Măng Đen",
+      "photoCount": 4,
+      "coverThumbs": [
+        "images/story/thumbs/069-mang-den-2026.webp",
+        "images/story/thumbs/071-mang-den-2026.webp",
+        "images/story/thumbs/072-mang-den-2026.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-069",
+          "src": "images/story/full/069-mang-den-2026.webp",
+          "thumb": "images/story/thumbs/069-mang-den-2026.webp",
+          "width": 730,
+          "height": 1400,
+          "caption": "Măng Đen 2026"
+        },
+        {
+          "id": "story-070",
+          "src": "images/story/full/070-mang-den-2026.webp",
+          "thumb": "images/story/thumbs/070-mang-den-2026.webp",
+          "width": 728,
+          "height": 1400,
+          "caption": "Măng Đen 2026"
+        },
+        {
+          "id": "story-071",
+          "src": "images/story/full/071-mang-den-2026.webp",
+          "thumb": "images/story/thumbs/071-mang-den-2026.webp",
+          "width": 788,
+          "height": 1400,
+          "caption": "Măng Đen 2026"
+        },
+        {
+          "id": "story-072",
+          "src": "images/story/full/072-mang-den-2026.webp",
+          "thumb": "images/story/thumbs/072-mang-den-2026.webp",
+          "width": 729,
+          "height": 1400,
+          "caption": "Măng Đen 2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-tet",
+      "chapterId": "chapter-2026",
+      "title": "Tết 2026",
+      "subtitle": "Mùa xuân trước thềm về chung một nhà",
+      "year": "2026",
+      "location": "Quảng Ngãi",
+      "photoCount": 5,
+      "coverThumbs": [
+        "images/story/thumbs/073-tet-2026.webp",
+        "images/story/thumbs/075-tet-2026.webp",
+        "images/story/thumbs/077-tet-2026.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-073",
+          "src": "images/story/full/073-tet-2026.webp",
+          "thumb": "images/story/thumbs/073-tet-2026.webp",
+          "width": 604,
+          "height": 1400,
+          "caption": "Tết 2026"
+        },
+        {
+          "id": "story-074",
+          "src": "images/story/full/074-tet-2026.webp",
+          "thumb": "images/story/thumbs/074-tet-2026.webp",
+          "width": 942,
+          "height": 1400,
+          "caption": "Tết 2026"
+        },
+        {
+          "id": "story-075",
+          "src": "images/story/full/075-tet-2026.webp",
+          "thumb": "images/story/thumbs/075-tet-2026.webp",
+          "width": 600,
+          "height": 1400,
+          "caption": "Tết 2026"
+        },
+        {
+          "id": "story-076",
+          "src": "images/story/full/076-tet-2026.webp",
+          "thumb": "images/story/thumbs/076-tet-2026.webp",
+          "width": 1398,
+          "height": 1400,
+          "caption": "Tết 2026"
+        },
+        {
+          "id": "story-077",
+          "src": "images/story/full/077-tet-2026.webp",
+          "thumb": "images/story/thumbs/077-tet-2026.webp",
+          "width": 1066,
+          "height": 1400,
+          "caption": "Tết 2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-tot-nghiep",
+      "chapterId": "chapter-2026",
+      "title": "Tốt nghiệp 2026",
+      "subtitle": "Cột mốc trưởng thành đầy tự hào",
+      "year": "2026",
+      "location": "Lễ Tốt nghiệp",
+      "photoCount": 2,
+      "coverThumbs": [
+        "images/story/thumbs/078-tot-nghiep-2026.webp",
+        "images/story/thumbs/079-tot-nghiep-2026.webp"
+      ],
+      "photos": [
+        {
+          "id": "story-078",
+          "src": "images/story/full/078-tot-nghiep-2026.webp",
+          "thumb": "images/story/thumbs/078-tot-nghiep-2026.webp",
+          "width": 1400,
+          "height": 931,
+          "caption": "Tốt nghiệp 2026"
+        },
+        {
+          "id": "story-079",
+          "src": "images/story/full/079-tot-nghiep-2026.webp",
+          "thumb": "images/story/thumbs/079-tot-nghiep-2026.webp",
+          "width": 931,
+          "height": 1400,
+          "caption": "Tốt nghiệp 2026"
+        }
+      ]
+    }
+  ]
+}

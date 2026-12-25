@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CalendarPlus, Clock, MapPin, Navigation, Sparkles } from 'lucide-react';
+import { CalendarPlus, Clock, MapPin, Navigation } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { buildGoogleCalendarUrl } from '../../services/calendarService';
 import type { WeddingEvent } from '../../types/wedding';
@@ -42,30 +42,27 @@ export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
                 delay: index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-card transition-shadow hover:shadow-luxury sm:p-7 ${
-                event.isHighlight
+              className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-card transition-shadow hover:shadow-luxury sm:p-7 ${event.isHighlight
                   ? 'border-champagne/75 bg-gradient-to-b from-[#FFFDF9] to-[#F7F0E2]'
                   : 'border-mocha-border bg-ivory/95'
-              }`}
+                }`}
             >
               {/* Inner hairline frame */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-2.5 rounded-xl border ${
-                  event.isHighlight ? 'border-champagne/30' : 'border-mocha-border/50'
-                }`}
+                className={`pointer-events-none absolute inset-2.5 rounded-xl border ${event.isHighlight ? 'border-champagne/30' : 'border-mocha-border/50'
+                  }`}
               />
 
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                      event.isHighlight
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${event.isHighlight
                         ? 'bg-champagne text-ivory'
                         : 'border border-champagne/40 bg-white text-champagne-dark'
-                    }`}
+                      }`}
                   >
-                    {event.isHighlight && <Sparkles className="h-3 w-3" />}
+                    {event.isHighlight}
                     {event.tag}
                   </span>
                   <span className="text-xs font-medium tracking-wider text-mocha">

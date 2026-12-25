@@ -1,5 +1,7 @@
+import { useCallback } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
+import { audioService } from '../../services/audioService';
 import type { VerifiedGuest } from '../../types/wedding';
 import { CoupleSection } from './CoupleSection';
 import { EventDetailsSection } from './EventDetailsSection';
@@ -26,6 +28,18 @@ export function InvitationMain({
   onShowToast,
 }: InvitationMainProps) {
   useSmoothScroll(true);
+
+  const handlePauseBgmForVideo = useCallback((): boolean => {
+    const wasPlaying = audioService.getState().isPlaying;
+    if (wasPlaying) {
+      audioService.pause();
+    }
+    return wasPlaying;
+  }, []);
+
+  const handleRestoreBgmAfterVideo = useCallback(() => {
+    void audioService.play();
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -56,7 +70,10 @@ export function InvitationMain({
       <main>
         <HeroSection guestName={guest.name} />
         <CoupleSection />
-        <LoveStorySection />
+        <LoveStorySection
+          onPauseBgm={handlePauseBgmForVideo}
+          onRestoreBgm={handleRestoreBgmAfterVideo}
+        />
         <EventDetailsSection onShowToast={onShowToast} />
         <PhotoGallerySection />
         <RsvpGuestbookSection

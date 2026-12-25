@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Gift, Sparkles, X } from 'lucide-react';
+import { Check, Copy, Gift, X } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { emitModalLock } from '../../hooks/useSmoothScroll';
 import { copyToClipboard } from '../../services/imagePreloadService';
@@ -78,20 +78,18 @@ export function WeddingGiftSection({
     return (
       <div
         key={account.id}
-        className={`relative flex flex-col items-center rounded-2xl border p-5 text-center transition-all ${
-          isHighlighted
+        className={`relative flex flex-col items-center rounded-2xl border p-5 text-center transition-all ${isHighlighted
             ? 'border-champagne bg-gradient-to-b from-[#FFFDF9] to-[#F6EFE0] shadow-gold ring-2 ring-champagne/25'
             : 'border-mocha-border bg-ivory shadow-sm'
-        }`}
+          }`}
       >
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
-            isHighlighted
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${isHighlighted
               ? 'bg-champagne text-ivory'
               : 'border border-champagne/45 bg-white text-champagne-dark'
-          }`}
+            }`}
         >
-          {isHighlighted && <Sparkles className="h-3 w-3" />}
+          {isHighlighted}
           <span>{account.sideLabel}</span>
         </span>
 
@@ -101,9 +99,8 @@ export function WeddingGiftSection({
 
         {/* QR Code Placeholder / Image */}
         <div
-          className={`mt-4 w-48 overflow-hidden rounded-xl border bg-white p-2 shadow-sm sm:w-52 ${
-            isHighlighted ? 'border-champagne/65' : 'border-champagne/35'
-          }`}
+          className={`mt-4 w-48 overflow-hidden rounded-xl border bg-white p-2 shadow-sm sm:w-52 ${isHighlighted ? 'border-champagne/65' : 'border-champagne/35'
+            }`}
         >
           <div className="aspect-square w-full overflow-hidden rounded-lg bg-paper">
             <WeddingImage
@@ -132,11 +129,10 @@ export function WeddingGiftSection({
         <button
           type="button"
           onClick={() => handleCopyAccount(account)}
-          className={`mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-medium uppercase tracking-[0.12em] transition-all active:scale-[0.98] ${
-            isCopied
+          className={`mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-medium uppercase tracking-[0.12em] transition-all active:scale-[0.98] ${isCopied
               ? 'bg-champagne text-ivory'
               : 'bg-charcoal text-ivory hover:bg-charcoal-soft'
-          }`}
+            }`}
         >
           {isCopied ? (
             <>
@@ -246,11 +242,10 @@ export function WeddingGiftSection({
                       key={account.id}
                       type="button"
                       onClick={() => setMobileTabId(account.id)}
-                      className={`rounded-lg py-2 text-xs font-medium transition-all ${
-                        active
+                      className={`rounded-lg py-2 text-xs font-medium transition-all ${active
                           ? 'bg-white text-charcoal shadow-sm'
                           : 'text-mocha hover:text-charcoal'
-                      }`}
+                        }`}
                     >
                       {account.sideLabel}
                     </button>

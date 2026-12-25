@@ -21,11 +21,10 @@ export function resolveAssetUrl(path: string): string {
  */
 export function getPriorityPreloadUrls(): string[] {
   return [
+    weddingConfig.hero.coverFallbackImage,
     weddingConfig.hero.coverImage,
     weddingConfig.couple.groom.photo,
     weddingConfig.couple.bride.photo,
-    ...weddingConfig.loveStory.milestones.slice(0, 2).map((item) => item.image),
-    ...weddingConfig.gallery.photos.slice(0, 4).map((photo) => photo.src),
   ];
 }
 

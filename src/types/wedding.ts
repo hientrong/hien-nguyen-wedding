@@ -48,6 +48,58 @@ export interface LoveStoryItem {
   imageHint: string;
 }
 
+export interface StoryVideoConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  durationLabel: string;
+  posterImage: string;
+  /** Đường dẫn video cục bộ trong public/ (VD: '/video/love-story.mp4') */
+  localVideoSrc: string;
+  /** Link YouTube Unlisted (ưu tiên nếu điền, hỗ trợ youtu.be / watch?v= / embed) */
+  youtubeUrl: string;
+  fallbackNotice: string;
+  fallbackButtonLabel: string;
+}
+
+export interface StoryPhoto {
+  id: string;
+  src: string;
+  thumb: string;
+  width: number;
+  height: number;
+  caption: string;
+}
+
+export interface StoryMilestone {
+  id: string;
+  chapterId: string;
+  title: string;
+  subtitle: string;
+  year: string;
+  location: string;
+  photoCount: number;
+  coverThumbs: string[];
+  photos: StoryPhoto[];
+}
+
+export interface StoryChapter {
+  id: string;
+  year: string;
+  tabLabel: string;
+  title: string;
+  subtitle: string;
+  photoCount: number;
+  milestoneCount: number;
+}
+
+export interface StoryGalleryData {
+  generatedAt: string;
+  totalPhotos: number;
+  chapters: StoryChapter[];
+  milestones: StoryMilestone[];
+}
+
 export interface WeddingEvent {
   id: string;
   tag: string;

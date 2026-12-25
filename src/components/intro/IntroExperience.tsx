@@ -6,7 +6,6 @@ import {
   Loader2,
   LockKeyhole,
   RefreshCw,
-  Sparkles,
 } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import type {
@@ -176,19 +175,19 @@ export function IntroExperience({
             animate={
               isRipple
                 ? {
-                    opacity: [1, 1, 0],
-                    scale: [1, 1, 0.84],
-                  }
+                  opacity: [1, 1, 0],
+                  scale: [1, 1, 0.84],
+                }
                 : { opacity: 1, y: 0, scale: 1 }
             }
             exit={{ opacity: 0 }}
             transition={
               isRipple
                 ? {
-                    duration: 1.05,
-                    times: [0, 0.52, 1],
-                    ease: [0.22, 1, 0.36, 1],
-                  }
+                  duration: 1.05,
+                  times: [0, 0.52, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }
                 : { duration: 0.75, ease: [0.22, 1, 0.36, 1] }
             }
             className="relative z-20 flex items-center justify-center"
@@ -201,18 +200,16 @@ export function IntroExperience({
                   ease: [0.22, 1, 0.36, 1],
                 },
               }}
-              className={`relative overflow-hidden border bg-ivory/95 shadow-luxury backdrop-blur-md ${
-                isRipple
+              className={`relative overflow-hidden border bg-ivory/95 shadow-luxury backdrop-blur-md ${isRipple
                   ? 'flex h-28 w-28 items-center justify-center rounded-2xl border-champagne/65 bg-gradient-to-br from-[#FCF9F2] to-[#F2E9D8]'
                   : 'w-[min(92vw,450px)] rounded-2xl border-mocha-border px-6 py-9 sm:px-9 sm:py-11'
-              }`}
+                }`}
             >
               {/* Delicate inner double frame */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute border border-champagne/25 ${
-                  isRipple ? 'inset-2 rounded-xl border-champagne/45' : 'inset-3 rounded-xl'
-                }`}
+                className={`pointer-events-none absolute border border-champagne/25 ${isRipple ? 'inset-2 rounded-xl border-champagne/45' : 'inset-3 rounded-xl'
+                  }`}
               />
 
               {/* Subtle wax-seal crest revealed as the card contracts into a square */}
@@ -328,7 +325,6 @@ export function IntroExperience({
                               transition={{ duration: 0.18 }}
                               className="flex items-center gap-2 uppercase"
                             >
-                              <Sparkles className="h-4 w-4 text-champagne-light transition-transform duration-300 group-hover:rotate-12" />
                               <span>{weddingConfig.intro.openButtonText}</span>
                             </motion.span>
                           )}
