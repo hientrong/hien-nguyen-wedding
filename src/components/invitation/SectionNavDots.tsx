@@ -22,7 +22,9 @@ export function SectionNavDots({ eventType }: SectionNavDotsProps) {
   const chapters = useMemo(
     () =>
       eventType === 'DinhHon'
-        ? NAV_CHAPTERS.filter((chapter) => chapter.id !== 'gift')
+        ? NAV_CHAPTERS.filter(
+            (chapter) => chapter.id !== 'gift' && chapter.id !== 'gallery'
+          )
         : NAV_CHAPTERS,
     [eventType]
   );

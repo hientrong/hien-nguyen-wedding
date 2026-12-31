@@ -127,7 +127,9 @@ export function InvitationMain({
           eventType={guest.eventType}
           onShowToast={onShowToast}
         />
-        <PhotoGallerySection eventType={guest.eventType} />
+        {guest.eventType === 'ThanhHon' && (
+          <PhotoGallerySection eventType={guest.eventType} />
+        )}
         <RsvpGuestbookSection
           guest={guest}
           onGuestUpdated={onGuestUpdated}
