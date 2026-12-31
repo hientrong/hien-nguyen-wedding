@@ -1,0 +1,26 @@
+{
+  "name": "hien-nguyen-video-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion motion graphics studio for Trong Hien & Thao Nguyen Love Story film",
+  "scripts": {
+    "probe": "node scripts/probe-clips.mjs",
+    "audio": "node scripts/prepare-audio.mjs",
+    "preview": "remotion studio src/index.ts",
+    "render": "npm run probe && npm run audio && remotion render src/index.ts LoveStory ../public/video/love-story.mp4 --codec=h264 --pixel-format=yuv420p --crf=20",
+    "render:1080p": "npm run probe && npm run audio && remotion render src/index.ts LoveStory1080p ../public/video/love-story.mp4 --codec=h264 --pixel-format=yuv420p --crf=20",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.1.2",
+    "typescript": "^5.8.3"
+  }
+}

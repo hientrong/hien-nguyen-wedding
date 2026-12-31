@@ -6,9 +6,18 @@ import { audioService } from '../../services/audioService';
 
 interface MusicPlayerProps {
   onShowToast: (text: string, variant?: 'default' | 'success' | 'info') => void;
+  /**
+   * Callback chạy ngay trước khi khách chủ động bấm Bật/Tắt nhạc nền:
+   * - `willPlay = true`: khách vừa bấm Bật nhạc -> tạm dừng video đang phát để tránh chồng tiếng.
+   * - `willPlay = false`: khách chủ động Tắt nhạc -> không tự bật lại khi video dừng.
+   */
+  onManualBgmToggle?: (willPlay: boolean) => void;
 }
 
-export function MusicPlayer({ onShowToast }: MusicPlayerProps) {
+export function MusicPlayer({
+  onShowToast,
+  onManualBgmToggle,
+}: MusicPlayerProps) {
   const [audioState, setAudioState] = useState(() => audioService.getState());
 
   useEffect(() => {
@@ -16,6 +25,9 @@ export function MusicPlayer({ onShowToast }: MusicPlayerProps) {
   }, []);
 
   const handleToggle = async () => {
+    const willPlay = !audioService.getState().isPlaying;
+    onManualBgmToggle?.(willPlay);
+
     const result = await audioService.toggle();
     if (result.failed) {
       onShowToast(weddingConfig.audio.missingNotice, 'info');
