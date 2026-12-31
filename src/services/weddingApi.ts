@@ -1,5 +1,6 @@
 import type {
   AttendanceStatus,
+  EventType,
   GuestSide,
   VerifiedGuest,
   WishItem,
@@ -7,6 +8,7 @@ import type {
 
 const API_URL = (import.meta.env.VITE_GAS_API_URL || '').trim();
 const API_SECRET = (import.meta.env.VITE_GAS_API_SECRET || '').trim();
+const EVENT_TYPE_SWITCH_MS = new Date('2027-01-16T00:00:00+07:00').getTime();
 
 export interface VerifyGuestResponse {
   ok: boolean;
@@ -72,12 +74,44 @@ function normalizeAttendanceStatus(raw: unknown): AttendanceStatus | '' {
   return '';
 }
 
-function parseGuest(raw: Record<string, unknown>): VerifiedGuest {
+function getDefaultEventType(): EventType {
+  return Date.now() < EVENT_TYPE_SWITCH_MS ? 'DinhHon' : 'ThanhHon';
+}
+
+function normalizeEventType(raw: unknown, fallback?: EventType): EventType {
+  const normalized = String(raw ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '');
+  if (
+    normalized === 'dinhhon' ||
+    normalized === 'đínhhôn' ||
+    normalized === 'ledinhhon' ||
+    normalized === 'engagement'
+  ) {
+    return 'DinhHon';
+  }
+  if (
+    normalized === 'thanhhon' ||
+    normalized === 'thànhhôn' ||
+    normalized === 'damcuoi' ||
+    normalized === 'wedding'
+  ) {
+    return 'ThanhHon';
+  }
+  return fallback ?? getDefaultEventType();
+}
+
+function parseGuest(
+  raw: Record<string, unknown>,
+  fallbackEventType?: EventType
+): VerifiedGuest {
   const parsedGuests = Number(raw.guests);
   return {
     code: String(raw.code ?? '').trim(),
     name: String(raw.name ?? '').trim(),
     side: normalizeGuestSide(raw.side),
+    eventType: normalizeEventType(raw.eventType, fallbackEventType),
     status: normalizeAttendanceStatus(raw.status),
     guests: Number.isFinite(parsedGuests) && parsedGuests >= 0 ? parsedGuests : 0,
     wish: String(raw.wish ?? '').trim(),
@@ -149,9 +183,9 @@ export async function verifyGuest(code: string): Promise<VerifyGuestResponse> {
 
 /**
  * Lấy danh sách lời chúc công khai (đã được lọc HienThiLoiChuc === true ở backend,
- * không chứa MaKhach của người khác).
+ * hỗ trợ lọc riêng theo `eventType`: 'DinhHon' hoặc 'ThanhHon').
  */
-export async function getWishes(): Promise<WishItem[]> {
+export async function getWishes(eventType?: EventType): Promise<WishItem[]> {
   const configError = ensureConfigured();
   if (configError) {
     return [];
@@ -160,6 +194,9 @@ export async function getWishes(): Promise<WishItem[]> {
   try {
     const url = new URL(API_URL);
     url.searchParams.set('action', 'wishes');
+    if (eventType) {
+      url.searchParams.set('eventType', eventType);
+    }
     url.searchParams.set('secret', API_SECRET);
 
     const response = await fetch(url.toString(), {

@@ -1,5 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { smoothScrollToSection } from '../../hooks/useSmoothScroll';
+import type { EventType } from '../../types/wedding';
+
+interface SectionNavDotsProps {
+  eventType: EventType;
+}
 
 const NAV_CHAPTERS = [
   { id: 'hero', label: 'Mở đầu' },
@@ -11,13 +16,21 @@ const NAV_CHAPTERS = [
   { id: 'gift', label: 'Mừng cưới' },
 ] as const;
 
-export function SectionNavDots() {
+export function SectionNavDots({ eventType }: SectionNavDotsProps) {
   const [activeId, setActiveId] = useState<string>('hero');
 
+  const chapters = useMemo(
+    () =>
+      eventType === 'DinhHon'
+        ? NAV_CHAPTERS.filter((chapter) => chapter.id !== 'gift')
+        : NAV_CHAPTERS,
+    [eventType]
+  );
+
   useEffect(() => {
-    const elements = NAV_CHAPTERS.map((chapter) =>
-      document.getElementById(chapter.id)
-    ).filter((el): el is HTMLElement => el !== null);
+    const elements = chapters
+      .map((chapter) => document.getElementById(chapter.id))
+      .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
 
@@ -39,7 +52,7 @@ export function SectionNavDots() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [chapters]);
 
   const isOverDarkHero = activeId === 'hero';
 
@@ -48,7 +61,7 @@ export function SectionNavDots() {
       aria-label="Điều hướng nhanh các phần của thiệp"
       className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
     >
-      {NAV_CHAPTERS.map((chapter) => {
+      {chapters.map((chapter) => {
         const isActive = activeId === chapter.id;
         return (
           <button

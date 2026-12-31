@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   HeartHandshake,
   Loader2,
-  Lock,
   MessageSquareHeart,
   RefreshCw,
   Send,
@@ -33,6 +32,7 @@ export function RsvpGuestbookSection({
   onShowToast,
 }: RsvpGuestbookSectionProps) {
   const { rsvp } = weddingConfig;
+  const quickWishes = rsvp.quickWishesByEventType[guest.eventType];
 
   const [attendance, setAttendance] = useState<AttendanceStatus>(
     guest.status || 'attending'
@@ -59,12 +59,12 @@ export function RsvpGuestbookSection({
   const loadWishes = useCallback(async () => {
     setIsLoadingWishes(true);
     try {
-      const list = await getWishes();
+      const list = await getWishes(guest.eventType);
       setWishes(list);
     } finally {
       setIsLoadingWishes(false);
     }
-  }, []);
+  }, [guest.eventType]);
 
   useEffect(() => {
     void loadWishes();
@@ -95,12 +95,17 @@ export function RsvpGuestbookSection({
       }
 
       onGuestUpdated(
-        response.guest ?? {
-          ...guest,
-          status: attendance,
-          guests: finalGuests,
-          wish: trimmedWish,
-        }
+        response.guest
+          ? {
+              ...response.guest,
+              eventType: response.guest.eventType ?? guest.eventType,
+            }
+          : {
+              ...guest,
+              status: attendance,
+              guests: finalGuests,
+              wish: trimmedWish,
+            }
       );
       setHasSubmittedBefore(true);
 
@@ -150,7 +155,7 @@ export function RsvpGuestbookSection({
                   </h3>
                   <p className="text-xs font-light text-mocha">
                     {hasSubmittedBefore
-                      ? 'Bạn đã xác nhận trước đó — có thể chỉnh sửa & gửi lại'
+                      ? 'Bạn đã xác nhận trước đó - có thể chỉnh sửa & gửi lại'
                       : 'Gửi hồi đáp & lời chúc đến cô dâu chú rể'}
                   </p>
                 </div>
@@ -162,10 +167,10 @@ export function RsvpGuestbookSection({
               <div>
                 <span className="mb-1.5 flex items-center justify-between text-xs font-medium uppercase tracking-[0.14em] text-mocha">
                   <span>Khách mời</span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-normal normal-case tracking-normal text-champagne-dark">
+                  {/* <span className="inline-flex items-center gap-1 text-[10px] font-normal normal-case tracking-normal text-champagne-dark">
                     <Lock className="h-3 w-3" />
                     <span>Đã xác thực theo thiệp</span>
-                  </span>
+                  </span> */}
                 </span>
                 <div className="flex items-center justify-between rounded-xl border border-champagne/40 bg-paper/75 px-4 py-3 text-charcoal">
                   <span className="font-serif text-base font-medium">
@@ -189,18 +194,16 @@ export function RsvpGuestbookSection({
                     type="button"
                     disabled={isSubmitting}
                     onClick={() => setAttendance('attending')}
-                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all sm:text-sm ${
-                      attendance === 'attending'
-                        ? 'border-champagne bg-champagne/15 text-charcoal shadow-sm'
-                        : 'border-mocha-border bg-white text-mocha hover:border-champagne/50'
-                    }`}
+                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all sm:text-sm ${attendance === 'attending'
+                      ? 'border-champagne bg-champagne/15 text-charcoal shadow-sm'
+                      : 'border-mocha-border bg-white text-mocha hover:border-champagne/50'
+                      }`}
                   >
                     <CheckCircle2
-                      className={`h-4 w-4 shrink-0 ${
-                        attendance === 'attending'
-                          ? 'text-champagne-dark'
-                          : 'text-mocha/60'
-                      }`}
+                      className={`h-4 w-4 shrink-0 ${attendance === 'attending'
+                        ? 'text-champagne-dark'
+                        : 'text-mocha/60'
+                        }`}
                     />
                     <span>Sẽ tham dự</span>
                   </button>
@@ -209,18 +212,16 @@ export function RsvpGuestbookSection({
                     type="button"
                     disabled={isSubmitting}
                     onClick={() => setAttendance('declined')}
-                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all sm:text-sm ${
-                      attendance === 'declined'
-                        ? 'border-charcoal/50 bg-charcoal/10 text-charcoal shadow-sm'
-                        : 'border-mocha-border bg-white text-mocha hover:border-mocha/50'
-                    }`}
+                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all sm:text-sm ${attendance === 'declined'
+                      ? 'border-charcoal/50 bg-charcoal/10 text-charcoal shadow-sm'
+                      : 'border-mocha-border bg-white text-mocha hover:border-mocha/50'
+                      }`}
                   >
                     <XCircle
-                      className={`h-4 w-4 shrink-0 ${
-                        attendance === 'declined'
-                          ? 'text-charcoal'
-                          : 'text-mocha/60'
-                      }`}
+                      className={`h-4 w-4 shrink-0 ${attendance === 'declined'
+                        ? 'text-charcoal'
+                        : 'text-mocha/60'
+                        }`}
                     />
                     <span>Rất tiếc không đến</span>
                   </button>
@@ -251,11 +252,10 @@ export function RsvpGuestbookSection({
                           type="button"
                           disabled={isSubmitting}
                           onClick={() => setGuestCount(count)}
-                          className={`flex h-11 items-center justify-center rounded-xl border text-sm font-medium transition-all ${
-                            guestCount === count
-                              ? 'border-champagne bg-charcoal text-ivory shadow-sm'
-                              : 'border-mocha-border bg-white text-charcoal hover:border-champagne/60'
-                          }`}
+                          className={`flex h-11 items-center justify-center rounded-xl border text-sm font-medium transition-all ${guestCount === count
+                            ? 'border-champagne bg-charcoal text-ivory shadow-sm'
+                            : 'border-mocha-border bg-white text-charcoal hover:border-champagne/60'
+                            }`}
                         >
                           {count === 5 ? '5+' : count}
                         </button>
@@ -284,9 +284,9 @@ export function RsvpGuestbookSection({
                   className="w-full resize-none rounded-xl border border-mocha-border bg-white px-4 py-3 text-base text-charcoal placeholder:text-sm placeholder:text-mocha/50 transition-colors focus:border-champagne focus:outline-none focus:ring-2 focus:ring-champagne/20 disabled:opacity-70"
                 />
 
-                {/* Quick sample wishes */}
+                {/* Quick sample wishes (tách riêng theo Lễ Đính Hôn / Đám Cưới) */}
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {rsvp.quickWishes.map((sample, idx) => (
+                  {quickWishes.map((sample, idx) => (
                     <button
                       key={idx}
                       type="button"
@@ -408,11 +408,11 @@ export function RsvpGuestbookSection({
                         <h4 className="font-serif text-[15px] font-medium text-charcoal">
                           {entry.name}
                         </h4>
-                        {entry.updatedAt && (
+                        {/* {entry.updatedAt && (
                           <p className="text-[11px] font-light text-mocha/80">
                             {entry.updatedAt}
                           </p>
-                        )}
+                        )} */}
                       </div>
 
                       <p className="mt-2 text-sm font-light leading-relaxed text-charcoal/90">

@@ -65,6 +65,11 @@ export function StoryVideoCard({
   const [isPlaying, setIsPlaying] = useState(false);
   const [showUnmuteButton, setShowUnmuteButton] = useState(false);
   const [isYoutubeActive, setIsYoutubeActive] = useState(false);
+  /**
+   * Tối ưu 4G/Mobile: mặc định `preload="none"` để không tải trước video khi khách ở đầu trang;
+   * chỉ nâng lên `preload="metadata"` khi khách cuộn lại gần section (rootMargin: 300px).
+   */
+  const [videoPreload, setVideoPreload] = useState<'none' | 'metadata'>('none');
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoElRef = useRef<HTMLVideoElement | null>(null);
@@ -125,6 +130,8 @@ export function StoryVideoCard({
     if (userPausedInViewRef.current || endedInViewRef.current) return;
     if (!video.paused) return;
 
+    setVideoPreload('metadata');
+
     try {
       video.muted = false;
       await video.play();
@@ -148,6 +155,32 @@ export function StoryVideoCard({
       }
     }
   }, []);
+
+  // Prefetch metadata sớm khi khách cuộn gần tới section (cách mép màn hình 300px)
+  useEffect(() => {
+    if (!canPlayLocalVideo || videoPreload === 'metadata') return;
+    const container = containerRef.current;
+    if (!container || typeof IntersectionObserver === 'undefined') return;
+
+    const prefetchObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting) {
+          setVideoPreload('metadata');
+          prefetchObserver.disconnect();
+        }
+      },
+      {
+        rootMargin: '300px 0px',
+        threshold: 0,
+      }
+    );
+
+    prefetchObserver.observe(container);
+    return () => {
+      prefetchObserver.disconnect();
+    };
+  }, [canPlayLocalVideo, videoPreload]);
 
   // IntersectionObserver theo dõi khung video với ngưỡng 55% (threshold: 0.55)
   useEffect(() => {
@@ -289,7 +322,7 @@ export function StoryVideoCard({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
       className="mx-auto w-full max-w-4xl"
     >
@@ -303,7 +336,7 @@ export function StoryVideoCard({
           className="pointer-events-none absolute inset-2.5 z-20 rounded-2xl border border-champagne-light/20"
         />
 
-        {/* CHẾ ĐỘ 1: VIDEO CỤC BỘ (love-story.mp4) — TỰ PHÁT KHI LƯỚT ĐẾN & ĐỒNG BỘ BGM */}
+        {/* CHẾ ĐỘ 1: VIDEO CỤC BỘ (love-story.mp4) - TỰ PHÁT KHI LƯỚT ĐẾN & ĐỒNG BỘ BGM */}
         {canPlayLocalVideo ? (
           <div className="relative h-full w-full bg-black">
             <video
@@ -311,7 +344,7 @@ export function StoryVideoCard({
               src={localVideoUrl}
               poster={posterUrl}
               playsInline
-              preload="metadata"
+              preload={videoPreload}
               controls
               controlsList="nodownload"
               onPlay={handleNativePlay}
@@ -324,9 +357,8 @@ export function StoryVideoCard({
 
             {/* Nhãn góc trên-trái nhẹ nhàng (tự ẩn khi phim đang phát để không che chữ trong video) */}
             <div
-              className={`pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2 transition-opacity duration-500 sm:inset-x-5 sm:top-5 ${
-                isPlaying ? 'opacity-0' : 'opacity-100'
-              }`}
+              className={`pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-2 transition-opacity duration-500 sm:inset-x-5 sm:top-5 ${isPlaying ? 'opacity-0' : 'opacity-100'
+                }`}
             >
               <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne-light/35 bg-charcoal/60 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-champagne-light backdrop-blur-md">
                 <Film className="h-3 w-3" />
@@ -456,10 +488,10 @@ export function StoryVideoCard({
             </h3>
             <p className="text-xs font-light text-mocha">{config.subtitle}</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-mocha-border/80 bg-white/75 px-3 py-1 text-[11px] font-normal text-mocha">
+          {/* <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-mocha-border/80 bg-white/75 px-3 py-1 text-[11px] font-normal text-mocha">
             <Volume2 className="h-3.5 w-3.5 text-champagne-dark" />
             <span>Tự phát khi lướt đến • Tự đồng bộ nhạc nền</span>
-          </span>
+          </span> */}
         </div>
       )}
     </motion.div>

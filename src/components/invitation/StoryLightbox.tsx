@@ -6,7 +6,7 @@ import { resolveAssetUrl } from '../../services/imagePreloadService';
 import type { StoryMilestone } from '../../types/wedding';
 
 interface StoryLightboxProps {
-  milestone: StoryMilestone | null;
+  milestone: StoryMilestone;
   onClose: () => void;
 }
 
@@ -40,14 +40,14 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
   const [direction, setDirection] = useState(1);
   const activeThumbRef = useRef<HTMLButtonElement | null>(null);
 
-  const photos = milestone?.photos ?? [];
+  const photos = milestone.photos;
   const total = photos.length;
   const activePhoto = total > 0 ? photos[Math.min(currentIndex, total - 1)] : null;
 
   useEffect(() => {
     setCurrentIndex(0);
     setDirection(1);
-  }, [milestone?.id]);
+  }, [milestone.id]);
 
   const goToIndex = useCallback(
     (nextIndex: number) => {
@@ -74,8 +74,6 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
 
   // Khóa cuộn nền & hỗ trợ phím mũi tên / Esc
   useEffect(() => {
-    if (!milestone) return;
-
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     emitModalLock(true);
@@ -92,11 +90,11 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
       emitModalLock(false);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [milestone, onClose, goNext, goPrev]);
+  }, [onClose, goNext, goPrev]);
 
   // Preload sẵn ảnh kế tiếp & ảnh trước đó để chuyển ảnh không bị khựng
   useEffect(() => {
-    if (!milestone || total <= 1) return;
+    if (total <= 1) return;
 
     const neighborIndices = [
       (currentIndex + 1) % total,
@@ -109,17 +107,16 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
       const img = new Image();
       img.src = resolveAssetUrl(target.src);
     });
-  }, [milestone, currentIndex, photos, total]);
+  }, [currentIndex, photos, total]);
 
   // Tự cuộn dải thumbnail đưa ảnh hiện tại về giữa
   useEffect(() => {
-    if (!milestone) return;
     activeThumbRef.current?.scrollIntoView({
       behavior: 'smooth',
       inline: 'center',
       block: 'nearest',
     });
-  }, [milestone, currentIndex]);
+  }, [currentIndex]);
 
   const handleDragEnd = (
     _event: MouseEvent | TouchEvent | PointerEvent,
@@ -135,20 +132,22 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
     }
   };
 
+  if (!activePhoto) {
+    return null;
+  }
+
   return (
-    <AnimatePresence>
-      {milestone && activePhoto && (
-        <motion.div
-          key="story-lightbox-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.24 }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Album hành trình: ${milestone.title}`}
-          className="fixed inset-0 z-50 flex flex-col bg-charcoal/95 text-ivory backdrop-blur-md"
-        >
+    <motion.div
+      key="story-lightbox-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.24 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Album hành trình: ${milestone.title}`}
+      className="fixed inset-0 z-50 flex flex-col bg-charcoal/95 text-ivory backdrop-blur-md"
+    >
           {/* TOP BAR: Segmented Story Progress + Milestone Title + Close */}
           <div className="mx-auto w-full max-w-5xl shrink-0 px-4 pt-3.5 pb-2 sm:px-6 sm:pt-5">
             {/* Segmented Instagram-Story Progress Bar */}
@@ -181,13 +180,9 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
             {/* Header Row */}
             <div className="mt-2.5 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne-light">
-                  <span>{milestone.year}</span>
-                  <span className="text-ivory/35">•</span>
-                  <span className="inline-flex items-center gap-1 truncate">
-                    <MapPin className="h-3 w-3 shrink-0" />
-                    <span className="truncate">{milestone.location}</span>
-                  </span>
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-champagne-light">
+                  <MapPin className="h-3 w-3 shrink-0" />
+                  <span className="truncate">{milestone.location}</span>
                 </div>
                 <h3 className="truncate font-serif text-lg font-medium text-ivory sm:text-xl">
                   {milestone.title}
@@ -321,7 +316,5 @@ export function StoryLightbox({ milestone, onClose }: StoryLightboxProps) {
             )}
           </div>
         </motion.div>
-      )}
-    </AnimatePresence>
   );
 }

@@ -112,28 +112,33 @@ export function InvitationMain({
         className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-champagne-dark via-champagne-light to-champagne"
       />
 
-      {/* Quick Chapter Navigation Dots on Desktop */}
-      <SectionNavDots />
+      {/* Quick Chapter Navigation Dots on Desktop (ẩn mục Mừng cưới nếu là Lễ Đính Hôn) */}
+      <SectionNavDots eventType={guest.eventType} />
 
       <main>
-        <HeroSection guestName={guest.name} />
+        <HeroSection guestName={guest.name} eventType={guest.eventType} />
         <CoupleSection />
         <LoveStorySection
           onVideoPlay={handleVideoPlay}
           onVideoPauseOrEnd={handleVideoPauseOrEnd}
           onRegisterVideoPause={handleRegisterVideoPause}
         />
-        <EventDetailsSection onShowToast={onShowToast} />
-        <PhotoGallerySection />
+        <EventDetailsSection
+          eventType={guest.eventType}
+          onShowToast={onShowToast}
+        />
+        <PhotoGallerySection eventType={guest.eventType} />
         <RsvpGuestbookSection
           guest={guest}
           onGuestUpdated={onGuestUpdated}
           onShowToast={onShowToast}
         />
-        <WeddingGiftSection
-          guestSide={guest.side}
-          onShowToast={onShowToast}
-        />
+        {guest.eventType === 'ThanhHon' && (
+          <WeddingGiftSection
+            guestSide={guest.side}
+            onShowToast={onShowToast}
+          />
+        )}
       </main>
 
       <FooterSection onReplayIntro={onReplayIntro} />

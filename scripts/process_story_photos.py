@@ -48,7 +48,6 @@ THUMB_QUALITY = 76
 @dataclass(frozen=True)
 class ChapterMeta:
     id: str
-    year: str
     tabLabel: str
     title: str
     subtitle: str
@@ -60,172 +59,151 @@ class MilestoneMeta:
     chapterId: str
     title: str
     subtitle: str
-    year: str
     location: str
 
 
 CHAPTERS: List[ChapterMeta] = [
     ChapterMeta(
-        id="chapter-2023",
-        year="2023",
-        tabLabel="2023 • Khởi đầu",
+        id="chapter-khoi-dau",
+        tabLabel="Khởi đầu",
         title="Khởi đầu & Những mùa Tết đầu tiên",
         subtitle="Từ khoảnh khắc tình cờ gặp nhau đến cái Tết ấm áp đầu tiên bên cạnh người thương.",
     ),
     ChapterMeta(
-        id="chapter-2024",
-        year="2024",
-        tabLabel="2024 • Đà Nẵng",
-        title="Chạm mốc 2 năm & Ký ức Đà Nẵng",
+        id="chapter-da-nang",
+        tabLabel="Đà Nẵng",
+        title="Kỷ niệm & Ký ức Đà Nẵng",
         subtitle="Những đêm pháo hoa rực rỡ, cắm trại Sơn Trà và mùa Giáng sinh ngọt ngào.",
     ),
     ChapterMeta(
-        id="chapter-2025",
-        year="2025",
-        tabLabel="2025 • Những chuyến đi",
-        title="Năm của những chuyến đi",
-        subtitle="Cùng nhau đi qua Đà Lạt, Lý Sơn, Hội An, Huế và Quy Nhơn — gom đầy ký ức thanh xuân.",
+        id="chapter-chuyen-di",
+        tabLabel="Những chuyến đi",
+        title="Hành trình của những chuyến đi",
+        subtitle="Cùng nhau đi qua Đà Lạt, Lý Sơn, Hội An, Huế và Quy Nhơn - gom đầy ký ức thanh xuân.",
     ),
     ChapterMeta(
-        id="chapter-2026",
-        year="2026",
-        tabLabel="2026 • Trưởng thành",
+        id="chapter-truong-thanh",
+        tabLabel="Trưởng thành",
         title="Trưởng thành & Về chung một nhà",
         subtitle="Măng Đen bình yên, ngày lễ tốt nghiệp tự hào và lời hẹn ước trăm năm.",
     ),
 ]
 
 MILESTONE_CATALOG: Dict[str, MilestoneMeta] = {
-    # Chương 1 — 2023
-    "2023-khoi-dau": MilestoneMeta(
-        id="2023-khoi-dau",
-        chapterId="chapter-2023",
+    # Chương 1 - Khởi đầu
+    "khoi-dau": MilestoneMeta(
+        id="khoi-dau",
+        chapterId="chapter-khoi-dau",
         title="Khởi Đầu",
         subtitle="Trước khi gặp nhau & lần đầu chạm mặt",
-        year="2023",
         location="Quảng Ngãi",
     ),
-    "2023-tet-le": MilestoneMeta(
-        id="2023-tet-le",
-        chapterId="chapter-2023",
-        title="Tết & Lễ 2023",
+    "tet-le-dau-tien": MilestoneMeta(
+        id="tet-le-dau-tien",
+        chapterId="chapter-khoi-dau",
+        title="Tết & Lễ Đầu Tiên",
         subtitle="Những mùa xuân lễ hội đầu tiên bên nhau",
-        year="2023",
         location="Quảng Ngãi",
     ),
-    # Chương 2 — 2024
-    "2024-tet": MilestoneMeta(
-        id="2024-tet",
-        chapterId="chapter-2024",
-        title="Tết 2024",
+    # Chương 2 - Đà Nẵng
+    "tet-du-xuan": MilestoneMeta(
+        id="tet-du-xuan",
+        chapterId="chapter-da-nang",
+        title="Tết Du Xuân",
         subtitle="Du xuân rộn ràng đầu năm mới",
-        year="2024",
         location="Quảng Ngãi",
     ),
-    "2024-da-nang": MilestoneMeta(
-        id="2024-da-nang",
-        chapterId="chapter-2024",
-        title="Kỷ niệm & Đà Nẵng 2024",
-        subtitle="Mốc 2 năm, Pháo hoa, Sơn Trà & Sông Hàn",
-        year="2024",
+    "da-nang": MilestoneMeta(
+        id="da-nang",
+        chapterId="chapter-da-nang",
+        title="Kỷ Niệm & Đà Nẵng",
+        subtitle="Pháo hoa rực rỡ, Sơn Trà & Sông Hàn",
         location="Đà Nẵng",
     ),
-    "2024-giang-sinh-yep": MilestoneMeta(
-        id="2024-giang-sinh-yep",
-        chapterId="chapter-2024",
-        title="Giáng sinh & YEP 2024",
+    "giang-sinh-yep": MilestoneMeta(
+        id="giang-sinh-yep",
+        chapterId="chapter-da-nang",
+        title="Giáng Sinh & YEP",
         subtitle="Đêm Noel ấm áp và tiệc cuối năm",
-        year="2024",
         location="Đà Nẵng",
     ),
-    # Chương 3 — 2025
-    "2025-tet": MilestoneMeta(
-        id="2025-tet",
-        chapterId="chapter-2025",
-        title="Tết 2025",
+    # Chương 3 - Những chuyến đi
+    "tet-sum-vay": MilestoneMeta(
+        id="tet-sum-vay",
+        chapterId="chapter-chuyen-di",
+        title="Tết Sum Vầy",
         subtitle="Sắc xuân tươi thắm bên gia đình",
-        year="2025",
         location="Quảng Ngãi",
     ),
-    "2025-da-lat": MilestoneMeta(
-        id="2025-da-lat",
-        chapterId="chapter-2025",
-        title="Đà Lạt 2025",
+    "da-lat": MilestoneMeta(
+        id="da-lat",
+        chapterId="chapter-chuyen-di",
+        title="Đà Lạt",
         subtitle="Thành phố sương mù & những cung đường thông reo",
-        year="2025",
         location="Đà Lạt",
     ),
-    "2025-ly-son": MilestoneMeta(
-        id="2025-ly-son",
-        chapterId="chapter-2025",
-        title="Lý Sơn 2025",
+    "ly-son": MilestoneMeta(
+        id="ly-son",
+        chapterId="chapter-chuyen-di",
+        title="Lý Sơn",
         subtitle="Biển xanh nắng gió giữa đảo ngọc",
-        year="2025",
         location="Đảo Lý Sơn",
     ),
-    "2025-hoi-an": MilestoneMeta(
-        id="2025-hoi-an",
-        chapterId="chapter-2025",
-        title="Hội An 2025",
+    "hoi-an": MilestoneMeta(
+        id="hoi-an",
+        chapterId="chapter-chuyen-di",
+        title="Hội An",
         subtitle="Chiều phố cổ & ánh đèn lồng dịu êm",
-        year="2025",
         location="Hội An",
     ),
-    "2025-hue": MilestoneMeta(
-        id="2025-hue",
-        chapterId="chapter-2025",
-        title="Huế 2025",
+    "hue": MilestoneMeta(
+        id="hue",
+        chapterId="chapter-chuyen-di",
+        title="Huế",
         subtitle="Ghé thăm nét mộng mơ đất Cố đô",
-        year="2025",
         location="Huế",
     ),
-    "2025-quy-nhon": MilestoneMeta(
-        id="2025-quy-nhon",
-        chapterId="chapter-2025",
-        title="Quy Nhơn 2025",
+    "quy-nhon": MilestoneMeta(
+        id="quy-nhon",
+        chapterId="chapter-chuyen-di",
+        title="Quy Nhơn",
         subtitle="Biển chiều trong trẻo & hoàng hôn miền Trung",
-        year="2025",
         location="Quy Nhơn",
     ),
-    "2025-giang-sinh": MilestoneMeta(
-        id="2025-giang-sinh",
-        chapterId="chapter-2025",
-        title="Giáng sinh 2025",
+    "giang-sinh-an-lanh": MilestoneMeta(
+        id="giang-sinh-an-lanh",
+        chapterId="chapter-chuyen-di",
+        title="Giáng Sinh An Lành",
         subtitle="Mùa Noel an lành cuối năm",
-        year="2025",
         location="Giáng sinh",
     ),
-    # Chương 4 — 2026
-    "2026-sinh-nhat": MilestoneMeta(
-        id="2026-sinh-nhat",
-        chapterId="chapter-2026",
-        title="Sinh nhật 2026",
+    # Chương 4 - Trưởng thành
+    "sinh-nhat": MilestoneMeta(
+        id="sinh-nhat",
+        chapterId="chapter-truong-thanh",
+        title="Sinh Nhật",
         subtitle="Thêm tuổi mới với thật nhiều tiếng cười",
-        year="2026",
         location="Sinh nhật",
     ),
-    "2026-mang-den": MilestoneMeta(
-        id="2026-mang-den",
-        chapterId="chapter-2026",
-        title="Măng Đen 2026",
+    "mang-den": MilestoneMeta(
+        id="mang-den",
+        chapterId="chapter-truong-thanh",
+        title="Măng Đen",
         subtitle="Bình yên giữa rừng thông đại ngàn",
-        year="2026",
         location="Măng Đen",
     ),
-    "2026-tet": MilestoneMeta(
-        id="2026-tet",
-        chapterId="chapter-2026",
-        title="Tết 2026",
+    "tet-chung-doi": MilestoneMeta(
+        id="tet-chung-doi",
+        chapterId="chapter-truong-thanh",
+        title="Tết Chung Đôi",
         subtitle="Mùa xuân trước thềm về chung một nhà",
-        year="2026",
         location="Quảng Ngãi",
     ),
-    "2026-tot-nghiep": MilestoneMeta(
-        id="2026-tot-nghiep",
-        chapterId="chapter-2026",
-        title="Tốt nghiệp 2026",
+    "tot-nghiep": MilestoneMeta(
+        id="tot-nghiep",
+        chapterId="chapter-truong-thanh",
+        title="Lễ Tốt Nghiệp",
         subtitle="Cột mốc trưởng thành đầy tự hào",
-        year="2026",
         location="Lễ Tốt nghiệp",
     ),
 }
@@ -253,10 +231,12 @@ def parse_sort_key(path: Path) -> Tuple[float, str]:
 
 
 def clean_caption(stem: str) -> str:
-    """Làm sạch caption tiếng Việt: bỏ số đầu, thay dấu gạch dưới, sửa lỗi chính tả & viết hoa chuẩn."""
+    """Làm sạch caption tiếng Việt: bỏ số đầu, bỏ mốc năm (2023..2026), sửa chính tả & chỉ giữ tên khoảnh khắc."""
     body = re.sub(r"^\s*\d+(?:\.\d+)?\s*[-_\s]*", "", stem).strip()
     body = body.replace("_", " ")
-    body = re.sub(r"\s+", " ", body).strip()
+    # Bỏ các mốc năm (VD: 2023, 2024, 2025, 2026) để chỉ giữ lại tên khoảnh khắc
+    body = re.sub(r"\b20\d{2}\b", "", body)
+    body = re.sub(r"\s+", " ", body).strip(" -–-")
 
     # Sửa lỗi chính tả & chuẩn hóa tên địa danh / sự kiện tiếng Việt
     replacements = [
@@ -272,11 +252,17 @@ def clean_caption(stem: str) -> str:
         (r"(?i)\bsông\s+hàn\b", "Sông Hàn"),
         (r"(?i)\bpháo\s+hoa\b", "Pháo hoa"),
         (r"(?i)\bcamping\b", "Camping"),
-        (r"(?i)\banniversary\s+2\s+years\b", "Kỷ niệm 2 năm yêu nhau"),
-        (r"(?i)\bbirthday\s+2026\b", "Sinh nhật 2026"),
-        (r"(?i)\byep\s+2024\b", "Year End Party 2024"),
+        (r"(?i)\banniversary\s+2\s+years\b", "Kỷ niệm yêu nhau"),
+        (r"(?i)\bbirthday\b", "Sinh nhật"),
+        (r"(?i)\byep\b", "Year End Party"),
+        (r"(?i)^đà nẵng pháo hoa$", "Đà Nẵng - Pháo hoa"),
+        (r"(?i)^đà nẵng sơn trà camping$", "Đà Nẵng - Sơn Trà Camping"),
+        (r"(?i)^đà nẵng sông hàn$", "Đà Nẵng - Sông Hàn"),
         (r"(?i)^trước khi gặp nhau$", "Trước khi gặp nhau"),
         (r"(?i)^gặp nhau$", "Lần đầu gặp nhau"),
+        (r"(?i)^tết$", "Ngày Tết"),
+        (r"(?i)^lễ$", "Ngày lễ"),
+        (r"(?i)^tốt nghiệp$", "Lễ tốt nghiệp"),
     ]
     for pattern, repl in replacements:
         body = re.sub(pattern, repl, body)
@@ -290,15 +276,15 @@ def classify_milestone_id(stem: str) -> str:
     """Phân loại file vào đúng Milestone dựa trên từ khóa trong tên file gốc."""
     normalized = strip_accents(stem).lower().replace("_", " ")
 
-    # Chương 1 — 2023
+    # Chương 1 - Khởi đầu
     if "truoc khi gap nhau" in normalized or "gap nhau" in normalized:
-        return "2023-khoi-dau"
+        return "khoi-dau"
     if ("tet 2023" in normalized) or ("le 2023" in normalized):
-        return "2023-tet-le"
+        return "tet-le-dau-tien"
 
-    # Chương 2 — 2024
+    # Chương 2 - Đà Nẵng
     if "tet 2024" in normalized:
-        return "2024-tet"
+        return "tet-du-xuan"
     if (
         "da nang" in normalized
         or "anniversary" in normalized
@@ -306,44 +292,44 @@ def classify_milestone_id(stem: str) -> str:
         or "son tra" in normalized
         or "song han" in normalized
     ):
-        return "2024-da-nang"
+        return "da-nang"
     if ("chrismast 2024" in normalized) or ("christmas 2024" in normalized) or ("yep 2024" in normalized):
-        return "2024-giang-sinh-yep"
+        return "giang-sinh-yep"
 
-    # Chương 3 — 2025
+    # Chương 3 - Những chuyến đi
     if "tet 2025" in normalized:
-        return "2025-tet"
+        return "tet-sum-vay"
     if "da lat" in normalized:
-        return "2025-da-lat"
+        return "da-lat"
     if "ly son" in normalized:
-        return "2025-ly-son"
+        return "ly-son"
     if "hoi an" in normalized:
-        return "2025-hoi-an"
+        return "hoi-an"
     if "hue" in normalized:
-        return "2025-hue"
+        return "hue"
     if "quy nhon" in normalized:
-        return "2025-quy-nhon"
+        return "quy-nhon"
     if ("chrismast 2025" in normalized) or ("christmas 2025" in normalized):
-        return "2025-giang-sinh"
+        return "giang-sinh-an-lanh"
 
-    # Chương 4 — 2026
+    # Chương 4 - Trưởng thành
     if "birthday" in normalized or "sinh nhat" in normalized:
-        return "2026-sinh-nhat"
+        return "sinh-nhat"
     if "mang den" in normalized:
-        return "2026-mang-den"
+        return "mang-den"
     if "tet 2026" in normalized:
-        return "2026-tet"
+        return "tet-chung-doi"
     if "tot nghiep" in normalized:
-        return "2026-tot-nghiep"
+        return "tot-nghiep"
 
-    # Fallback theo năm nếu xuất hiện ảnh mới về sau
+    # Fallback nếu xuất hiện ảnh mới về sau
     if "2023" in normalized:
-        return "2023-tet-le"
+        return "tet-le-dau-tien"
     if "2024" in normalized:
-        return "2024-da-nang"
+        return "da-nang"
     if "2025" in normalized:
-        return "2025-da-lat"
-    return "2026-tot-nghiep"
+        return "da-lat"
+    return "tot-nghiep"
 
 
 def resize_preserve_aspect(img: Image.Image, max_edge: int) -> Image.Image:
@@ -385,7 +371,7 @@ def main() -> int:
     print("=" * 78)
 
     if not HEIF_ENABLED:
-        print("[LƯU Ý] Chưa cài 'pillow-heif' — nếu có file .heic nguyên bản hãy chạy:")
+        print("[LƯU Ý] Chưa cài 'pillow-heif' - nếu có file .heic nguyên bản hãy chạy:")
         print("        py -m pip install -r scripts/requirements.txt")
 
     if not RAW_STORY_DIR.exists():
@@ -478,7 +464,6 @@ def main() -> int:
                 "chapterId": meta.chapterId,
                 "title": meta.title,
                 "subtitle": meta.subtitle,
-                "year": meta.year,
                 "location": meta.location,
                 "photoCount": len(photos),
                 "coverThumbs": pick_cover_thumbs(photos),
@@ -493,7 +478,6 @@ def main() -> int:
         chapters_payload.append(
             {
                 "id": ch.id,
-                "year": ch.year,
                 "tabLabel": ch.tabLabel,
                 "title": ch.title,
                 "subtitle": ch.subtitle,
@@ -522,7 +506,7 @@ def main() -> int:
     print(f"     - File JSON              : {OUT_JSON_PATH}")
     print("-" * 78)
     for m in milestones_payload:
-        print(f"  • [{m['year']}] {m['title']:28s} : {m['photoCount']:2d} ảnh")
+        print(f"  • {m['title']:28s} : {m['photoCount']:2d} ảnh")
 
     if failed:
         print(f"\n[CẢNH BÁO] {len(failed)} file gặp lỗi:")

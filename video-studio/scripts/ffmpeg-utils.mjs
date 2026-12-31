@@ -21,6 +21,43 @@ function findOnPath(binName) {
   return null;
 }
 
+function findWinGetFfmpeg() {
+  if (process.platform !== 'win32' || !process.env.LOCALAPPDATA) return null;
+  const wingetDir = path.join(process.env.LOCALAPPDATA, 'Microsoft', 'WinGet');
+
+  const linkFfmpeg = path.join(wingetDir, 'Links', 'ffmpeg.exe');
+  if (fs.existsSync(linkFfmpeg)) {
+    const linkFfprobe = path.join(wingetDir, 'Links', 'ffprobe.exe');
+    return {
+      ffmpegPath: linkFfmpeg,
+      ffprobePath: fs.existsSync(linkFfprobe) ? linkFfprobe : null,
+      source: 'winget Links',
+    };
+  }
+
+  const packagesDir = path.join(wingetDir, 'Packages');
+  if (!fs.existsSync(packagesDir)) return null;
+
+  for (const pkg of fs.readdirSync(packagesDir, { withFileTypes: true })) {
+    if (!pkg.isDirectory() || !pkg.name.toLowerCase().includes('ffmpeg')) continue;
+    const pkgPath = path.join(packagesDir, pkg.name);
+    for (const sub of fs.readdirSync(pkgPath, { withFileTypes: true })) {
+      if (!sub.isDirectory()) continue;
+      const binDir = path.join(pkgPath, sub.name, 'bin');
+      const ffmpegPath = path.join(binDir, 'ffmpeg.exe');
+      if (fs.existsSync(ffmpegPath)) {
+        const ffprobePath = path.join(binDir, 'ffprobe.exe');
+        return {
+          ffmpegPath,
+          ffprobePath: fs.existsSync(ffprobePath) ? ffprobePath : null,
+          source: `winget (${pkg.name})`,
+        };
+      }
+    }
+  }
+  return null;
+}
+
 function findRemotionCompositorBins() {
   const remotionScopeDir = path.join(STUDIO_ROOT, 'node_modules', '@remotion');
   if (!fs.existsSync(remotionScopeDir)) return null;
@@ -107,6 +144,11 @@ export function resolveMediaBinaries(options = {}) {
       ffprobePath: findOnPath('ffprobe'),
       source: 'system PATH',
     });
+  }
+
+  const wingetBins = findWinGetFfmpeg();
+  if (wingetBins) {
+    candidates.push(wingetBins);
   }
 
   const remotionBins = findRemotionCompositorBins();

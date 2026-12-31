@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * GOOGLE APPS SCRIPT BACKEND — THIỆP CƯỚI ONLINE
+ * GOOGLE APPS SCRIPT BACKEND - THIỆP CƯỚI ONLINE
  * ============================================================================
- * Kết nối với Google Sheets — 1 tab duy nhất tên: `KhachMoi`
+ * Kết nối với Google Sheets - 1 tab duy nhất tên: `KhachMoi`
  *
- * Cấu trúc 9 cột (Hàng 1 là tiêu đề):
+ * Cấu trúc 10 cột (Hàng 1 là tiêu đề):
  *  A (1): MaKhach           - Mã định danh duy nhất 8 ký tự (tự sinh khi nhập tên)
  *  B (2): XungHo_Ten        - Tên hiển thị trên thiệp (VD: Anh Minh & Gia đình)
  *  C (3): Nha               - Dropdown: 'NhaTrai' hoặc 'NhaGai'
@@ -14,6 +14,7 @@
  *  G (7): LoiChuc           - Lời chúc của khách
  *  H (8): ThoiGianCapNhat   - Thời điểm gửi/cập nhật (dd/MM/yyyy HH:mm:ss, GMT+7)
  *  I (9): HienThiLoiChuc    - Checkbox TRUE / FALSE (kiểm duyệt hiển thị Sổ lưu bút)
+ *  J (10): LoaiThiep        - Dropdown: 'DinhHon' hoặc 'ThanhHon' (tự điền theo ngày hiện tại)
  *
  * SCRIPT PROPERTIES (Project Settings -> Script Properties):
  * - `API_SECRET`: Chuỗi bí mật xác thực API (KHÔNG hardcode trong code).
@@ -34,6 +35,9 @@ var DATE_FORMAT = 'dd/MM/yyyy HH:mm:ss';
 var RATE_LIMIT_SECONDS = 30;
 var LOCK_TIMEOUT_MS = 10000;
 var MAX_WISH_LENGTH = 500;
+// Mốc chuyển tự động từ Lễ Đính Hôn sang Lễ Thành Hôn (theo GMT+7)
+var EVENT_TYPE_SWITCH_ISO = '2027-01-16T00:00:00+07:00';
+var TOTAL_COLS = 10;
 
 // Chỉ số cột (0-based cho mảng getValues)
 var COL = {
@@ -46,6 +50,7 @@ var COL = {
   LOI_CHUC: 6,
   THOI_GIAN_CAP_NHAT: 7,
   HIEN_THI_LOI_CHUC: 8,
+  LOAI_THIEP: 9,
 };
 
 /* ============================================================================
@@ -67,6 +72,7 @@ function onOpen() {
  * Cấu hình giao diện nhập liệu nhanh trên tab `KhachMoi`:
  * - Cột C (C2:C501): Dropdown chỉ cho phép chọn 'NhaTrai' hoặc 'NhaGai'
  * - Cột I (I2:I501): Checkbox kiểm duyệt hiển thị lời chúc
+ * - Cột J (J1 + J2:J501): Tiêu đề 'LoaiThiep' + Dropdown 'DinhHon' / 'ThanhHon'
  */
 function setupSheetUI() {
   var sheet = getGuestSheet_();
@@ -83,8 +89,24 @@ function setupSheetUI() {
   // 2. Checkbox cho cột I (I2:I501)
   sheet.getRange(2, COL.HIEN_THI_LOI_CHUC + 1, numRows, 1).insertCheckboxes();
 
+  // 3. Tự động điền tiêu đề J1 = 'LoaiThiep' nếu đang trống
+  var headerCellJ1 = sheet.getRange(1, COL.LOAI_THIEP + 1);
+  if (!String(headerCellJ1.getValue() == null ? '' : headerCellJ1.getValue()).trim()) {
+    headerCellJ1.setValue('LoaiThiep');
+  }
+
+  // 4. Dropdown cho cột J (J2:J501): 'DinhHon' hoặc 'ThanhHon'
+  var eventTypeRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['DinhHon', 'ThanhHon'], true)
+    .setAllowInvalid(false)
+    .setHelpText('Vui lòng chọn "DinhHon" hoặc "ThanhHon".')
+    .build();
+  sheet.getRange(2, COL.LOAI_THIEP + 1, numRows, 1).setDataValidation(eventTypeRule);
+
   SpreadsheetApp.getUi().alert(
-    'Đã cài đặt xong Dropdown (C2:C501) và Checkbox (I2:I501) trên tab "' + SHEET_NAME + '"!'
+    'Đã cài đặt xong Dropdown Nha (C2:C501), Checkbox (I2:I501) và Dropdown LoaiThiep (J2:J501) trên tab "' +
+      SHEET_NAME +
+      '"!'
   );
 }
 
@@ -143,23 +165,27 @@ function generateMissingCodesAndLinks() {
 }
 
 /**
- * Điền hàng loạt MaKhach (cột A), LinkThiep (cột D) và HienThiLoiChuc (cột I)
- * cho dải dòng [startRow .. startRow + numRows - 1] mà không ghi đè mã đã có.
+ * Điền hàng loạt MaKhach (cột A), LinkThiep (cột D), HienThiLoiChuc (cột I)
+ * và LoaiThiep (cột J) cho dải dòng [startRow .. startRow + numRows - 1]
+ * mà không ghi đè dữ liệu đã có.
  */
 function fillGuestRows_(sheet, startRow, numRows) {
   if (numRows <= 0) return 0;
 
   var baseUrl = getBaseUrl_();
+  var defaultEventType = getDefaultEventType_();
   var existingCodes = getExistingCodeMap_(sheet);
 
-  var rows = sheet.getRange(startRow, 1, numRows, 9).getValues();
+  var rows = sheet.getRange(startRow, 1, numRows, TOTAL_COLS).getValues();
   var colAValues = [];
   var colDValues = [];
   var colIValues = [];
+  var colJValues = [];
 
   var anyAUpdated = false;
   var anyDUpdated = false;
   var anyIUpdated = false;
+  var anyJUpdated = false;
   var updatedRowCount = 0;
 
   for (var i = 0; i < rows.length; i++) {
@@ -168,10 +194,12 @@ function fillGuestRows_(sheet, startRow, numRows) {
     var currentCode = String(row[COL.MA_KHACH] == null ? '' : row[COL.MA_KHACH]).trim();
     var currentLink = String(row[COL.LINK_THIEP] == null ? '' : row[COL.LINK_THIEP]).trim();
     var currentShow = row[COL.HIEN_THI_LOI_CHUC];
+    var currentEventType = String(row[COL.LOAI_THIEP] == null ? '' : row[COL.LOAI_THIEP]).trim();
 
     var nextCode = currentCode;
     var nextLink = currentLink;
     var nextShow = currentShow;
+    var nextEventType = currentEventType;
     var rowChanged = false;
 
     if (guestName) {
@@ -200,6 +228,13 @@ function fillGuestRows_(sheet, startRow, numRows) {
         anyIUpdated = true;
         rowChanged = true;
       }
+
+      // 4. Cột J (LoaiThiep): Chỉ tự động điền mặc định theo ngày hiện tại nếu đang trống
+      if (!currentEventType) {
+        nextEventType = defaultEventType;
+        anyJUpdated = true;
+        rowChanged = true;
+      }
     }
 
     if (rowChanged) {
@@ -209,6 +244,7 @@ function fillGuestRows_(sheet, startRow, numRows) {
     colAValues.push([nextCode]);
     colDValues.push([nextLink]);
     colIValues.push([nextShow]);
+    colJValues.push([nextEventType]);
   }
 
   // Ghi theo batch từng cột để đạt tốc độ cao khi copy-paste nhiều dòng
@@ -220,6 +256,9 @@ function fillGuestRows_(sheet, startRow, numRows) {
   }
   if (anyIUpdated) {
     sheet.getRange(startRow, COL.HIEN_THI_LOI_CHUC + 1, numRows, 1).setValues(colIValues);
+  }
+  if (anyJUpdated) {
+    sheet.getRange(startRow, COL.LOAI_THIEP + 1, numRows, 1).setValues(colJValues);
   }
 
   return updatedRowCount;
@@ -268,13 +307,13 @@ function generateUniqueCode_(existingCodes) {
 }
 
 /* ============================================================================
- * WEB APP API (doGet & doPost) — GIỮ NGUYÊN BẢO MẬT API_SECRET
+ * WEB APP API (doGet & doPost) - GIỮ NGUYÊN BẢO MẬT API_SECRET
  * ============================================================================ */
 
 /**
  * Xử lý GET requests:
  * - ?action=verify&code=<MaKhach>&secret=<KEY>  (hỗ trợ fallback &c= để tương thích ngược)
- * - ?action=wishes&secret=<KEY>
+ * - ?action=wishes&eventType=<DinhHon|ThanhHon>&secret=<KEY>  (eventType tùy chọn để lọc theo loại thiệp)
  */
 function doGet(e) {
   try {
@@ -290,7 +329,7 @@ function doGet(e) {
     }
 
     if (action === 'wishes') {
-      return handleGetWishes_();
+      return handleGetWishes_(params.eventType);
     }
 
     return jsonResponse_({ ok: false, error: 'Invalid action' });
@@ -357,7 +396,7 @@ function doPost(e) {
         return jsonResponse_({ ok: false, error: 'Invalid guest code' });
       }
 
-      var data = sheet.getRange(2, 1, lastRow - 1, 9).getValues();
+      var data = sheet.getRange(2, 1, lastRow - 1, TOTAL_COLS).getValues();
       var matchedRowIndex = -1; // 0-based trong data
       var matchedRow = null;
 
@@ -425,6 +464,7 @@ function doPost(e) {
           code: String(matchedRow[COL.MA_KHACH]).trim(),
           name: String(matchedRow[COL.XUNG_HO_TEN] || '').trim(),
           side: normalizeSide_(matchedRow[COL.NHA]),
+          eventType: normalizeEventType_(matchedRow[COL.LOAI_THIEP], true),
           status: normalizedStatus,
           guests: finalGuests,
           wish: rawWish,
@@ -459,7 +499,7 @@ function handleVerifyGuest_(rawCode) {
     return jsonResponse_({ ok: false, error: 'Invalid guest code' });
   }
 
-  var data = sheet.getRange(2, 1, lastRow - 1, 9).getValues();
+  var data = sheet.getRange(2, 1, lastRow - 1, TOTAL_COLS).getValues();
   for (var i = 0; i < data.length; i++) {
     var row = data[i];
     if (normalizeCode_(row[COL.MA_KHACH]) === code) {
@@ -470,6 +510,7 @@ function handleVerifyGuest_(rawCode) {
           code: String(row[COL.MA_KHACH]).trim(),
           name: String(row[COL.XUNG_HO_TEN] || '').trim(),
           side: normalizeSide_(row[COL.NHA]),
+          eventType: normalizeEventType_(row[COL.LOAI_THIEP], true),
           status: normalizeStatusToApi_(row[COL.TRANG_THAI_RSVP]),
           guests: isNaN(guestsNum) ? 0 : guestsNum,
           wish: String(row[COL.LOI_CHUC] || '').trim(),
@@ -481,14 +522,15 @@ function handleVerifyGuest_(rawCode) {
   return jsonResponse_({ ok: false, error: 'Invalid guest code' });
 }
 
-function handleGetWishes_() {
+function handleGetWishes_(rawEventType) {
   var sheet = getGuestSheet_();
   var lastRow = sheet.getLastRow();
   if (lastRow < 2) {
     return jsonResponse_({ ok: true, wishes: [] });
   }
 
-  var data = sheet.getRange(2, 1, lastRow - 1, 9).getValues();
+  var filterEventType = normalizeEventType_(rawEventType, false);
+  var data = sheet.getRange(2, 1, lastRow - 1, TOTAL_COLS).getValues();
   var items = [];
 
   for (var i = 0; i < data.length; i++) {
@@ -499,6 +541,13 @@ function handleGetWishes_() {
 
     if (!wishText || !isVisible) {
       continue;
+    }
+
+    if (filterEventType) {
+      var rowEventType = normalizeEventType_(row[COL.LOAI_THIEP], true);
+      if (rowEventType !== filterEventType) {
+        continue;
+      }
     }
 
     var rawUpdated = row[COL.THOI_GIAN_CAP_NHAT];
@@ -563,6 +612,43 @@ function safeStringEqual_(a, b) {
 
 function normalizeCode_(value) {
   return String(value == null ? '' : value).trim().toUpperCase();
+}
+
+/**
+ * Xác định loại thiệp mặc định theo ngày giờ hiện tại (GMT+7):
+ * - Trước ngày 16/01/2027: 'DinhHon'
+ * - Từ / sau ngày 16/01/2027: 'ThanhHon'
+ */
+function getDefaultEventType_() {
+  var cutoff = new Date(EVENT_TYPE_SWITCH_ISO);
+  return new Date().getTime() < cutoff.getTime() ? 'DinhHon' : 'ThanhHon';
+}
+
+function normalizeEventType_(value, fallbackToDefault) {
+  var raw = String(value == null ? '' : value)
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '');
+
+  if (
+    raw === 'dinhhon' ||
+    raw === 'đínhhôn' ||
+    raw === 'ledinhhon' ||
+    raw === 'lễđínhhôn' ||
+    raw === 'engagement'
+  ) {
+    return 'DinhHon';
+  }
+  if (
+    raw === 'thanhhon' ||
+    raw === 'thànhhôn' ||
+    raw === 'damcuoi' ||
+    raw === 'đámcưới' ||
+    raw === 'wedding'
+  ) {
+    return 'ThanhHon';
+  }
+  return fallbackToDefault ? getDefaultEventType_() : '';
 }
 
 function normalizeSide_(value) {

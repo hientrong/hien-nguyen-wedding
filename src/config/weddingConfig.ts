@@ -24,7 +24,7 @@ import type {
  */
 export const weddingConfig = {
   meta: {
-    pageTitle: 'Thiệp Mời Cưới — Trọng Hiền & Thảo Nguyên',
+    pageTitle: 'Thiệp Mời Cưới - Trọng Hiền & Thảo Nguyên',
     monogram: 'H & N',
     monogramCompact: 'HN',
     hashtag: '#TrongHienThaoNguyen',
@@ -51,10 +51,33 @@ export const weddingConfig = {
     /**
      * Mốc thời gian đếm ngược chuẩn ISO-8601 (múi giờ Việt Nam +07:00)
      */
-    weddingDateIso: '2027-04-17T11:00:00+07:00',
+    weddingDateIso: '2027-04-17T10:00:00+07:00',
     dateDisplaySolar: 'Thứ 7, 17 . 04 . 2027',
     dateDisplayLunar: 'Nhằm ngày 11 tháng 03 năm Đinh Mùi',
     city: 'Quảng Ngãi',
+  },
+
+  heroByEventType: {
+    DinhHon: {
+      pageTitle: 'Thiệp Mời Lễ Đính Hôn — Trọng Hiền & Thảo Nguyên',
+      introEyebrow: 'Thiệp Mời Lễ Đính Hôn',
+      introHint: 'Chạm nút để mở thiệp cùng giai điệu lễ đính hôn',
+      eyebrow: 'Engagement Ceremony',
+      weddingDateIso: '2027-01-16T08:00:00+07:00',
+      dateDisplaySolar: 'Thứ 7, 16 . 01 . 2027',
+      dateDisplayLunar: 'Nhằm ngày 09 tháng 12 năm Bính Ngọ',
+      pastNotice: 'Hôm nay là ngày Lễ Đính Hôn hạnh phúc của chúng mình!',
+    },
+    ThanhHon: {
+      pageTitle: 'Thiệp Mời Cưới — Trọng Hiền & Thảo Nguyên',
+      introEyebrow: 'Thiệp Mời Cưới',
+      introHint: 'Chạm nút để mở thiệp cùng giai điệu ngày cưới',
+      eyebrow: 'We Are Getting Married',
+      weddingDateIso: '2027-04-17T10:00:00+07:00',
+      dateDisplaySolar: 'Thứ 7, 17 . 04 . 2027',
+      dateDisplayLunar: 'Nhằm ngày 11 tháng 03 năm Đinh Mùi',
+      pastNotice: 'Hôm nay là ngày chung đôi hạnh phúc!',
+    },
   },
 
   audio: {
@@ -88,32 +111,32 @@ export const weddingConfig = {
       fatherName: 'Ông Võ Chí Ngãi',
       motherName: 'Bà Tạ Thị Bích',
       familyAddress: 'Nghĩa Hành, Quảng Ngãi',
-      bio: 'Cô gái yêu ánh nắng chiều, hoa tươi và những điều nhỏ bé tinh tế — người đã mang lại nụ cười rạng rỡ cho mọi ngày bình thường.',
+      bio: 'Cô gái yêu ánh nắng chiều, hoa tươi và những điều nhỏ bé tinh tế - người đã mang lại nụ cười rạng rỡ cho mọi ngày bình thường.',
       photo: '/images/bride.jpg',
       photoHint: 'Portrait 3:4 (Khuyến nghị 900×1200)',
     } satisfies PersonInfo,
   },
 
   loveStory: {
-    eyebrow: 'Our Love Story • 2023 – 2026',
+    eyebrow: 'Our Love Story',
     title: 'Chuyện Tình Của Chúng Mình',
-    subtitle: 'Bốn năm đồng hành qua những chuyến đi, những mùa Tết và biết bao kỷ niệm ngọt ngào dẫn lối về chung một nhà.',
+    subtitle: 'Cùng nhau đồng hành qua những chuyến đi, những mùa Tết và biết bao kỷ niệm ngọt ngào dẫn lối về chung một nhà.',
     video: {
       eyebrow: 'Our Wedding Film',
-      title: 'Thước Phim Hành Trình 2023 – 2026',
+      title: 'Thước Phim Hành Trình',
       subtitle:
-        'Những thước phim lưu giữ nụ cười, những chuyến đi xa và hành trình trưởng thành bên nhau của Trọng Hiền & Thảo Nguyên.',
+        'Những thước phim lưu giữ nụ cười, những chuyến đi và hành trình bên nhau của Trọng Hiền & Thảo Nguyên.',
       durationLabel: '02:28',
-      posterImage: 'images/hero.jpg',
+      posterImage: 'images/story-poster.webp',
       localVideoSrc: 'video/love-story.mp4',
       youtubeUrl: '',
-      fallbackNotice: 'Thước phim kỷ niệm đang được hoàn thiện — mời bạn xem trước album ảnh hành trình 2023–2026 bên dưới.',
+      fallbackNotice: 'Thước phim kỷ niệm đang được hoàn thiện - mời bạn xem trước album ảnh hành trình bên dưới.',
       fallbackButtonLabel: 'Xem ngay Chương 1 • Khởi đầu',
     } satisfies StoryVideoConfig,
     milestones: [
       {
         id: 'story-1',
-        date: 'Tháng 10, 2022',
+        date: 'Khởi đầu',
         title: 'Lần Đầu Gặp Gỡ',
         description:
           'Một chiều mưa nhẹ tại tiệm sách nhỏ giữa lòng Sài Gòn, hai ánh mắt tình cờ chạm nhau bên quầy cà phê và cuộc trò chuyện kéo dài đến tận tối muộn.',
@@ -122,7 +145,7 @@ export const weddingConfig = {
       },
       {
         id: 'story-2',
-        date: 'Tháng 04, 2023',
+        date: 'Chuyến đi đầu tiên',
         title: 'Chuyến Đi Đà Lạt Đầu Tiên',
         description:
           'Giữa sương sớm đồi thông và tách trà gừng ấm nóng, chúng mình nhận ra bình yên lớn nhất chính là được đồng hành cùng nhau trên mọi chặng đường.',
@@ -131,7 +154,7 @@ export const weddingConfig = {
       },
       {
         id: 'story-3',
-        date: 'Tháng 12, 2025',
+        date: 'Lời cầu hôn',
         title: 'Lời Cầu Hôn Dưới Ánh Hoàng Hôn',
         description:
           'Trước biển chiều lấp lánh ánh vàng, một chiếc nhẫn nhỏ và câu hỏi “Làm vợ anh nhé?” đã nhận được cái gật đầu rưng rưng hạnh phúc.',
@@ -140,7 +163,7 @@ export const weddingConfig = {
       },
       {
         id: 'story-4',
-        date: 'Tháng 06, 2027',
+        date: 'Ngày chung đôi',
         title: 'Ngày Chung Đôi',
         description:
           'Khép lại những năm tháng hẹn hò ngọt ngào để mở ra một chương mới mang tên “Gia Đình”, với sự chúc phúc của người thân và bạn bè.',
@@ -152,12 +175,17 @@ export const weddingConfig = {
 
   eventsSection: {
     eyebrow: 'Wedding Timeline',
+    eyebrowByEventType: {
+      DinhHon: 'Engagement Timeline',
+      ThanhHon: 'Wedding Timeline',
+    },
     title: 'Thời Gian & Địa Điểm',
     subtitle: 'Sự hiện diện của quý khách là niềm vinh hạnh lớn lao cho hai bên gia đình.',
     dressCode: 'Gợi ý trang phục: Kem / Be / Nâu Mocha / Đen thanh lịch',
     events: [
       {
         id: 'le-dinh-hon',
+        eventType: 'DinhHon',
         tag: 'Nhà Gái',
         title: 'Lễ Đính Hôn',
         timeDisplay: '08:00 - 10:30',
@@ -168,9 +196,11 @@ export const weddingConfig = {
         mapsUrl: 'https://maps.app.goo.gl/6oGFHFRFETjghD4U7',
         startIso: '2027-01-16T08:00:00+07:00',
         endIso: '2027-01-16T10:30:00+07:00',
+        isHighlight: true,
       },
       {
         id: 'le-vu-quy',
+        eventType: 'ThanhHon',
         tag: 'Nhà Gái',
         title: 'Lễ Vu Quy',
         timeDisplay: '10:00 - 14:00',
@@ -185,6 +215,7 @@ export const weddingConfig = {
       },
       {
         id: 'le-thanh-hon',
+        eventType: 'ThanhHon',
         tag: 'Nhà Trai',
         title: 'Lễ Thành Hôn',
         timeDisplay: '10:00 - 14:00',
@@ -208,15 +239,15 @@ export const weddingConfig = {
       {
         id: 'g-1',
         src: '/images/gallery-1.jpg',
-        alt: 'Ảnh cưới 01 — Nắng sớm Đà Lạt',
-        caption: 'Nắng sớm trên đồi thông — khoảnh khắc bình yên trước ngày cưới.',
+        alt: 'Ảnh cưới 01 - Nắng sớm Đà Lạt',
+        caption: 'Nắng sớm trên đồi thông - khoảnh khắc bình yên trước ngày cưới.',
         aspectRatio: '3/4',
         sizeHint: 'Portrait 3:4 (1200×1600)',
       },
       {
         id: 'g-2',
         src: '/images/gallery-2.jpg',
-        alt: 'Ảnh cưới 02 — Tay trong tay',
+        alt: 'Ảnh cưới 02 - Tay trong tay',
         caption: 'Nắm tay nhau đi qua những tháng năm dịu êm nhất.',
         aspectRatio: '4/3',
         sizeHint: 'Landscape 4:3 (1600×1200)',
@@ -224,7 +255,7 @@ export const weddingConfig = {
       {
         id: 'g-3',
         src: '/images/gallery-3.jpg',
-        alt: 'Ảnh cưới 03 — Góc studio cổ điển',
+        alt: 'Ảnh cưới 03 - Góc studio cổ điển',
         caption: 'Nét thanh lịch tối giản trong bộ ảnh studio.',
         aspectRatio: '4/5',
         sizeHint: 'Portrait 4:5 (1200×1500)',
@@ -232,7 +263,7 @@ export const weddingConfig = {
       {
         id: 'g-4',
         src: '/images/gallery-4.jpg',
-        alt: 'Ảnh cưới 04 — Nhẫn cưới vàng champagne',
+        alt: 'Ảnh cưới 04 - Nhẫn cưới vàng champagne',
         caption: 'Lời hứa trọn đời khắc ghi trong từng chi tiết nhỏ.',
         aspectRatio: '1/1',
         sizeHint: 'Square 1:1 (1200×1200)',
@@ -240,7 +271,7 @@ export const weddingConfig = {
       {
         id: 'g-5',
         src: '/images/gallery-5.jpg',
-        alt: 'Ảnh cưới 05 — Chiều hoàng hôn biển',
+        alt: 'Ảnh cưới 05 - Chiều hoàng hôn biển',
         caption: 'Ánh hoàng hôn nhuộm vàng khoảnh khắc hai ta nhìn về một hướng.',
         aspectRatio: '3/4',
         sizeHint: 'Portrait 3:4 (1200×1600)',
@@ -248,7 +279,7 @@ export const weddingConfig = {
       {
         id: 'g-6',
         src: '/images/gallery-6.jpg',
-        alt: 'Ảnh cưới 06 — Nụ cười rạng rỡ',
+        alt: 'Ảnh cưới 06 - Nụ cười rạng rỡ',
         caption: 'Hạnh phúc giản đơn là được cười thật tươi cạnh người mình thương.',
         aspectRatio: '4/3',
         sizeHint: 'Landscape 4:3 (1600×1200)',
@@ -256,7 +287,7 @@ export const weddingConfig = {
       {
         id: 'g-7',
         src: '/images/gallery-7.jpg',
-        alt: 'Ảnh cưới 07 — Áo dài truyền thống',
+        alt: 'Ảnh cưới 07 - Áo dài truyền thống',
         caption: 'Gìn giữ nét duyên truyền thống trong ngày lễ gia tiên.',
         aspectRatio: '4/5',
         sizeHint: 'Portrait 4:5 (1200×1500)',
@@ -264,7 +295,7 @@ export const weddingConfig = {
       {
         id: 'g-8',
         src: '/images/gallery-8.jpg',
-        alt: 'Ảnh cưới 08 — Khúc nhạc chung đôi',
+        alt: 'Ảnh cưới 08 - Khúc nhạc chung đôi',
         caption: 'Cùng viết tiếp bản tình ca cho chặng đường phía trước.',
         aspectRatio: '1/1',
         sizeHint: 'Square 1:1 (1200×1200)',
@@ -282,6 +313,18 @@ export const weddingConfig = {
       'Chúc Trọng Hiền & Thảo Nguyên mãi yêu thương và đồng hành bên nhau nhé!',
       'Happy Wedding! Chúc cặp đôi sớm có tin vui và luôn rạng rỡ hạnh phúc!',
     ],
+    quickWishesByEventType: {
+      DinhHon: [
+        'Chúc mừng Lễ Đính Hôn của Trọng Hiền & Thảo Nguyên! Chúc hai bạn mãi yêu thương và sớm về chung một nhà!',
+        'Chúc mừng ngày chung đôi tuyệt đẹp của hai bạn! Cầu chúc tình yêu luôn bền chặt và hạnh phúc vẹn tròn!',
+        'Happy Engagement! Chúc Trọng Hiền & Thảo Nguyên khởi đầu chặng đường mới thật rực rỡ và viên mãn!',
+      ],
+      ThanhHon: [
+        'Chúc hai bạn trăm năm hạnh phúc, đầu bạc răng long!',
+        'Chúc Trọng Hiền & Thảo Nguyên mãi yêu thương và đồng hành bên nhau nhé!',
+        'Happy Wedding! Chúc cặp đôi sớm có tin vui và luôn rạng rỡ hạnh phúc!',
+      ],
+    },
     initialGuestbookEntries: [
       {
         id: 'seed-1',

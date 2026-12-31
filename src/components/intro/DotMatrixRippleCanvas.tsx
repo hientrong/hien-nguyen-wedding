@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 interface DotMatrixRippleCanvasProps {
   /** Kích hoạt sóng chấm lan tỏa từ tâm */
   active: boolean;
-  /** Tổng thời gian lan tỏa (ms) — mặc định 1200ms */
+  /** Tổng thời gian lan tỏa (ms) - mặc định 1200ms */
   durationMs?: number;
 }
 

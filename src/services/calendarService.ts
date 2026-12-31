@@ -23,7 +23,7 @@ function escapeIcsText(value: string): string {
 }
 
 function buildEventSummary(event: WeddingEvent): string {
-  return `${event.title} (${event.tag}) — ${weddingConfig.couple.groom.shortName} & ${weddingConfig.couple.bride.shortName}`;
+  return `${event.title} (${event.tag}) - ${weddingConfig.couple.groom.shortName} & ${weddingConfig.couple.bride.shortName}`;
 }
 
 function buildEventLocation(event: WeddingEvent): string {
@@ -34,7 +34,7 @@ function buildEventDetails(event: WeddingEvent): string {
   const location = buildEventLocation(event);
   return [
     event.description,
-    `Thời gian: ${event.timeDisplay} — ${event.dateSolar} (Âm lịch: ${event.dateLunar})`,
+    `Thời gian: ${event.timeDisplay} - ${event.dateSolar} (Âm lịch: ${event.dateLunar})`,
     `Địa điểm: ${location}`,
     `Bản đồ chỉ đường: ${event.mapsUrl}`,
   ]

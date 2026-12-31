@@ -23,7 +23,7 @@ const storyGallery = storyGalleryRaw as StoryGalleryData;
 type FilterId = 'all' | string;
 
 /**
- * Mục Câu chuyện tình yêu (Hành Trình 2023 – 2026):
+ * Mục Câu chuyện tình yêu:
  * 1. Khung Phim Kỷ Niệm 16:9 (StoryVideoCard) có đồng bộ tạm dừng / khôi phục BGM thông minh
  * 2. Dải nút lọc 4 Chương (Framer Motion layoutId highlight trượt mượt) + lưới Chồng ảnh Polaroid (ChapterDeckCard)
  * 3. Story Lightbox toàn màn hình kiểu Instagram Story (StoryLightbox)
@@ -72,6 +72,7 @@ export function LoveStorySection({
   return (
     <SectionStage
       id="story"
+      disableReveal
       className="border-t border-mocha-border/60 bg-gradient-to-b from-paper/55 via-ivory to-paper/45"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -81,7 +82,7 @@ export function LoveStorySection({
           subtitle={loveStory.subtitle}
         />
 
-        {/* 1. Khung Phim Kỷ Niệm (16:9) — Tự phát khi lướt đến & đồng bộ âm thanh 2 chiều với BGM */}
+        {/* 1. Khung Phim Kỷ Niệm (16:9) - Tự phát khi lướt đến & đồng bộ âm thanh 2 chiều với BGM */}
         <div className="mt-8 sm:mt-10">
           <StoryVideoCard
             config={loveStory.video}
@@ -153,36 +154,39 @@ export function LoveStorySection({
                 </>
               ) : (
                 <p className="text-xs font-light text-mocha sm:text-sm">
-                  Những chuyến đi &amp; cột mốc • khoảnh khắc — chạm vào để xem trọn bộ.
+                  Những chuyến đi &amp; cột mốc • khoảnh khắc - chạm vào để xem trọn bộ.
                 </p>
               )}
             </motion.div>
           </AnimatePresence>
 
           {/* Lưới Chồng ảnh Polaroid theo Cột mốc (1 cột Mobile, 2 cột Tablet, 3 cột Desktop) */}
-          <motion.div
-            layout
+          <div
+            key={activeFilter}
             className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
           >
-            <AnimatePresence mode="popLayout">
-              {visibleMilestones.map((milestone, idx) => (
-                <ChapterDeckCard
-                  key={milestone.id}
-                  milestone={milestone}
-                  index={idx}
-                  onSelect={setSelectedMilestone}
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+            {visibleMilestones.map((milestone, idx) => (
+              <ChapterDeckCard
+                key={milestone.id}
+                milestone={milestone}
+                index={idx}
+                onSelect={setSelectedMilestone}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* 3. Story Lightbox Toàn Màn Hình kiểu Instagram Story */}
-      <StoryLightbox
-        milestone={selectedMilestone}
-        onClose={() => setSelectedMilestone(null)}
-      />
+      {/* 3. Story Lightbox Toàn Màn Hình: CHỈ mount vào DOM khi khách bấm mở (không nạp 80 ảnh full lúc đang đóng) */}
+      <AnimatePresence>
+        {selectedMilestone && (
+          <StoryLightbox
+            key={selectedMilestone.id}
+            milestone={selectedMilestone}
+            onClose={() => setSelectedMilestone(null)}
+          />
+        )}
+      </AnimatePresence>
     </SectionStage>
   );
 }

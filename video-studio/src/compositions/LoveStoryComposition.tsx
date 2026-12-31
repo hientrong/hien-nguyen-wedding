@@ -17,6 +17,7 @@ import {
   OpeningWhisper,
   StandaloneIntroCard,
 } from '../components/StoryCards';
+import { WeddingCornerBadge } from '../components/WeddingCornerBadge';
 import { CLIP_MILESTONES } from '../data/milestones';
 import rawManifest from '../data/timelineManifest.json';
 import type { TimelineManifest } from '../types/timeline';
@@ -29,6 +30,11 @@ export const LoveStoryComposition: React.FC = () => {
 
   const hasDedicatedOutro = manifest.outroDurationFrames > 0;
   const premountFrames = Math.round(fps * 0.5);
+  const clipsStartFrame = manifest.introDurationFrames;
+  const clipsTotalFrames = Math.max(
+    1,
+    durationInFrames - manifest.introDurationFrames - manifest.outroDurationFrames
+  );
 
   // Fade-in mở màn 0.8s & fade-out hạ màn 1.2s toàn cục
   const globalFadeIn = interpolate(frame, [0, Math.round(fps * 0.8)], [1, 0], {
@@ -52,27 +58,29 @@ export const LoveStoryComposition: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#100D0B' }}>
-      {/* Bản nhạc nền duy nhất xuyên suốt (đã cắt từ 00:00:14 + afade 3s/4s bằng prepare-audio.mjs)
-          kèm đường cong interpolate volume dự phòng ở 2 đầu để đảm bảo mượt tuyệt đối không bị click */}
-      <Audio
-        src={bgmCutSrc}
-        volume={(f) => {
-          const safetyIn = interpolate(f, [0, Math.round(fps * 0.5)], [0, 1], {
-            extrapolateLeft: 'clamp',
-            extrapolateRight: 'clamp',
-          });
-          const safetyOut = interpolate(
-            f,
-            [Math.max(0, durationInFrames - Math.round(fps * 1.0)), durationInFrames],
-            [1, 0],
-            {
+      {/* Bản nhạc nền duy nhất kéo dài xuyên suốt 100% durationInFrames của Composition
+          (đã cắt khớp tổng thời lượng + afade 3s đầu & 4s cuối bằng prepare-audio.mjs) */}
+      <Sequence from={0} durationInFrames={durationInFrames} name="StoryBGM">
+        <Audio
+          src={bgmCutSrc}
+          volume={(f) => {
+            const antiClickIn = interpolate(f, [0, Math.round(fps * 0.2)], [0, 1], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
-            }
-          );
-          return Math.min(safetyIn, safetyOut);
-        }}
-      />
+            });
+            const antiClickOut = interpolate(
+              f,
+              [Math.max(0, durationInFrames - Math.round(fps * 0.25)), durationInFrames],
+              [1, 0],
+              {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              }
+            );
+            return Math.min(antiClickIn, antiClickOut);
+          }}
+        />
+      </Sequence>
 
       {/* IntroCard tùy chọn nếu INTRO_SEC > 0 */}
       {manifest.introDurationFrames > 0 && (
@@ -138,6 +146,15 @@ export const LoveStoryComposition: React.FC = () => {
         );
       })}
 
+      {/* Huy hiệu H & N cố định góc dưới bên phải xuyên suốt toàn bộ 19 clip để che kín logo Gemini */}
+      <Sequence
+        from={clipsStartFrame}
+        durationInFrames={clipsTotalFrames}
+        name="WeddingCornerBadge"
+      >
+        <WeddingCornerBadge />
+      </Sequence>
+
       {/* OutroCard tùy chọn nếu OUTRO_SEC > 0 */}
       {hasDedicatedOutro && (
         <Sequence
@@ -156,16 +173,18 @@ export const LoveStoryComposition: React.FC = () => {
       <AbsoluteFill
         style={{
           pointerEvents: 'none',
+          zIndex: 40,
           background:
             'radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 64%, rgba(12, 9, 7, 0.34) 100%)',
         }}
       />
 
-      {/* Màn fade-in đầu phim & fade-out cuối phim */}
+      {/* Màn fade-in đầu phim & fade-out cuối phim (nằm trên cùng kể cả badge góc phải) */}
       {curtainOpacity > 0.001 && (
         <AbsoluteFill
           style={{
             pointerEvents: 'none',
+            zIndex: 100,
             backgroundColor: '#100D0B',
             opacity: curtainOpacity,
           }}

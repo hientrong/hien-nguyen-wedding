@@ -79,14 +79,14 @@ export function WeddingGiftSection({
       <div
         key={account.id}
         className={`relative flex flex-col items-center rounded-2xl border p-5 text-center transition-all ${isHighlighted
-            ? 'border-champagne bg-gradient-to-b from-[#FFFDF9] to-[#F6EFE0] shadow-gold ring-2 ring-champagne/25'
-            : 'border-mocha-border bg-ivory shadow-sm'
+          ? 'border-champagne bg-gradient-to-b from-[#FFFDF9] to-[#F6EFE0] shadow-gold ring-2 ring-champagne/25'
+          : 'border-mocha-border bg-ivory shadow-sm'
           }`}
       >
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${isHighlighted
-              ? 'bg-champagne text-ivory'
-              : 'border border-champagne/45 bg-white text-champagne-dark'
+            ? 'bg-champagne text-ivory'
+            : 'border border-champagne/45 bg-white text-champagne-dark'
             }`}
         >
           {isHighlighted}
@@ -105,7 +105,7 @@ export function WeddingGiftSection({
           <div className="aspect-square w-full overflow-hidden rounded-lg bg-paper">
             <WeddingImage
               src={account.qrImage}
-              alt={`Mã QR ${account.sideLabel} — ${account.accountHolder}`}
+              alt={`Mã QR ${account.sideLabel} - ${account.accountHolder}`}
               hint={account.qrHint}
               className="h-full w-full object-contain"
             />
@@ -130,8 +130,8 @@ export function WeddingGiftSection({
           type="button"
           onClick={() => handleCopyAccount(account)}
           className={`mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-medium uppercase tracking-[0.12em] transition-all active:scale-[0.98] ${isCopied
-              ? 'bg-champagne text-ivory'
-              : 'bg-charcoal text-ivory hover:bg-charcoal-soft'
+            ? 'bg-champagne text-ivory'
+            : 'bg-charcoal text-ivory hover:bg-charcoal-soft'
             }`}
         >
           {isCopied ? (
@@ -243,8 +243,8 @@ export function WeddingGiftSection({
                       type="button"
                       onClick={() => setMobileTabId(account.id)}
                       className={`rounded-lg py-2 text-xs font-medium transition-all ${active
-                          ? 'bg-white text-charcoal shadow-sm'
-                          : 'text-mocha hover:text-charcoal'
+                        ? 'bg-white text-charcoal shadow-sm'
+                        : 'text-mocha hover:text-charcoal'
                         }`}
                     >
                       {account.sideLabel}

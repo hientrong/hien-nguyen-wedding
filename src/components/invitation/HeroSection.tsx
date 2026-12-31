@@ -4,10 +4,12 @@ import { CalendarHeart, ChevronDown, MapPin } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { smoothScrollToSection } from '../../hooks/useSmoothScroll';
 import { resolveAssetUrl } from '../../services/imagePreloadService';
+import type { EventType } from '../../types/wedding';
 import { WeddingImage } from '../ui/WeddingImage';
 
 interface HeroSectionProps {
   guestName: string;
+  eventType: EventType;
 }
 
 interface CountdownState {
@@ -39,9 +41,10 @@ function padTwo(value: number): string {
   return String(value).padStart(2, '0');
 }
 
-export function HeroSection({ guestName }: HeroSectionProps) {
+export function HeroSection({ guestName, eventType }: HeroSectionProps) {
+  const heroMeta = weddingConfig.heroByEventType[eventType];
   const [countdown, setCountdown] = useState<CountdownState>(() =>
-    computeCountdown(weddingConfig.hero.weddingDateIso)
+    computeCountdown(heroMeta.weddingDateIso)
   );
   const [isCoverLoaded, setIsCoverLoaded] = useState(false);
   const [hasCoverError, setHasCoverError] = useState(false);
@@ -51,12 +54,13 @@ export function HeroSection({ guestName }: HeroSectionProps) {
   const isGifCover = /\.gif(?:$|\?)/i.test(weddingConfig.hero.coverImage);
 
   useEffect(() => {
+    setCountdown(computeCountdown(heroMeta.weddingDateIso));
     const intervalId = window.setInterval(() => {
-      setCountdown(computeCountdown(weddingConfig.hero.weddingDateIso));
+      setCountdown(computeCountdown(heroMeta.weddingDateIso));
     }, 1000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [heroMeta.weddingDateIso]);
 
   const countdownUnits = [
     { label: 'Ngày', value: String(countdown.days).padStart(2, '0') },
@@ -201,7 +205,7 @@ export function HeroSection({ guestName }: HeroSectionProps) {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="text-[11px] font-medium uppercase tracking-[0.35em] text-champagne-light sm:text-xs"
         >
-          {weddingConfig.hero.eyebrow}
+          {heroMeta.eyebrow}
         </motion.p>
 
         <motion.h1
@@ -239,10 +243,10 @@ export function HeroSection({ guestName }: HeroSectionProps) {
         >
           <div className="flex items-center gap-2 font-serif text-lg tracking-[0.14em] text-ivory sm:text-xl">
             <CalendarHeart className="h-4 w-4 text-champagne-light" />
-            <span>{weddingConfig.hero.dateDisplaySolar}</span>
+            <span>{heroMeta.dateDisplaySolar}</span>
           </div>
           <p className="text-xs font-light tracking-wider text-champagne-light/90 sm:text-sm">
-            ({weddingConfig.hero.dateDisplayLunar})
+            ({heroMeta.dateDisplayLunar})
           </p>
           <div className="mt-0.5 flex items-center gap-1.5 text-xs font-light text-ivory/75">
             <MapPin className="h-3.5 w-3.5 text-champagne-light/85" />
@@ -259,7 +263,7 @@ export function HeroSection({ guestName }: HeroSectionProps) {
         >
           {countdown.isPast ? (
             <div className="rounded-2xl border border-champagne-light/40 bg-charcoal/50 px-6 py-4 font-serif text-base text-champagne-light backdrop-blur-md">
-              Hôm nay là ngày chung đôi hạnh phúc!
+              {heroMeta.pastNotice}
             </div>
           ) : (
             <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5">

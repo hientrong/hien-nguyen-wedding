@@ -11,14 +11,19 @@ export type AttendanceStatus = 'attending' | 'declined';
 
 export type GuestSide = 'NhaTrai' | 'NhaGai' | '';
 
+export type EventType = 'DinhHon' | 'ThanhHon';
+
 export interface VerifiedGuest {
   code: string;
   name: string;
   side: GuestSide;
+  eventType: EventType;
   status: AttendanceStatus | '';
   guests: number;
   wish: string;
 }
+
+export type GuestInfo = VerifiedGuest;
 
 export interface WishItem {
   name: string;
@@ -76,7 +81,6 @@ export interface StoryMilestone {
   chapterId: string;
   title: string;
   subtitle: string;
-  year: string;
   location: string;
   photoCount: number;
   coverThumbs: string[];
@@ -85,7 +89,6 @@ export interface StoryMilestone {
 
 export interface StoryChapter {
   id: string;
-  year: string;
   tabLabel: string;
   title: string;
   subtitle: string;
@@ -102,6 +105,7 @@ export interface StoryGalleryData {
 
 export interface WeddingEvent {
   id: string;
+  eventType: EventType;
   tag: string;
   title: string;
   timeDisplay: string;

@@ -55,6 +55,13 @@ export function IntroExperience({
   const isRipple = accessStatus === 'VALID' && stage === 'RIPPLE';
   const isGreeting = accessStatus === 'VALID' && guest !== null && stage === 'GREETING';
 
+  const fallbackEventType =
+    Date.now() < new Date('2027-01-16T00:00:00+07:00').getTime()
+      ? 'DinhHon'
+      : 'ThanhHon';
+  const eventHero =
+    weddingConfig.heroByEventType[guest?.eventType ?? fallbackEventType];
+
   const sideBadgeLabel =
     guest?.side === 'NhaTrai'
       ? 'Khách mời Nhà Trai'
@@ -76,7 +83,7 @@ export function IntroExperience({
       <DotMatrixRippleCanvas active={isRipple} durationMs={1200} />
 
       <AnimatePresence mode="wait">
-        {/* ACCESS STATE A: VERIFYING GUEST CODE (?c=...) — MINIMAL MONOGRAM LOADER */}
+        {/* ACCESS STATE A: VERIFYING GUEST CODE (?c=...) - MINIMAL MONOGRAM LOADER */}
         {accessStatus === 'LOADING' && (
           <motion.div
             key="gate-loading"
@@ -106,7 +113,7 @@ export function IntroExperience({
           </motion.div>
         )}
 
-        {/* ACCESS STATE B: INVALID / MISSING CODE — DIGNIFIED ACCESS DENIED CARD */}
+        {/* ACCESS STATE B: INVALID / MISSING CODE - DIGNIFIED ACCESS DENIED CARD */}
         {accessStatus === 'INVALID' && (
           <motion.div
             key="gate-invalid"
@@ -161,13 +168,13 @@ export function IntroExperience({
                 {weddingConfig.couple.bride.shortName}
               </p>
               <p className="mt-1 text-[11px] tracking-[0.2em] text-mocha/80">
-                {weddingConfig.hero.dateDisplaySolar}
+                {eventHero.dateDisplaySolar}
               </p>
             </div>
           </motion.div>
         )}
 
-        {/* ACCESS STATE C — STAGES 1, 2, 3: READ-ONLY CARD -> VERIFYING -> RIPPLE */}
+        {/* ACCESS STATE C - STAGES 1, 2, 3: READ-ONLY CARD -> VERIFYING -> RIPPLE */}
         {isCardStage && guest && (
           <motion.div
             key="intro-card-wrapper"
@@ -232,7 +239,7 @@ export function IntroExperience({
                 )}
               </AnimatePresence>
 
-              {/* Card Content — Read-only Verified Guest Name + Open Button */}
+              {/* Card Content - Read-only Verified Guest Name + Open Button */}
               <AnimatePresence mode="popLayout" initial={false}>
                 {!isRipple && (
                   <motion.div
@@ -256,7 +263,7 @@ export function IntroExperience({
                       </div>
 
                       <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.3em] text-champagne-dark">
-                        {weddingConfig.intro.eyebrow}
+                        {eventHero.introEyebrow}
                       </p>
 
                       <h1 className="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-2 font-script text-[clamp(1.6rem,6.2vw,2.15rem)] leading-[1.35] text-charcoal">
@@ -272,7 +279,7 @@ export function IntroExperience({
                       </h1>
 
                       <p className="mt-2 text-xs tracking-[0.2em] text-mocha">
-                        {weddingConfig.hero.dateDisplaySolar}
+                        {eventHero.dateDisplaySolar}
                       </p>
                     </div>
 
@@ -363,7 +370,7 @@ export function IntroExperience({
                     </div>
 
                     <p className="mt-4 text-center text-[11px] font-light text-mocha/80">
-                      Chạm nút để mở thiệp cùng giai điệu ngày cưới
+                      {eventHero.introHint}
                     </p>
                   </motion.div>
                 )}

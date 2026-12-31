@@ -90,6 +90,12 @@
       radial-gradient(circle at 82% 82%, rgba(197, 160, 89, 0.065) 0%, transparent 45%),
       radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65) 0%, transparent 70%);
   }
+
+  /* Tối ưu cuộn 60fps trên mobile: bỏ qua layout/paint cho các card nằm ngoài khung nhìn */
+  .story-card-cv {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
 }
 
 /* Refined thin scrollbar */

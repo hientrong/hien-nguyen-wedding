@@ -155,12 +155,12 @@ export const MilestoneLowerThird: React.FC<MilestoneLowerThirdProps> = ({
               gap: Math.round(4 * scale),
             }}
           >
-            {/* Dòng mốc thời gian / địa điểm */}
+            {/* Dòng địa điểm / mốc (chỉ hiển thị icon ghim vị trí + tên địa điểm, không hiện năm) */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: Math.round(8 * scale),
+                gap: Math.round(7 * scale),
                 fontFamily: FONT_FAMILIES.sans,
                 fontSize: Math.round(13.5 * scale),
                 fontWeight: 600,
@@ -171,17 +171,27 @@ export const MilestoneLowerThird: React.FC<MilestoneLowerThirdProps> = ({
                 textShadow: '0 1px 6px rgba(0, 0, 0, 0.45)',
               }}
             >
-              <span
+              <svg
+                width={Math.round(14 * scale)}
+                height={Math.round(14 * scale)}
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
                 style={{
-                  width: Math.round(6 * scale),
-                  height: Math.round(6 * scale),
-                  borderRadius: 999,
-                  backgroundColor: '#E5C381',
-                  boxShadow: '0 0 8px rgba(229, 195, 129, 0.7)',
                   flexShrink: 0,
+                  filter: 'drop-shadow(0 0 6px rgba(229, 195, 129, 0.55))',
                 }}
-              />
-              <span>{milestone.eyebrow}</span>
+              >
+                <path
+                  d="M12 21C12 21 18.5 14.9 18.5 9.8C18.5 6.1 15.6 3.2 12 3.2C8.4 3.2 5.5 6.1 5.5 9.8C5.5 14.9 12 21 12 21Z"
+                  stroke="#EDD19B"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="12" cy="9.8" r="2.2" fill="#E5C381" />
+              </svg>
+              <span>{milestone.location}</span>
             </div>
 
             {/* Tiêu đề chính tiếng Việt (Playfair Display) */}

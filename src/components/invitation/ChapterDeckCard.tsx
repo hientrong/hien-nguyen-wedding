@@ -19,7 +19,8 @@ export function ChapterDeckCard({
   index,
   onSelect,
 }: ChapterDeckCardProps) {
-  const thumbs = milestone.coverThumbs;
+  // Chỉ render tối đa 3 ảnh thumb (.webp) nhẹ cho mỗi thẻ Polaroid
+  const thumbs = milestone.coverThumbs.slice(0, 3);
   const centerThumb = thumbs[0] ?? milestone.photos[0]?.thumb ?? '';
   const leftThumb = thumbs[1] ?? '';
   const rightThumb = thumbs[2] ?? '';
@@ -27,27 +28,24 @@ export function ChapterDeckCard({
   return (
     <motion.button
       type="button"
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{
-        duration: 0.48,
-        delay: Math.min(index * 0.04, 0.24),
+        duration: 0.45,
+        delay: Math.min((index % 3) * 0.05, 0.15),
         ease: [0.22, 1, 0.36, 1],
       }}
       onClick={() => onSelect(milestone)}
-      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-mocha-border bg-white/90 p-5 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-champagne/75 hover:shadow-luxury focus:outline-none focus:ring-2 focus:ring-champagne active:scale-[0.99]"
+      className={`group relative flex w-full flex-col overflow-hidden rounded-2xl border border-mocha-border bg-white/90 p-5 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-champagne/75 hover:shadow-luxury focus:outline-none focus:ring-2 focus:ring-champagne active:scale-[0.99] ${
+        index >= 2 ? 'story-card-cv' : ''
+      }`}
     >
-      {/* Top Year + Photo Count Badge */}
+      {/* Top Location + Photo Count Badge */}
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-champagne-dark">
-          <span>{milestone.year}</span>
-          <span className="text-mocha/45">•</span>
-          <span className="inline-flex items-center gap-1 text-mocha">
-            <MapPin className="h-3 w-3 text-champagne-dark/80" />
-            {milestone.location}
-          </span>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-mocha">
+          <MapPin className="h-3 w-3 text-champagne-dark/80" />
+          <span>{milestone.location}</span>
         </span>
 
         <span className="inline-flex items-center gap-1 rounded-full border border-champagne/40 bg-ivory px-2.5 py-0.5 text-[11px] font-medium text-champagne-dark">

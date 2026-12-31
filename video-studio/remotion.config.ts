@@ -1,7 +1,7 @@
 import { Config } from '@remotion/cli/config';
 
 /**
- * Remotion Configuration — Trọng Hiền & Thảo Nguyên Love Story
+ * Remotion Configuration - Trọng Hiền & Thảo Nguyên Love Story
  *
  * - publicDir trỏ về `../public` để truy cập trực tiếp 19 clip gốc trong `public/video/story/`
  * - KHÔNG ép bitrate / KHÔNG giới hạn dung lượng < 20MB (giữ chất lượng cao `--crf=20`)

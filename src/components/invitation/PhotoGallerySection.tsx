@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { emitModalLock } from '../../hooks/useSmoothScroll';
-import type { GalleryPhoto } from '../../types/wedding';
+import type { EventType, GalleryPhoto } from '../../types/wedding';
 import { SectionStage } from '../ui/SectionStage';
 import { WeddingImage } from '../ui/WeddingImage';
 
@@ -144,7 +144,7 @@ function getDesktopHalfBentoClasses(
 /**
  * Bố cục Tailwind Bento free-style (grid-cols-2 grid-rows-10) cho 4 ảnh trên Mobile:
  * Tự động chia tỷ lệ 60/40 (row-span-6 + row-span-4) khi ghép ảnh dọc với ảnh ngang/vuông,
- * hoặc 50/50 (row-span-5 + row-span-5) nếu cùng kiểu — đảm bảo không bao giờ chồng lấn.
+ * hoặc 50/50 (row-span-5 + row-span-5) nếu cùng kiểu - đảm bảo không bao giờ chồng lấn.
  */
 function getMobileBentoClasses(items: SpreadItem[]): string[] {
   const isTall = (ratio?: GalleryPhoto['aspectRatio']) =>
@@ -182,6 +182,7 @@ interface BookPageHalfProps {
   items: SpreadItem[];
   pageNumber: number;
   side: 'left' | 'right';
+  dateDisplaySolar: string;
   interactive?: boolean;
   onSelectPhoto?: (globalIndex: number) => void;
   onCornerFlip?: () => void;
@@ -196,6 +197,7 @@ function BookPageHalf({
   items,
   pageNumber,
   side,
+  dateDisplaySolar,
   interactive = true,
   onSelectPhoto,
   onCornerFlip,
@@ -206,20 +208,18 @@ function BookPageHalf({
 
   return (
     <div
-      className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FAF7F1] to-[#F3EDE2] p-3.5 sm:p-4 lg:p-5 ${
-        isLeft
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FAF7F1] to-[#F3EDE2] p-3.5 sm:p-4 lg:p-5 ${isLeft
           ? 'rounded-l-xl border-y border-l border-mocha-border/90 pr-4 lg:pr-6'
           : 'rounded-r-xl border-y border-r border-mocha-border/90 pl-4 lg:pl-6'
-      }`}
+        }`}
     >
       {/* Realistic deep spine gutter curvature shadow */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 z-10 w-14 ${
-          isLeft
+        className={`pointer-events-none absolute inset-y-0 z-10 w-14 ${isLeft
             ? 'right-0 bg-gradient-to-l from-charcoal/[0.15] via-charcoal/[0.045] to-transparent'
             : 'left-0 bg-gradient-to-r from-charcoal/[0.15] via-charcoal/[0.045] to-transparent'
-        }`}
+          }`}
       />
 
       {/* Subtle warm inner stationery rule */}
@@ -236,7 +236,7 @@ function BookPageHalf({
         </span>
       </div>
 
-      {/* Free-Style Tailwind Bento Grid (12 cols × 12 rows) — No per-photo descriptions */}
+      {/* Free-Style Tailwind Bento Grid (12 cols × 12 rows) - No per-photo descriptions */}
       <div className="relative z-10 my-2.5 grid min-h-0 flex-1 grid-cols-12 grid-rows-12 gap-3 lg:my-3 lg:gap-4">
         {items.map(({ photo, globalIndex }, idx) => (
           <button
@@ -245,13 +245,11 @@ function BookPageHalf({
             disabled={!interactive}
             onClick={() => interactive && onSelectPhoto?.(globalIndex)}
             aria-label={`Phóng to ${photo.alt}`}
-            className={`group relative overflow-hidden rounded-xl border border-mocha-border/85 bg-white p-1.5 shadow-card transition-all duration-300 ${
-              cellClasses[idx] ?? 'col-span-6 row-span-8'
-            } ${
-              interactive
+            className={`group relative overflow-hidden rounded-xl border border-mocha-border/85 bg-white p-1.5 shadow-card transition-all duration-300 ${cellClasses[idx] ?? 'col-span-6 row-span-8'
+              } ${interactive
                 ? 'cursor-pointer hover:-translate-y-0.5 hover:border-champagne/80 hover:shadow-luxury focus:outline-none focus:ring-2 focus:ring-champagne'
                 : 'pointer-events-none'
-            }`}
+              }`}
           >
             <div className="relative h-full w-full overflow-hidden rounded-lg bg-paper">
               <WeddingImage
@@ -287,7 +285,7 @@ function BookPageHalf({
 
       {/* Compact Footer & Tactile Flip Trigger */}
       <div className="relative z-10 flex items-center justify-between px-1 text-[11px] tracking-[0.18em] text-mocha/85">
-        <span>{weddingConfig.hero.dateDisplaySolar}</span>
+        <span>{dateDisplaySolar}</span>
         {interactive && canCornerFlip && onCornerFlip && (
           <button
             type="button"
@@ -316,11 +314,10 @@ function BookPageHalf({
           type="button"
           onClick={onCornerFlip}
           aria-label={isLeft ? 'Góc lật về trang trước' : 'Góc lật sang trang sau'}
-          className={`group/curl absolute bottom-0 z-20 h-11 w-11 transition-all duration-300 hover:h-14 hover:w-14 ${
-            isLeft
+          className={`group/curl absolute bottom-0 z-20 h-11 w-11 transition-all duration-300 hover:h-14 hover:w-14 ${isLeft
               ? 'left-0 rounded-tr-2xl bg-gradient-to-tr from-[#DDD2C0] via-[#EFE7DA] to-transparent shadow-[3px_-3px_10px_rgba(44,38,35,0.12)]'
               : 'right-0 rounded-tl-2xl bg-gradient-to-tl from-[#DDD2C0] via-[#EFE7DA] to-transparent shadow-[-3px_-3px_10px_rgba(44,38,35,0.12)]'
-          }`}
+            }`}
         />
       )}
     </div>
@@ -330,6 +327,7 @@ function BookPageHalf({
 interface TurningLeafOverlayProps {
   flipState: FlipState;
   spreads: SpreadItem[][];
+  dateDisplaySolar: string;
   onComplete: () => void;
 }
 
@@ -341,6 +339,7 @@ interface TurningLeafOverlayProps {
 function TurningLeafOverlay({
   flipState,
   spreads,
+  dateDisplaySolar,
   onComplete,
 }: TurningLeafOverlayProps) {
   const isNext = flipState.direction === 'next';
@@ -373,22 +372,20 @@ function TurningLeafOverlay({
       <motion.div
         aria-hidden="true"
         style={{ opacity: revealedUnderShadow }}
-        className={`pointer-events-none absolute top-0 bottom-0 z-20 w-1/2 ${
-          isNext
+        className={`pointer-events-none absolute top-0 bottom-0 z-20 w-1/2 ${isNext
             ? 'right-0 rounded-r-xl bg-gradient-to-r from-charcoal/55 via-charcoal/20 to-transparent'
             : 'left-0 rounded-l-xl bg-gradient-to-l from-charcoal/55 via-charcoal/20 to-transparent'
-        }`}
+          }`}
       />
 
       {/* Cast shadow softly approaching the receiving side before landing */}
       <motion.div
         aria-hidden="true"
         style={{ opacity: landingUnderShadow }}
-        className={`pointer-events-none absolute top-0 bottom-0 z-20 w-1/2 ${
-          isNext
+        className={`pointer-events-none absolute top-0 bottom-0 z-20 w-1/2 ${isNext
             ? 'left-0 rounded-l-xl bg-gradient-to-l from-charcoal/50 via-charcoal/20 to-transparent'
             : 'right-0 rounded-r-xl bg-gradient-to-r from-charcoal/50 via-charcoal/20 to-transparent'
-        }`}
+          }`}
       />
 
       {/* 3D Dual-Faced Turning Sheet */}
@@ -399,9 +396,8 @@ function TurningLeafOverlay({
           transformOrigin: isNext ? 'left center' : 'right center',
           willChange: 'transform',
         }}
-        className={`book-preserve-3d pointer-events-none absolute top-0 bottom-0 z-40 w-1/2 ${
-          isNext ? 'left-1/2' : 'left-0'
-        }`}
+        className={`book-preserve-3d pointer-events-none absolute top-0 bottom-0 z-40 w-1/2 ${isNext ? 'left-1/2' : 'left-0'
+          }`}
       >
         {/* Front Face (0deg -> 90deg) */}
         <div className="book-backface-hidden absolute inset-0 overflow-hidden rounded-xl shadow-[0_18px_42px_rgba(44,38,35,0.26)]">
@@ -410,6 +406,7 @@ function TurningLeafOverlay({
               items={(spreads[flipState.fromSpread] ?? []).slice(2, 4)}
               pageNumber={flipState.fromSpread * 2 + 2}
               side="right"
+              dateDisplaySolar={dateDisplaySolar}
               interactive={false}
             />
           ) : (
@@ -417,6 +414,7 @@ function TurningLeafOverlay({
               items={(spreads[flipState.fromSpread] ?? []).slice(0, 2)}
               pageNumber={flipState.fromSpread * 2 + 1}
               side="left"
+              dateDisplaySolar={dateDisplaySolar}
               interactive={false}
             />
           )}
@@ -424,11 +422,10 @@ function TurningLeafOverlay({
           <motion.div
             aria-hidden="true"
             style={{ opacity: frontGlossOpacity }}
-            className={`pointer-events-none absolute inset-0 ${
-              isNext
+            className={`pointer-events-none absolute inset-0 ${isNext
                 ? 'bg-gradient-to-l from-white/70 via-white/15 to-transparent'
                 : 'bg-gradient-to-r from-white/70 via-white/15 to-transparent'
-            }`}
+              }`}
           />
           <motion.div
             aria-hidden="true"
@@ -447,6 +444,7 @@ function TurningLeafOverlay({
               items={(spreads[flipState.toSpread] ?? []).slice(0, 2)}
               pageNumber={flipState.toSpread * 2 + 1}
               side="left"
+              dateDisplaySolar={dateDisplaySolar}
               interactive={false}
             />
           ) : (
@@ -454,6 +452,7 @@ function TurningLeafOverlay({
               items={(spreads[flipState.toSpread] ?? []).slice(2, 4)}
               pageNumber={flipState.toSpread * 2 + 2}
               side="right"
+              dateDisplaySolar={dateDisplaySolar}
               interactive={false}
             />
           )}
@@ -461,11 +460,10 @@ function TurningLeafOverlay({
           <motion.div
             aria-hidden="true"
             style={{ opacity: backGlossOpacity }}
-            className={`pointer-events-none absolute inset-0 ${
-              isNext
+            className={`pointer-events-none absolute inset-0 ${isNext
                 ? 'bg-gradient-to-r from-white/65 via-white/15 to-transparent'
                 : 'bg-gradient-to-l from-white/65 via-white/15 to-transparent'
-            }`}
+              }`}
           />
           <motion.div
             aria-hidden="true"
@@ -478,8 +476,13 @@ function TurningLeafOverlay({
   );
 }
 
-export function PhotoGallerySection() {
+interface PhotoGallerySectionProps {
+  eventType: EventType;
+}
+
+export function PhotoGallerySection({ eventType }: PhotoGallerySectionProps) {
   const { gallery } = weddingConfig;
+  const dateDisplaySolar = weddingConfig.heroByEventType[eventType].dateDisplaySolar;
   const photos: readonly GalleryPhoto[] = gallery.photos;
 
   const spreads = useMemo<SpreadItem[][]>(() => {
@@ -691,6 +694,7 @@ export function PhotoGallerySection() {
                   items={leftItems}
                   pageNumber={staticLeftSpread * 2 + 1}
                   side="left"
+                  dateDisplaySolar={dateDisplaySolar}
                   interactive={flipState === null}
                   onSelectPhoto={handleSelectPhoto}
                   canCornerFlip={canGoPrev}
@@ -700,6 +704,7 @@ export function PhotoGallerySection() {
                   items={rightItems}
                   pageNumber={staticRightSpread * 2 + 2}
                   side="right"
+                  dateDisplaySolar={dateDisplaySolar}
                   interactive={flipState === null}
                   onSelectPhoto={handleSelectPhoto}
                   canCornerFlip={canGoNext}
@@ -721,6 +726,7 @@ export function PhotoGallerySection() {
                 <TurningLeafOverlay
                   flipState={flipState}
                   spreads={spreads}
+                  dateDisplaySolar={dateDisplaySolar}
                   onComplete={completeDesktopFlip}
                 />
               )}
@@ -774,7 +780,7 @@ export function PhotoGallerySection() {
                   </span>
                 </div>
 
-                {/* Free-Style Tailwind Bento Grid (row-span-6 & row-span-4) — No captions */}
+                {/* Free-Style Tailwind Bento Grid (row-span-6 & row-span-4) - No captions */}
                 <div className="relative z-10 grid min-h-0 flex-1 grid-cols-2 grid-rows-10 gap-2.5">
                   {mobileItems.map(({ photo, globalIndex }, idx) => (
                     <button
@@ -782,9 +788,8 @@ export function PhotoGallerySection() {
                       type="button"
                       onClick={() => handleSelectPhoto(globalIndex)}
                       aria-label={`Phóng to ${photo.alt}`}
-                      className={`group relative overflow-hidden rounded-xl border border-mocha-border/80 bg-white p-1 shadow-sm active:scale-[0.98] ${
-                        mobileBentoClasses[idx] ?? 'row-span-5'
-                      }`}
+                      className={`group relative overflow-hidden rounded-xl border border-mocha-border/80 bg-white p-1 shadow-sm active:scale-[0.98] ${mobileBentoClasses[idx] ?? 'row-span-5'
+                        }`}
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-lg bg-paper">
                         <WeddingImage
@@ -834,11 +839,10 @@ export function PhotoGallerySection() {
                   aria-selected={active}
                   aria-label={`Trang sách ${idx + 1}`}
                   onClick={() => jumpToSpread(idx)}
-                  className={`flex h-8 min-w-[32px] items-center justify-center rounded-full px-2.5 font-serif text-xs transition-all ${
-                    active
+                  className={`flex h-8 min-w-[32px] items-center justify-center rounded-full px-2.5 font-serif text-xs transition-all ${active
                       ? 'bg-charcoal text-champagne-light shadow-sm'
                       : 'border border-mocha-border bg-ivory text-mocha hover:border-champagne hover:text-charcoal'
-                  }`}
+                    }`}
                 >
                   {idx + 1}
                 </button>
@@ -858,7 +862,7 @@ export function PhotoGallerySection() {
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Modal (Clean Dark Backdrop — No Caption Clutter) */}
+      {/* Fullscreen Lightbox Modal (Clean Dark Backdrop - No Caption Clutter) */}
       <AnimatePresence>
         {activePhoto && activeLightboxIndex !== null && (
           <motion.div

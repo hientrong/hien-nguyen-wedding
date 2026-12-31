@@ -26,7 +26,7 @@ Dự án web **Thiệp Cưới Online** tối ưu hiệu năng **60fps** cho mà
 2. Xóa toàn bộ nội dung mặc định trong `Code.gs`, sau đó copy toàn bộ nội dung file [`scripts/Code.gs`](scripts/Code.gs) dán vào và bấm **Save (Ctrl + S)**.
 
 ### Bước 3: Thêm `API_SECRET` & `BASE_URL` trong Script Properties và cài giao diện Sheet
-1. Trong Google Apps Script, vào **Project Settings (Cài đặt dự án — biểu tượng bánh răng bên trái)** → kéo xuống mục **Script Properties (Thuộc tính tập lệnh)** → thêm 2 thuộc tính rồi bấm **Save script properties**:
+1. Trong Google Apps Script, vào **Project Settings (Cài đặt dự án - biểu tượng bánh răng bên trái)** → kéo xuống mục **Script Properties (Thuộc tính tập lệnh)** → thêm 2 thuộc tính rồi bấm **Save script properties**:
    - `API_SECRET`: chuỗi bí mật mạnh tùy chọn (VD: `HienNguyen2027_Secret_9xK2p`).
    - `BASE_URL`: đường dẫn web thiệp cưới của bạn (VD: `https://hientrong.github.io/hien-nguyen-wedding`, không cần `/` ở cuối).
 2. Quay lại Google Sheets, tải lại trang (`F5`) sẽ thấy menu mới **"Thiệp Cưới"** trên thanh công cụ → bấm **"Thiệp Cưới" → "Cài đặt Dropdown & Checkbox"** để tạo sẵn Dropdown cho cột `C` (`NhaTrai`/`NhaGai`) và Checkbox cho cột `I` *(từ đó mỗi khi gõ hoặc dán danh sách tên vào cột `B`, mã 8 ký tự và link thiệp sẽ tự sinh)*.

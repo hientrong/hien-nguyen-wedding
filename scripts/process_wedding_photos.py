@@ -46,7 +46,7 @@ HERO_MAX_KB = 420
 OTHER_MAX_KB = 320
 
 # Tọa độ centering mặc định (x, y) cho ImageOps.fit
-CENTERING_PORTRAIT = (0.5, 0.22)          # Chân dung dọc (groom, bride — chừa khoảng trống cho khung vòm)
+CENTERING_PORTRAIT = (0.5, 0.22)          # Chân dung dọc (groom, bride - chừa khoảng trống cho khung vòm)
 CENTERING_GALLERY_VERTICAL = (0.5, 0.30)  # Ảnh đôi / ảnh đứng dọc trong gallery
 CENTERING_HORIZONTAL = (0.5, 0.45)        # Ảnh ngang (hero, story)
 
@@ -69,40 +69,40 @@ class PhotoSpec:
 # (dưới tán hoa phượng / hoa giấy), nên đã tinh chỉnh nhẹ tọa độ y để giữ trọn
 # khuôn mặt & tay nắm nhau thay vì cắt ngang đầu.
 IMAGE_MAPPING: list[PhotoSpec] = [
-    # 1. Ảnh bìa Hero (16:9) — Ảnh đôi lãng mạn nhất dưới tán hoa phượng đỏ
+    # 1. Ảnh bìa Hero (16:9) - Ảnh đôi lãng mạn nhất dưới tán hoa phượng đỏ
     PhotoSpec(
         source="MEITU_20260607_190636829.jpg",
         target="hero.jpg",
         size=(1920, 1080),
         centering=(0.5, 0.72),  # Mặc định ngang là 0.45; tinh chỉnh 0.72 vì 2 bạn đứng ở nửa dưới tán cây
         max_kb=HERO_MAX_KB,
-        note="Hero 16:9 — Cặp đôi nhìn nhau nắm tay dưới tán hoa phượng",
+        note="Hero 16:9 - Cặp đôi nhìn nhau nắm tay dưới tán hoa phượng",
     ),
 
-    # 2–3. Chân dung đơn Chú rể & Cô dâu (3:4 dọc — chừa vòm trên đầu)
+    # 2–3. Chân dung đơn Chú rể & Cô dâu (3:4 dọc - chừa vòm trên đầu)
     PhotoSpec(
         source="hQ83iDkIeP.jpg",
         target="groom.jpg",
         size=(900, 1200),
         centering=CENTERING_PORTRAIT,
-        note="Chú rể — Chân dung đơn cười rõ mặt bên vách đá biển",
+        note="Chú rể - Chân dung đơn cười rõ mặt bên vách đá biển",
     ),
     PhotoSpec(
         source="IMG_20260607_102115.jpg",
         target="bride.jpg",
         size=(900, 1200),
         centering=CENTERING_PORTRAIT,
-        note="Cô dâu — Chân dung đơn rạng rỡ dưới tán hoa phượng",
+        note="Cô dâu - Chân dung đơn rạng rỡ dưới tán hoa phượng",
     ),
 
-    # 4–7. Câu chuyện tình yêu (4:3 ngang — ưu tiên ảnh đôi)
+    # 4–7. Câu chuyện tình yêu (4:3 ngang - ưu tiên ảnh đôi)
     PhotoSpec(
         source="IMG_20260214_095453.jpg",
         target="story-1.jpg",
         size=(1200, 900),
         centering=CENTERING_HORIZONTAL,
         trim_bottom=0.075,  # Cắt sạch dải watermark Vivo ở cạnh dưới
-        note="Story 1 — Cặp đôi giữa vườn hoa hướng dương",
+        note="Story 1 - Cặp đôi giữa vườn hoa hướng dương",
     ),
     PhotoSpec(
         source="IMG_20260214_102737.jpg",
@@ -110,21 +110,21 @@ IMAGE_MAPPING: list[PhotoSpec] = [
         size=(1200, 900),
         centering=CENTERING_HORIZONTAL,
         trim_bottom=0.075,  # Cắt sạch dải watermark Vivo ở cạnh dưới
-        note="Story 2 — Cặp đôi chụp gương giữa đồi hoa cúc trắng",
+        note="Story 2 - Cặp đôi chụp gương giữa đồi hoa cúc trắng",
     ),
     PhotoSpec(
         source="MEITU_20260607_190754134.jpg",
         target="story-3.jpg",
         size=(1200, 900),
         centering=(0.5, 0.60),  # Tinh chỉnh từ 0.45 để lấy trọn mặt & bàn tay nắm nhau
-        note="Story 3 — Cặp đôi cận cảnh nắm tay dưới hoa phượng",
+        note="Story 3 - Cặp đôi cận cảnh nắm tay dưới hoa phượng",
     ),
     PhotoSpec(
         source="MEITU_20260607_190535881.jpg",
         target="story-4.jpg",
         size=(1200, 900),
         centering=(0.5, 0.74),  # Tinh chỉnh từ 0.45 để lấy trọn hai bạn đứng nắm tay
-        note="Story 4 — Cặp đôi đứng nắm tay hướng về phía trước",
+        note="Story 4 - Cặp đôi đứng nắm tay hướng về phía trước",
     ),
 
     # 8–15. Album ảnh cưới (8 ảnh còn lại, không trùng lặp)
@@ -133,56 +133,56 @@ IMAGE_MAPPING: list[PhotoSpec] = [
         target="gallery-1.jpg",
         size=(1200, 1600),
         centering=CENTERING_GALLERY_VERTICAL,
-        note="Gallery 1 (3:4) — Cặp đôi cười rạng rỡ dưới tán hoa phượng",
+        note="Gallery 1 (3:4) - Cặp đôi cười rạng rỡ dưới tán hoa phượng",
     ),
     PhotoSpec(
         source="2hIetbINy56.jpg",
         target="gallery-2.jpg",
         size=(1600, 1200),
         centering=(0.5, 0.82),
-        note="Gallery 2 (4:3) — Chú rể bên bãi biển trong xanh",
+        note="Gallery 2 (4:3) - Chú rể bên bãi biển trong xanh",
     ),
     PhotoSpec(
         source="IMG_20260607_104415.jpg",
         target="gallery-3.jpg",
         size=(1200, 1500),
         centering=CENTERING_GALLERY_VERTICAL,
-        note="Gallery 3 (4:5) — Cô dâu cầm máy ảnh dưới hoa phượng",
+        note="Gallery 3 (4:5) - Cô dâu cầm máy ảnh dưới hoa phượng",
     ),
     PhotoSpec(
         source="IMG_20260607_104345.jpg",
         target="gallery-4.jpg",
         size=(1200, 1200),
         centering=CENTERING_HORIZONTAL,
-        note="Gallery 4 (1:1) — Cận cảnh nghệ thuật Cô dâu với hoa phượng",
+        note="Gallery 4 (1:1) - Cận cảnh nghệ thuật Cô dâu với hoa phượng",
     ),
     PhotoSpec(
         source="IMG_20261128_102131_1.jpg",
         target="gallery-5.jpg",
         size=(1200, 1600),
         centering=(0.5, 0.65),
-        note="Gallery 5 (3:4) — Chú rể dưới giàn hoa giấy tím bên hồ",
+        note="Gallery 5 (3:4) - Chú rể dưới giàn hoa giấy tím bên hồ",
     ),
     PhotoSpec(
         source="D577t9bTEv.jpg",
         target="gallery-6.jpg",
         size=(1600, 1200),
         centering=(0.5, 0.65),
-        note="Gallery 6 (4:3) — Góc nghiêng Chú rể nhìn ra biển xanh",
+        note="Gallery 6 (4:3) - Góc nghiêng Chú rể nhìn ra biển xanh",
     ),
     PhotoSpec(
         source="IMG_20260607_104406.jpg",
         target="gallery-7.jpg",
         size=(1200, 1500),
         centering=CENTERING_GALLERY_VERTICAL,
-        note="Gallery 7 (4:5) — Góc nghiêng Cô dâu cài hoa phượng",
+        note="Gallery 7 (4:5) - Góc nghiêng Cô dâu cài hoa phượng",
     ),
     PhotoSpec(
         source="IMG_20261128_102126.jpg",
         target="gallery-8.jpg",
         size=(1200, 1200),
         centering=(0.5, 0.65),
-        note="Gallery 8 (1:1) — Toàn cảnh vòm hoa giấy tím bên hồ",
+        note="Gallery 8 (1:1) - Toàn cảnh vòm hoa giấy tím bên hồ",
     ),
 ]
 

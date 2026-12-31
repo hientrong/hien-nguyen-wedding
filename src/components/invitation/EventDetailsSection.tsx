@@ -2,17 +2,25 @@ import { motion } from 'framer-motion';
 import { CalendarPlus, Clock, MapPin, Navigation } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { buildGoogleCalendarUrl } from '../../services/calendarService';
-import type { WeddingEvent } from '../../types/wedding';
+import type { EventType, WeddingEvent } from '../../types/wedding';
 import { SectionHeader } from '../ui/SectionHeader';
 import { SectionStage } from '../ui/SectionStage';
 
 interface EventDetailsSectionProps {
+  eventType: EventType;
   onShowToast: (text: string, variant?: 'default' | 'success' | 'info') => void;
 }
 
-export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
+export function EventDetailsSection({
+  eventType,
+  onShowToast,
+}: EventDetailsSectionProps) {
   const { eventsSection } = weddingConfig;
-  const events: readonly WeddingEvent[] = eventsSection.events;
+  const events: readonly WeddingEvent[] = eventsSection.events.filter(
+    (event) => event.eventType === eventType
+  );
+  const isSingleEngagement = eventType === 'DinhHon' || events.length === 1;
+  const eyebrow = eventsSection.eyebrowByEventType[eventType];
 
   const handleCalendarClick = (event: WeddingEvent) => {
     onShowToast(`Đang mở Google Calendar cho ${event.title}`, 'info');
@@ -25,18 +33,24 @@ export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow={eventsSection.eyebrow}
+          eyebrow={eyebrow}
           title={eventsSection.title}
           subtitle={eventsSection.subtitle}
         />
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 lg:grid-cols-3 lg:gap-6">
+        <div
+          className={
+            isSingleEngagement
+              ? 'mx-auto mt-8 grid max-w-md grid-cols-1 gap-5 sm:mt-10'
+              : 'mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 sm:mt-10 md:grid-cols-2 lg:gap-6'
+          }
+        >
           {events.map((event, index) => (
             <motion.article
               key={event.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{
                 duration: 0.7,
                 delay: index * 0.08,
@@ -62,7 +76,6 @@ export function EventDetailsSection({ onShowToast }: EventDetailsSectionProps) {
                         : 'border border-champagne/40 bg-white text-champagne-dark'
                       }`}
                   >
-                    {event.isHighlight}
                     {event.tag}
                   </span>
                   <span className="text-xs font-medium tracking-wider text-mocha">

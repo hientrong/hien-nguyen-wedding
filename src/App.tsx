@@ -65,7 +65,12 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = weddingConfig.meta.pageTitle;
+    document.title = verifiedGuest
+      ? weddingConfig.heroByEventType[verifiedGuest.eventType].pageTitle
+      : weddingConfig.meta.pageTitle;
+  }, [verifiedGuest]);
+
+  useEffect(() => {
     void runVerification();
     return () => clearStageTimers();
   }, [runVerification, clearStageTimers]);

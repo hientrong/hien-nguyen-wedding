@@ -15,7 +15,7 @@ function PersonCard({ person, delay = 0 }: { person: PersonInfo; delay?: number 
       transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col items-center overflow-hidden rounded-2xl border border-mocha-border bg-white/85 p-5 shadow-card backdrop-blur-sm sm:p-6"
     >
-      {/* Compact Arched Portrait — fits comfortably inside 1 desktop/tablet viewport */}
+      {/* Compact Arched Portrait - fits comfortably inside 1 desktop/tablet viewport */}
       <div className="relative w-full max-w-[235px] overflow-hidden rounded-t-[6.5rem] rounded-b-xl border border-champagne/35 bg-paper sm:max-w-[245px]">
         <div className="aspect-[3/4] w-full overflow-hidden">
           <WeddingImage
