@@ -3,7 +3,7 @@ import { resolveAssetUrl } from './imagePreloadService';
 
 type AudioStateListener = (state: { isPlaying: boolean; hasError: boolean }) => void;
 
-const DEFAULT_BGM_VOLUME = 0.20;
+const DEFAULT_BGM_VOLUME = 0.10;
 
 class BackgroundAudioService {
   private audio: HTMLAudioElement | null = null;

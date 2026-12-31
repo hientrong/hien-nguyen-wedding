@@ -57,8 +57,8 @@ export function EventDetailsSection({
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-card transition-shadow hover:shadow-luxury sm:p-7 ${event.isHighlight
-                  ? 'border-champagne/75 bg-gradient-to-b from-[#FFFDF9] to-[#F7F0E2]'
-                  : 'border-mocha-border bg-ivory/95'
+                ? 'border-champagne/75 bg-gradient-to-b from-[#FFFDF9] to-[#F7F0E2]'
+                : 'border-mocha-border bg-ivory/95'
                 }`}
             >
               {/* Inner hairline frame */}
@@ -72,15 +72,15 @@ export function EventDetailsSection({
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${event.isHighlight
-                        ? 'bg-champagne text-ivory'
-                        : 'border border-champagne/40 bg-white text-champagne-dark'
+                      ? 'bg-champagne text-ivory'
+                      : 'border border-champagne/40 bg-white text-champagne-dark'
                       }`}
                   >
                     {event.tag}
                   </span>
-                  <span className="text-xs font-medium tracking-wider text-mocha">
+                  {/* <span className="text-xs font-medium tracking-wider text-mocha">
                     0{index + 1}
-                  </span>
+                  </span> */}
                 </div>
 
                 <h3 className="mt-4 font-serif text-2xl font-medium text-charcoal">

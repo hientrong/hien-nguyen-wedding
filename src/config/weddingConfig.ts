@@ -62,7 +62,7 @@ export const weddingConfig = {
       pageTitle: 'Thiệp Mời Lễ Đính Hôn — Trọng Hiền & Thảo Nguyên',
       introEyebrow: 'Thiệp Mời Lễ Đính Hôn',
       introHint: 'Chạm nút để mở thiệp cùng giai điệu lễ đính hôn',
-      eyebrow: 'Engagement Ceremony',
+      eyebrow: 'Lễ đính hôn',
       weddingDateIso: '2027-01-16T08:00:00+07:00',
       dateDisplaySolar: 'Thứ 7, 16 . 01 . 2027',
       dateDisplayLunar: 'Nhằm ngày 09 tháng 12 năm Bính Ngọ',
@@ -111,7 +111,7 @@ export const weddingConfig = {
       fatherName: 'Ông Võ Chí Ngãi',
       motherName: 'Bà Tạ Thị Bích',
       familyAddress: 'Nghĩa Hành, Quảng Ngãi',
-      bio: 'Cô gái yêu ánh nắng chiều, hoa tươi và những điều nhỏ bé tinh tế - người đã mang lại nụ cười rạng rỡ cho mọi ngày bình thường.',
+      bio: 'Cô gái yêu ánh nắng chiều, hoa tươi và những điều nhỏ bé tinh tế, người đã mang lại nụ cười rạng rỡ cho mọi ngày bình thường.',
       photo: '/images/bride.jpg',
       photoHint: 'Portrait 3:4 (Khuyến nghị 900×1200)',
     } satisfies PersonInfo,
@@ -176,7 +176,7 @@ export const weddingConfig = {
   eventsSection: {
     eyebrow: 'Wedding Timeline',
     eyebrowByEventType: {
-      DinhHon: 'Engagement Timeline',
+      DinhHon: 'Lịch trình lễ đính hôn',
       ThanhHon: 'Wedding Timeline',
     },
     title: 'Thời Gian & Địa Điểm',
