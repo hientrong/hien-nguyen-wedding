@@ -18,6 +18,7 @@ interface StoryVideoCardProps {
 }
 
 const AUTOPLAY_VISIBILITY_THRESHOLD = 0.55;
+const DEFAULT_VIDEO_VOLUME = 0.5;
 
 function extractYoutubeId(rawUrl: string): string | null {
   const trimmed = rawUrl.trim();
@@ -80,6 +81,7 @@ export function StoryVideoCard({
   const programmaticPauseRef = useRef(false);
   const isInViewRef = useRef(false);
   const hasActivePlaybackRef = useRef(false);
+  const hasAppliedInitialVolumeRef = useRef(false);
 
   // Giữ reference callback mới nhất cho IntersectionObserver & cleanup
   const onVideoPlayRef = useRef(onVideoPlay);
@@ -88,6 +90,15 @@ export function StoryVideoCard({
   onVideoPauseOrEndRef.current = onVideoPauseOrEnd;
 
   const canPlayLocalVideo = !youtubeId && Boolean(localVideoUrl) && !hasVideoError;
+
+  // Đặt âm lượng mặc định 50% ngay khi thẻ <video> được gắn vào DOM
+  useEffect(() => {
+    if (!canPlayLocalVideo) return;
+    const video = videoElRef.current;
+    if (!video || hasAppliedInitialVolumeRef.current) return;
+    video.volume = DEFAULT_VIDEO_VOLUME;
+    hasAppliedInitialVolumeRef.current = true;
+  }, [canPlayLocalVideo]);
 
   const pauseVideoProgrammatically = useCallback((markAsUserPaused: boolean) => {
     const video = videoElRef.current;
@@ -133,6 +144,10 @@ export function StoryVideoCard({
     setVideoPreload('metadata');
 
     try {
+      if (!hasAppliedInitialVolumeRef.current) {
+        video.volume = DEFAULT_VIDEO_VOLUME;
+        hasAppliedInitialVolumeRef.current = true;
+      }
       video.muted = false;
       await video.play();
       setShowUnmuteButton(false);
@@ -287,7 +302,8 @@ export function StoryVideoCard({
     const video = videoElRef.current;
     if (!video) return;
     video.muted = false;
-    video.volume = 1;
+    video.volume = DEFAULT_VIDEO_VOLUME;
+    hasAppliedInitialVolumeRef.current = true;
     setShowUnmuteButton(false);
     onVideoPlayRef.current();
     if (video.paused) {
