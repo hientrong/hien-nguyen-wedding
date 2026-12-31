@@ -101,7 +101,7 @@ export function IntroExperience({
             </div>
 
             <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-dark">
-              Đang xác thực thiệp mời...
+              Mình đang tìm thiệp mời, bạn chờ một tí nha...
             </p>
           </motion.div>
         )}
@@ -201,8 +201,8 @@ export function IntroExperience({
                 },
               }}
               className={`relative overflow-hidden border bg-ivory/95 shadow-luxury backdrop-blur-md ${isRipple
-                  ? 'flex h-28 w-28 items-center justify-center rounded-2xl border-champagne/65 bg-gradient-to-br from-[#FCF9F2] to-[#F2E9D8]'
-                  : 'w-[min(92vw,450px)] rounded-2xl border-mocha-border px-6 py-9 sm:px-9 sm:py-11'
+                ? 'flex h-28 w-28 items-center justify-center rounded-2xl border-champagne/65 bg-gradient-to-br from-[#FCF9F2] to-[#F2E9D8]'
+                : 'w-[min(92vw,450px)] rounded-2xl border-mocha-border px-6 py-9 sm:px-9 sm:py-11'
                 }`}
             >
               {/* Delicate inner double frame */}
